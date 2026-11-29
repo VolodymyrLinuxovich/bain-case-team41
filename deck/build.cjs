@@ -5,8 +5,8 @@
 const pptxgen = require("pptxgenjs");
 
 const OUT = process.argv[2] || __dirname + "/../out/Team 41 - Luma.pptx";
-const BG = "FAF8F5", INK = "1E1B1C", BERRY = "8E2C48";
-const H = "Newsreader", B = "Inter";
+const BG = "FFFFFF", INK = "161616", BERRY = "8E2C48";
+const H = "Helvetica Neue Medium", B = "Helvetica Neue";
 
 const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE"; // 13.333 x 7.5
@@ -37,7 +37,7 @@ function slide() {
   return pres.addSlide({ masterName: "BASE" });
 }
 function title(s, text, o = {}) {
-  s.addText(text, { x: L, y: 0.38, w: CW, h: 0.95, fontFace: H, fontSize: 25, ...ink, valign: "top", margin: 0, lineSpacingMultiple: 0.95, ...o });
+  s.addText(text, { x: L, y: 0.38, w: CW, h: 0.95, fontFace: H, fontSize: 24, ...ink, valign: "top", margin: 0, lineSpacingMultiple: 0.98, ...o });
 }
 function txt(s, text, o) {
   s.addText(text, { fontFace: B, fontSize: 12, ...ink, margin: 0, valign: "top", lineSpacingMultiple: 1.05, ...o });
@@ -77,8 +77,8 @@ function table(s, rows, o) {
 {
   const s = slide();
   txt(s, "Team 41", { x: L, y: 0.6, w: 4, h: 0.4, fontSize: 14, ...berry, bold: true });
-  s.addText([br("From report factory"), p("to customer truth desk", { italic: true, color: BERRY })],
-    { x: L, y: 2.1, w: 11.5, h: 2.0, fontFace: H, fontSize: 54, ...ink, margin: 0, lineSpacingMultiple: 0.95, valign: "top" });
+  s.addText([br("From report factory"), p("to customer truth desk", { color: BERRY })],
+    { x: L, y: 2.1, w: 11.5, h: 2.0, fontFace: H, fontSize: 50, ...ink, margin: 0, lineSpacingMultiple: 1.0, valign: "top" });
   txt(s, "How Luma Beauty should generate, interpret and act on customer intelligence in the age of AI",
     { x: L, y: 4.35, w: 11.8, h: 0.5, fontSize: 17, ...muted });
   rule(s, L, 5.3, 1.2, { color: BERRY, transparency: 0, width: 1.5 });

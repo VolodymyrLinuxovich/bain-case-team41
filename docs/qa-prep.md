@@ -1,6 +1,6 @@
 # Q&A prep: live final, Dec 3 (5 minutes of judge questions), lean deck
 
-Every number below matches the lean deck (PR #3) and `model/budget.py`. Slide numbers follow the README (content slides 1 to 10). The number printed in the slide corner is one higher.
+Every number below matches the deck on `main` and `model/budget.py`. Questions 26 to 35 cover the four gaps closed in round 3: the rival, non-customers in Luma Circle, CFO plan B, and owners and license rights. Slide numbers follow the README (content slides 1 to 10). The number printed in the slide corner is one higher.
 
 The lean slides carry about half the text. When an answer uses detail that is no longer on a slide, it says where that detail lives: **Detail:** the script, `research/sources.md` or `model/budget.py`. Know those numbers cold, because judges can't see them.
 
@@ -8,8 +8,8 @@ The lean slides carry about half the text. When an answer uses detail that is no
 
 | Kind of question | First answer | Backup |
 | --- | --- | --- |
-| Money: the 40%, the budget lines, timing of savings, gross margin, agencies, build vs buy | **Vova** | Mert |
-| AI trust: synthetic data, the trust map, Luma Circle, Forecast Ledger, legal and GDPR, the team, metrics | **Mert** | Vova |
+| Money: the 40%, the budget lines, timing of savings, plan B, panel cost, gross margin, agencies, build vs buy | **Vova** | Mert |
+| AI trust: synthetic data, the trust map, the rival, Luma Circle, Forecast Ledger, licenses, legal and GDPR, the team, metrics | **Mert** | Vova |
 
 Rules for the room:
 
@@ -71,7 +71,7 @@ The box only covers "review themes with real quotes" (slide 7): every theme must
 Three ways. We recruit beyond loyalty members, through social commerce and Gen Z creators. Quotas cover all 10 Monk skin tones and age bands, and we measure whether every cell is filled (slide 10, "Also tracked"). And the Circle is never the only source for go/no-go: final launch and pricing tests still use real outside samples, and the Ledger compares the Circle's answers with them, so a fan bias would show up as a calibration gap.
 
 **17. Is $0.4M enough for a 10,000-person panel?**
-It's about $0.1M of panel software plus about $25 per member per year in incentives, partly paid in product at cost. The 3-person signals desk runs it, with no new hires. If some deeper-tone or age cells don't fill, we buy boost samples for just those cells. That's the honest risk, and the cell-fill metric on slide 10 is how we'd see it. **Detail:** the cost breakdown is in `research/sources.md`.
+Yes, but only just, and we say so. It's about $0.1M of software, about $0.1M of rewards for 6,000 customers (half paid in product at cost), and about $0.18M for 4,000 non-customers: $40 a year in cash each, plus recruiting. That comes to about $0.38M. It breaks even at about $45 a year per non-customer, and the first 2,000 members tell us the real number. The 3-person signals desk runs it, with no new hires. **Detail:** `research/sources.md` (Luma Circle stress test) and `circle_cost()` in `model/budget.py`.
 
 **18. Isn't skin tone sensitive data under GDPR?**
 It can be: skin tone can reveal ethnic origin, which makes it special-category data under Article 9. That's why the first 30 days are consent design and a privacy review with legal, and the first 2,000 invites only go out in days 61 to 90, US first, EU after the review (slide 8). **Detail:** the Article 9 reasoning is in the script (slide 8) and `research/sources.md`, not on a slide. Explicit opt-in is cleaner than anything an agency or a vendor can offer us.
@@ -79,8 +79,8 @@ It can be: skin tone can reveal ethnic origin, which makes it special-category d
 **19. What if legal takes 6 months, not 90 days?**
 The first 90 days are designed to run on public and anonymized data: reviews, social and retail signals, non-customer tests. Q1 savings don't need legal at all. What slips is Luma Circle and anything using customer-level data. The budget barely moves: until the Circle launches, we keep buying boost samples from the agency and don't spend the panel's $0.4M. What we lose is speed on the customers AI gets wrong. We don't loosen the gate: zero customer data in unapproved tools, whatever the delay.
 
-**20. How does the Forecast Ledger handle launches that fail for non-research reasons, like stock-outs, price or shelf placement?**
-The Ledger scores what each method actually predicted: rankings, purchase intent, the share of aware shoppers who buy. It does not score the P&L. When a launch misses for an execution reason, the methods team flags it with a written reason everyone can see, and it's scored on the parts research can own. Calibration comes from many predictions, not one launch.
+**20. Who keeps the Forecast Ledger honest? Isn't the insights team grading its own homework?**
+Predictions are logged before launch and time-stamped, so nobody can edit them after the result. The 3-person methods team runs the Ledger, and it scores the insights team's own calls the same way it scores AI and agencies. The Head of Insights reports it to the CFO every quarter, next to the run-rate (slide 8). A method that keeps missing loses its license, including a human one.
 
 **21. Luma only has a few launches a year. How does the Ledger get enough data?**
 It doesn't wait for launches. It scores every concept and pricing test against the real-sample result, every parallel run, and tracker predictions against sales. That's dozens of comparisons a year. Launches are just the slowest, most important signal.
@@ -96,3 +96,35 @@ A clear policy and an approved sandbox by day 30, plus data-loss monitoring. Mos
 
 **25. "Decisions influenced" sounds soft. How do you actually measure it?**
 Insight leads log every launch and pricing decision at its gate: did insight reach the decision before the call, yes or no. We measure the real baseline in the first 30 days (our ~30% is an assumption) and set targets relative to it: 80% at month 12 and 95% at month 18. Only the 95% is on slide 10. **Detail:** the month-12 target of 80% is in this answer only, so say it. We pair it with hard numbers: forecast error on the Ledger and the run-rate.
+
+## Round 3: the new gaps
+
+**26. A rival halved its development cycle with always-on AI. Luma has no engineers. How do you keep up? (Mert)**
+We don't need engineers to stop research being the slow step. We buy the AI platform, review analytics and trend feeds, so vendors do the engineering. Then three things cut the time: AI screening in the zone where it's licensed, Luma Circle answering in 48 hours, and an insight lead inside the decision instead of a report after it. Research time per launch goes from 8 weeks to 2 by month 18 (slide 10). We'd be honest that research is only part of the cycle. Our job is to make sure it's never the part that holds a launch back.
+
+**27. Isn't 8 weeks to 2 just the research piece? The rival cut the whole cycle. (Mert)**
+Yes, and we say so. We can promise the part insights owns. The brief says studies take 6 to 10 weeks and findings arrive after the decision, so research is today's bottleneck. We also don't take the rival's ad at face value. "Always-on, AI-powered" is a claim, and we'd benchmark against their actual launch cadence, not their marketing.
+
+**28. How do you recruit non-customers who don't like Luma? What do you pay them? (Mert)**
+They don't need to like Luma. They need to buy beauty, and they're the shoppers buying indie today. We find them through creators and the social commerce channel, screen out current buyers, and pay cash: about $40 a year for 6 to 8 short surveys, because a Luma product reward means nothing to them. They're 40% of the panel and filled against the same skin-tone and age quotas. **Detail:** `research/sources.md`, Luma Circle stress test.
+
+**29. With 40% non-customers paid in cash, does Luma Circle still fit $0.4M? (Vova)**
+Yes, with little room: about $0.38M in steady state. It breaks even at about $45 a year per non-customer. If the first 2,000 members show we need more, we pay customers fully in product at cost first, which saves about $0.05M. Then we take up to $0.05M from fieldwork incentives. We never fund it from the real-sample tests. **Detail:** `circle_cost()` in `model/budget.py`.
+
+**30. The CFO says no to run-rate. She wants 40% in year-one cash. What exactly do you cut first? (Vova)**
+The gap is $3.4M: $13.0M of year-one cash against $9.6M. In order, we'd freeze new qual, which saves about $1.3M over two quarters, then skip the parallel runs ($0.4M), then skip the repository (about $0.7M). That's about $2.4M. The last $1M means freezing new qual for the whole year and skipping training too. That's a year with no deep qual on any launch, no validation and no memory. It's the too-deep path on slide 4, and we'd show her that trade before she makes it. **Detail:** `plan_b()` in `model/budget.py`. If slide 3 still says "two quarters" closes the gap, answer with these numbers.
+
+**31. Who can veto an AI license, and what happens when marketing disagrees? (Mert)**
+The Head of Insights and Legal approve licenses, and either can refuse (slides 7 and 8). Legal's no on privacy is final. If marketing disagrees on a method, it can run it as an exploratory read with its prediction logged on the Ledger, but not as the basis for a launch or pricing call. If the method beats the licensed one on the Ledger, it earns the license. Disputes go to the CFO and CMO, who sponsor the plan, at the quarterly review.
+
+**32. A launch fails because of pricing or distribution, not research. Does the Forecast Ledger blame research? (Mert)**
+No. The Ledger scores what research predicts: purchase intent, and early trial among real customers. Sales are only a check. If trial among real customers matched the prediction and the launch still missed on price or shelf placement, research was right and the miss is logged against execution. The methods team writes the reason down where everyone can see it.
+
+**33. Marketers still want fast AI answers. Won't they go back to free chatbots? (Mert)**
+Only if the approved path is slower, so we make it faster. There's an approved sandbox by day 30, routine screening in 48 hours through their insight lead, and answers grounded in Luma's own data instead of generic ones. Data-loss monitoring backs that up, and the metric is zero customer data in unapproved tools (slide 10).
+
+**34. The qual team hears "AI does the volume". Why would they buy in? (Mert)**
+Because the volume is the part they don't want: transcription, coding and first-pass summaries, the four-week jobs. What stays human is what the brief says they value most: emotion, identity, shade, Gen Z. Their judgment also gets more power. They sit in the decisions as insight leads, and the Head of Insights decides which AI is licensed. And the pilot proved them right: the AI personas were generic. There are no layoffs. The same 24 people get new jobs (slide 9).
+
+**35. Isn't an owned panel just what every beauty brand already has? (Mert)**
+The panel isn't new. How we use it is. Most brand panels are loyal customers, so they hear fans. Ours is 40% non-customers, with measured quotas across 10 skin tones and age bands. Its answers are scored on the Forecast Ledger against outside real samples. And it later grounds synthetic customers in exactly the segments where AI failed the pilot. It's the data that makes AI usable for Luma's growth customers.

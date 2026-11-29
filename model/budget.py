@@ -71,6 +71,19 @@ LEVERS_BY_QUARTER = [
     }, {}),
 ]
 
+# Luma Circle stress test (round 3): 40% of members are non-customers, who need cash, not product.
+PANEL = {
+    "members": 10_000,
+    "noncustomer_share": 0.40,
+    "software": 0.10,                 # $M a year, panel platform
+    "customer_incentive": 25.0,       # $ value per member per year
+    "customer_product_share": 0.5,    # half of it paid in Luma product, at cost
+    "noncustomer_cash": 40.0,         # $ cash per member per year: ~6-8 short surveys at $5-7
+    "noncustomer_recruit": 15.0,      # $ per recruit through creators and social commerce
+    "noncustomer_churn": 0.40,        # share of non-customers replaced each year
+}
+CIRCLE_BUDGET = 0.4
+
 GLOW_DROPS_FORECAST = 40.0  # assumed year-one revenue forecast, $M
 GROSS_MARGIN = 0.70  # assumed; Estee Lauder reported 74.0% for FY2025, so ~70% is conservative
 GDPR_MAX_SHARE = 0.04
@@ -118,6 +131,47 @@ def main():
     print(f"Glow Drops miss {miss:.0f} revenue, {lost_gp:.1f} gross profit vs annual saving {saving:.1f}: {lost_gp / saving:.1f}x")
     print(f"  breakeven forecast {saving / (0.6 * GROSS_MARGIN):.1f}")
     print(f"GDPR ceiling {REVENUE * GDPR_MAX_SHARE:.0f}")
+
+    c = circle_cost()
+    assert c <= CIRCLE_BUDGET + 1e-9, c
+    non = PANEL["members"] * PANEL["noncustomer_share"]
+    headroom_cash = PANEL["noncustomer_cash"] + (CIRCLE_BUDGET - c) * 1e6 / non
+    print(f"Luma Circle steady state {c:.3f} of {CIRCLE_BUDGET} (non-customer cash breakeven ${headroom_cash:.0f}/yr)")
+    print(f"  at $50 cash {circle_cost(noncustomer_cash=50):.3f}, at 60% margin {circle_cost(margin=0.6):.3f}")
+
+    gap, f2, runs, repo, closed, full = plan_b()
+    print(f"Plan B gap {gap:.1f}: freeze qual 2 quarters {f2:.2f} + skip parallel runs {runs:.1f} + skip repository {repo:.2f} = {closed:.2f}, short {gap - closed:.2f}")
+    print(f"  freeze qual all year + skip runs, repository and training = {full:.2f}")
+
+
+def circle_cost(margin=None, noncustomer_cash=None):
+    """Steady-state Luma Circle cost, $M a year."""
+    P = PANEL
+    margin = GROSS_MARGIN if margin is None else margin
+    cash = P["noncustomer_cash"] if noncustomer_cash is None else noncustomer_cash
+    cust = P["members"] * (1 - P["noncustomer_share"])
+    non = P["members"] * P["noncustomer_share"]
+    per_cust = P["customer_incentive"] * (P["customer_product_share"] * (1 - margin) + (1 - P["customer_product_share"]))
+    return P["software"] + (cust * per_cust + non * cash + non * P["noncustomer_churn"] * P["noncustomer_recruit"]) / 1e6
+
+
+def plan_b():
+    """CFO plan B: what the slide-3 levers close against 40% in year-one cash."""
+    base, tgt, one = sum(BASELINE.values()), sum(TARGET.values()), sum(ONE_TIME.values())
+    gap = sum(RUN_RATE_BY_QUARTER) + one - tgt
+    # Qual run-rate by quarter under the plan ($M/yr): baseline minus the qual levers landed so far.
+    qual = 4.5
+    qual_rr = []
+    for _, cuts, _ in LEVERS_BY_QUARTER:
+        qual -= sum(v for k, v in cuts.items() if k.startswith("Agency qual"))
+        qual_rr.append(qual)
+    freeze_2q = sum(qual_rr[:2]) / 4          # upper bound: no qual spend at all in Q1-Q2
+    skip_runs = ONE_TIME["Parallel runs: AI and human on the same 8 studies"]
+    skip_repo = ONE_TIME["Pull agency + researcher archives into the repository, consent check"] + TARGET["Research repository (Luma-owned)"] / 2
+    closed = freeze_2q + skip_runs + skip_repo
+    freeze_year = sum(qual_rr) / 4
+    skip_training = ONE_TIME["Training all 24 + change management"]
+    return gap, freeze_2q, skip_runs, skip_repo, closed, freeze_year + skip_runs + skip_repo + skip_training
 
 
 if __name__ == "__main__":

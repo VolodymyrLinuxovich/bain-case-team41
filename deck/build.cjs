@@ -128,9 +128,13 @@ function table(s, rows, o) {
     R("Data-science partner, privacy reviews, training", "0", "0.4"),
     R("Incentives, travel, other", "0.9", "0.2"),
     R("Total", "16.0", "9.6", { bold: true }),
-  ], { x: L, y: 1.75, w: 6.6, colW: [4.4, 1.1, 1.1], fontSize: 11.5, rowH: 0.42 });
-  txt(s, "Month-12 lines detailed in model/budget.py. Agency lines today assume ~50 qual projects at ~$90k, a $2.4M tracker and $2.5M of surveys and tests.",
-    { x: L, y: 5.35, w: 6.6, h: 0.5, fontSize: 9, ...faint });
+  ], { x: L, y: 1.75, w: 6.6, colW: [4.4, 1.1, 1.1], fontSize: 11, rowH: 0.34 });
+  txt(s, "Our assumptions (the brief gives only the $16M total)", { x: L, y: 4.72, w: 6.6, h: 0.3, fontSize: 11, bold: true, ...berry });
+  table(s, [
+    ["The $16M includes the team’s pay: 24 people at ~$170k loaded", "~$120k average base for insights managers, benefits ~30% of pay"],
+    ["Qual: ~50 projects at ~$90k. Tracker $2.4M. Surveys and tests $2.5M", "Multi-market studies with video. Single small studies run $20k to $80k"],
+    ["Contracts renew at months 3, 6 and 10", "Brief says all three renew within 12 months. We spread them"],
+  ], { x: L, y: 5.02, w: 6.6, colW: [3.5, 3.1], fontSize: 9, rowH: 0.36, header: false, boldFirst: true });
 
   const x = 7.75, w = CW + L - x;
   const points = [
@@ -143,7 +147,7 @@ function table(s, rows, o) {
     txt(s, h, { x, y, w, h: 0.35, fontSize: 13.5, bold: true, ...(i === 1 ? berry : ink) });
     txt(s, t, { x, y: y + 0.38, w, h: 1.0, fontSize: 11.5, ...muted });
   });
-  source(s, "Assumptions: $170k loaded cost per researcher; $16M includes the team’s people; three renewals at months 3, 6 and 10.");
+  source(s, "Sources: Salary.com, Consumer Insights Manager (2025). BLS Employer Costs for Employee Compensation (Dec 2025). Drive Research and AQR qual pricing guides.");
 }
 
 // ---------------------------------------------------------------- 3. CFO: when savings arrive + hidden costs
@@ -211,7 +215,7 @@ function table(s, rows, o) {
     txt(s, hd, { x, y: y + 0.1, w, h: 0.3, fontSize: 12.5, bold: true });
     txt(s, t, { x, y: y + 0.42, w, h: h - 0.45, fontSize: 10.5, ...muted });
   });
-  source(s, "Glow Drops forecast is our assumption. GDPR Art. 83(5). Pilot results from the case brief.");
+  source(s, "Assumption: Glow Drops was forecast at $40M in year one, ~2% of revenue. Even at $15M, the miss ($9M) beats the yearly saving. GDPR Art. 83(5).");
 }
 
 // ---------------------------------------------------------------- 5. Sourcing map
@@ -391,7 +395,7 @@ function table(s, rows, o) {
     r("Customer data in unapproved tools", "unknown", "0", "0"),
     r("Insights run-rate", "$16.0M", "$9.6M", "≤ $9.6M"),
   ], { x: L, y: 1.6, w: 6.9, colW: [3.6, 1.1, 1.1, 1.1], fontSize: 10.5, rowH: 0.47 });
-  txt(s, "* assumption", { x: L, y: 5.95, w: 3, h: 0.25, fontSize: 9, ...faint });
+  txt(s, "* Assumption. We measure the real baseline in the first 30 days and keep the targets relative to it.", { x: L, y: 5.95, w: 6.9, h: 0.25, fontSize: 9, ...faint });
 
   const x = 7.95, w = CW + L - x;
   txt(s, "Biggest risks and what we do about them", { x, y: 1.6, w, h: 0.35, fontSize: 13.5, bold: true });
@@ -441,11 +445,12 @@ function table(s, rows, o) {
     "Regulation (EU) 2016/679 (GDPR), Art. 9 (special categories) and Art. 83(5) (fines up to 4% of worldwide annual turnover)",
     "TELUS Digital (2025) survey: 57% of enterprise employees entered confidential information into public AI tools",
     "Qualtrics (2025), 2026 Market Research Trends report. Harris Poll and QuestDIY (2025) survey of US market researchers",
-    "Tinuiti (2025), Beauty Marketing Study: Gen Z discovery of beauty products on social media",
+    "Salary.com (2025), Consumer Insights Manager salary. BLS (2026), Employer Costs for Employee Compensation, December 2025: benefits 29.9% of private-industry pay",
+    "Drive Research and AQR, qualitative research pricing guides (focus groups $7k to $20k per group, small studies $20k to $80k)",
     "Case brief: UC Berkeley HBSA x BCEC, “The Luma Challenge: Reimagining Customer Insights.” All Luma figures, pilot results and constraints",
   ];
   txt(s, refs.map((t, i) => ({ text: t, options: { bullet: { type: "number" }, breakLine: i < refs.length - 1 } })),
-    { x: L, y: 1.55, w: CW, h: 5.2, fontSize: 11, ...muted, paraSpaceAfter: 7 });
+    { x: L, y: 1.55, w: CW, h: 5.2, fontSize: 11, ...muted, paraSpaceAfter: 6 });
 }
 
 pres.writeFile({ fileName: OUT }).then(f => console.log("wrote " + f));

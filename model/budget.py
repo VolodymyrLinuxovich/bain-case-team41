@@ -5,6 +5,7 @@ All amounts in $M per year unless noted. Assumptions are ours (the brief gives o
 Run: python3 model/budget.py
 """
 
+# Basis for each assumption: research/sources.md. Loaded cost = ~$120k base / 0.70 (benefits ~30% of pay, BLS).
 BASELINE = {
     "Insights team, 24 people (~$170k loaded each)": 4.1,
     "Agency qual, ~50 projects (~$90k each)": 4.5,

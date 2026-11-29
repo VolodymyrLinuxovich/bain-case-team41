@@ -13,10 +13,12 @@
 | Gen Z discovers beauty products on social media (TikTok first) | [Tinuiti 2025 Beauty Marketing Study](https://tinuiti.com/research-insights/research/2025-beauty-marketing-study/) | Figures vary by survey wording |
 | Fenty 40-shade launch: deeper shades sold out, sales $72M to $100M in the first month or so | [Time](https://time.com/collection-post/5412503/fenty-beauty) | Sources disagree. Not used on slides |
 
-## Our assumptions (all in model/budget.py)
+## Our assumptions and their basis (all in model/budget.py, stated on slides 3, 5 and 11)
 
-- The $16M includes the 24 people at about $170k loaded each ($4.1M).
-- Agency spend $9.4M: about 50 qual projects at about $90k, a $2.4M tracker, $2.5M of surveys and tests.
-- Renewals at months 3, 6 and 10.
-- Glow Drops first-year forecast was $40M, so a 60% miss is $24M.
-- About 30% of major launch and pricing decisions get insight input before the call today.
+| Assumption | Basis | If it is wrong |
+| --- | --- | --- |
+| The $16M includes the 24 people at ~$170k loaded each ($4.1M) | ~$120k average base for a consumer insights manager ([Salary.com 2025](https://salary.com/research/salary/alternate/consumer-insights-manager-salary); posted beauty ranges $95k to $125k). Benefits are 29.9% of private-industry pay ([BLS ECEC Dec 2025](https://www.bls.gov/news.release/ecec.htm)), so 120 / 0.70 ≈ 171 | If pay sits outside the $16M, the cut is a plain 40% of external spend and gets easier. If pay is higher, the cut to everything else gets deeper |
+| Agency spend $9.4M: ~50 qual projects at ~$90k, $2.4M tracker, $2.5M surveys and tests | Brief: spend is mostly 3 agencies, a tracker, quarterly surveys, ~50 qual projects. Vendor guides put focus groups at $7k to $20k per group and small studies at $20k to $80k ([Drive Research](https://www.driveresearch.com/market-research-company-blog/how-much-does-market-research-cost/), [AQR](https://www.aqr.org.uk/faq/projects)). Luma's are multi-market (US and EU) with video, so ~$90k | The split between agency lines moves, the $9.4M total barely does |
+| Renewals at months 3, 6 and 10 | Brief: all three renew within 12 months. Spreading them evenly is the neutral choice | If they bunch late, year-one cash savings shrink. The month-12 run-rate holds because new terms start at renewal |
+| Glow Drops first-year forecast $40M (~2% of revenue), so the 60% miss is $24M | Size of a new serum line at a $1.8B brand | Even at a $15M forecast the miss ($9M) beats the $6.4M yearly saving |
+| ~30% of launch and pricing decisions get insight input before the call today | No data in the brief. Implied by "findings arrive after the decision is made" | We measure the real baseline in the first 30 days and keep targets relative to it |

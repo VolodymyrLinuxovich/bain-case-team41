@@ -50,7 +50,7 @@ module.exports = function contentSlides(k) {
     s.addText([b("Calibrate before you cut.  ", { fontFace: H, fontSize: 19, bold: false, color: BERRY }),
       p("Only methods proven against real launches get to answer.", { fontSize: 14 })],
       { x: L + 0.3, y: 5.1, w: CW - 0.6, h: 0.72, fontFace: B, color: INK, margin: 0, valign: "middle" });
-    txt(s, [b("We will not  ", { color: BERRY }), p("build AI in year one   ·   let synthetic data decide for growth customers   ·   count the 40% as year-one cash")],
+    txt(s, [b("We will not  ", { color: BERRY }), p("build AI in year one   |   let synthetic data decide for growth customers   |   count the 40% as year-one cash")],
       { x: L, y: 6.1, w: CW, h: 0.4, fontSize: 11.5, ...muted });
     source(s, "Pilot results from the case brief, reported as separate findings.");
   }
@@ -162,26 +162,27 @@ module.exports = function contentSlides(k) {
   const voice = (s, quote, who, why) => {
     const x = 8.05, w = RIGHT - x;
     box(s, x, 1.6, w, 1.7, { fill: { color: GREY } });
-    txt(s, "“" + quote + "”", { x: x + 0.25, y: 1.8, w: w - 0.5, h: 1.05, fontSize: 12.5, ...ink, lineSpacingMultiple: 1.12 });
-    txt(s, who, { x: x + 0.25, y: 2.95, w: w - 0.5, h: 0.25, fontSize: 9.5, ...faint });
-    txt(s, "Why it happens", { x, y: 3.6, w, h: 0.28, fontSize: 12, bold: true });
+    txt(s, "“" + quote + "”", { x: x + 0.25, y: 1.8, w: w - 0.5, h: 1.1, fontSize: 13.5, ...ink, lineSpacingMultiple: 1.08 });
+    txt(s, who, { x: x + 0.25, y: 2.97, w: w - 0.5, h: 0.25, fontSize: 10, ...faint });
+    txt(s, "Why it happens", { x, y: 3.6, w, h: 0.3, fontSize: 13, bold: true });
     why.forEach((t, i) => {
-      const y = 3.95 + i * 0.55;
+      const y = 3.98 + i * 0.62;
       rule(s, x, y, w);
-      txt(s, t, { x, y: y + 0.06, w, h: 0.48, fontSize: 10.5, ...muted });
+      txt(s, t, { x, y, w, h: 0.62, fontSize: 11.5, valign: "middle", ...muted });
     });
+    rule(s, x, 3.98 + why.length * 0.62, w);
   };
   // Solution slide: one table of actions, then three result numbers.
   const plan = (s, rows, kpis, rowH = 0.6) => {
     const hdr = (t) => ({ text: t, options: { bold: true, color: INK, transparency: 0 } });
     table(s, [[hdr("What we do"), hdr("How Luma gets it"), hdr("Cost a year"), hdr("Ready by")], ...rows.map(r => [r[0], { text: r[1], options: { bold: true, color: BERRY } }, r[2], r[3]])],
-      { x: L, y: 1.55, w: CW, colW: [6.4, 1.75, 1.85, 2.13], fontSize: 11.5, rowH });
+      { x: L, y: 1.55, w: CW, colW: [6.2, 1.8, 1.95, 2.18], fontSize: 12.5, rowH });
     const kw = CW / 3, ky = 1.55 + (rows.length + 1) * rowH + 0.4;
     kpis.forEach(([num, cap], i) => {
       const x = L + i * kw;
       if (i > 0) s.addShape(pres.shapes.LINE, { x, y: ky, w: 0, h: 1.35, line: { color: INK, transparency: 80, width: 0.75 } });
       big(s, num, { x: x + 0.2, y: ky, w: kw - 0.4, h: 0.7, fontSize: 34, align: "center", ...(i === 0 ? ink : berry) });
-      txt(s, cap, { x: x + 0.35, y: ky + 0.72, w: kw - 0.7, h: 0.6, fontSize: 11, align: "center", ...muted });
+      txt(s, cap, { x: x + 0.35, y: ky + 0.72, w: kw - 0.7, h: 0.6, fontSize: 12, align: "center", ...muted });
     });
   };
 
@@ -192,7 +193,7 @@ module.exports = function contentSlides(k) {
     title(s, "Luma hears what customers want months after they move on: Glow Drops missed its forecast by $24M");
     // timeline, months relative to launch
     const x0 = L + 0.15, x1 = L + 6.75, y = 2.55, m = (v) => x0 + (v + 9) / 10 * (x1 - x0);
-    txt(s, "Glow Drops, from concept test to launch", { x: L, y: 1.6, w: 6.8, h: 0.28, fontSize: 12, bold: true });
+    txt(s, "Glow Drops, from concept test to launch", { x: L, y: 1.6, w: 6.8, h: 0.3, fontSize: 13, bold: true });
     s.addShape(pres.shapes.LINE, { x: x0, y, w: x1 - x0, h: 0, line: { color: INK, width: 1.25, transparency: 30 } });
     const ev = [
       [-9, "Concept tested", "up", INK],
@@ -205,27 +206,27 @@ module.exports = function contentSlides(k) {
       s.addShape(pres.shapes.OVAL, { x: cx - 0.09, y: y - 0.09, w: 0.18, h: 0.18, fill: { color: c }, line: { color: BG, width: 1.5 } });
       const al = v === -9 ? "left" : v === 0 ? "right" : "center";
       const lx = al === "left" ? cx - 0.09 : al === "right" ? cx + 0.09 - 2.2 : cx - 1.1;
-      txt(s, t, { x: lx, y: dir === "up" ? y - 0.55 : y + 0.18, w: 2.2, h: 0.45, fontSize: 10, align: al, valign: dir === "up" ? "bottom" : "top", ...(c === BERRY ? berry : ink) });
+      txt(s, t, { x: lx, y: dir === "up" ? y - 0.66 : y + 0.16, w: 2.2, h: 0.5, fontSize: 11, align: al, valign: dir === "up" ? "bottom" : "top", ...(c === BERRY ? berry : ink) });
     });
     // 9-month bracket
     const by = 3.35;
     s.addShape(pres.shapes.LINE, { x: m(-9), y: by, w: m(0) - m(-9), h: 0, line: { color: INK, width: 0.75, transparency: 50, beginArrowType: "arrow", endArrowType: "arrow" } });
-    txt(s, "9 months, no re-check", { x: m(-9), y: by + 0.05, w: m(0) - m(-9), h: 0.25, fontSize: 10, align: "center", ...faint });
+    txt(s, "9 months, no re-check", { x: m(-9), y: by + 0.05, w: m(0) - m(-9), h: 0.25, fontSize: 11, align: "center", ...faint });
 
     // forecast vs actual, to scale
-    txt(s, "First-year sales, $M", { x: L, y: 3.95, w: 6.8, h: 0.28, fontSize: 12, bold: true });
+    txt(s, "First-year sales, $M", { x: L, y: 3.95, w: 6.8, h: 0.3, fontSize: 13, bold: true });
     const bx = L + 1.3, sc = 5.3 / 40;
     [["Forecast", 40], ["Actual", 16]].forEach(([lab, v], i) => {
       const yy = 4.35 + i * 0.6;
-      txt(s, lab, { x: L, y: yy, w: 1.2, h: 0.4, fontSize: 11, valign: "middle", ...muted });
+      txt(s, lab, { x: L, y: yy, w: 1.2, h: 0.4, fontSize: 12, valign: "middle", ...muted });
       bar(s, bx, yy + 0.04, v * sc, 0.32, INK, i === 0 ? 75 : 0);
-      txt(s, "$" + v, { x: bx + v * sc - 0.75, y: yy, w: 0.65, h: 0.4, fontSize: 11, bold: true, align: "right", valign: "middle", color: i === 0 ? INK : BG });
+      txt(s, "$" + v, { x: bx + v * sc - 0.75, y: yy, w: 0.65, h: 0.4, fontSize: 12, bold: true, align: "right", valign: "middle", color: i === 0 ? INK : BG });
       if (i === 1) {
         s.addShape(pres.shapes.RECTANGLE, { x: bx + v * sc, y: yy + 0.04, w: 24 * sc, h: 0.32, fill: { color: BG }, line: { color: BERRY, width: 1, dashType: "dash" } });
-        txt(s, "−$24 missed", { x: bx + v * sc, y: yy, w: 24 * sc, h: 0.4, fontSize: 11, bold: true, align: "center", valign: "middle", ...berry });
+        txt(s, "−$24 missed", { x: bx + v * sc, y: yy, w: 24 * sc, h: 0.4, fontSize: 12, bold: true, align: "center", valign: "middle", ...berry });
       }
     });
-    txt(s, "= $16.8M of gross profit, 2.6 years of the CFO’s $6.4M yearly saving", { x: bx, y: 5.55, w: 5.4, h: 0.3, fontSize: 11, ...ink });
+    txt(s, "= $16.8M of gross profit, 2.6 years of the CFO’s $6.4M yearly saving", { x: L, y: 5.55, w: 6.9, h: 0.3, fontSize: 12, ...ink });
 
     voice(s, "My feed moved to gentle routines last spring, so I bought the indie serum built for that. By the time Glow Drops came out it felt like last year’s product.",
       "Maya, 22. Illustrative customer built from the brief",
@@ -257,7 +258,7 @@ module.exports = function contentSlides(k) {
     const s = slide();
     tracker(s, 1);
     title(s, "The cheap AI answer is wrong for exactly the customers Luma needs to grow");
-    txt(s, "AI pilot: synthetic shoppers vs the real survey", { x: L, y: 1.6, w: 6.9, h: 0.28, fontSize: 12, bold: true });
+    txt(s, "AI pilot: synthetic shoppers vs the real survey", { x: L, y: 1.6, w: 6.9, h: 0.3, fontSize: 13, bold: true });
     const rows = [
       ["All 12 concepts", "Ranking matched on 9 of 12", true],
       ["Gen Z shoppers", "Missed badly", false],
@@ -268,20 +269,20 @@ module.exports = function contentSlides(k) {
       const y = 1.98 + i * 0.48;
       rule(s, L, y, 6.9);
       txt(s, ok ? "✓" : "✕", { x: L, y: y + 0.04, w: 0.3, h: 0.4, fontSize: 14, bold: true, valign: "middle", ...(ok ? faint : berry) });
-      txt(s, seg, { x: L + 0.4, y: y + 0.04, w: 2.2, h: 0.4, fontSize: 11.5, bold: true, valign: "middle" });
-      txt(s, res, { x: L + 2.7, y: y + 0.04, w: 4.2, h: 0.4, fontSize: 11.5, valign: "middle", ...muted });
+      txt(s, seg, { x: L + 0.4, y: y + 0.04, w: 2.2, h: 0.4, fontSize: 12.5, bold: true, valign: "middle" });
+      txt(s, res, { x: L + 2.7, y: y + 0.04, w: 4.2, h: 0.4, fontSize: 12.5, valign: "middle", ...muted });
     });
     rule(s, L, 1.98 + 4 * 0.48, 6.9);
     txt(s, "A segment is a group of customers who buy for different reasons. Gen Z, deeper skin tones and premium are Luma’s growth segments.",
-      { x: L, y: 4.0, w: 6.9, h: 0.45, fontSize: 10, ...faint });
+      { x: L, y: 3.98, w: 6.9, h: 0.5, fontSize: 11, ...faint });
 
-    txt(s, "Replacing real shoppers with AI in these segments, $M", { x: L, y: 4.6, w: 6.9, h: 0.28, fontSize: 12, bold: true });
+    txt(s, "Replacing real shoppers with AI in these segments, $M", { x: L, y: 4.6, w: 6.9, h: 0.3, fontSize: 13, bold: true });
     const bx = L + 2.9, sc = 3.2 / 16.8;
     [["Saved a year", 0.3, INK], ["One launch that misses like Glow Drops", 16.8, BERRY]].forEach(([lab, v, c], i) => {
       const yy = 4.95 + i * 0.5;
-      txt(s, lab, { x: L, y: yy, w: 2.8, h: 0.42, fontSize: 10.5, valign: "middle", ...muted });
+      txt(s, lab, { x: L, y: yy, w: 2.8, h: 0.42, fontSize: 11.5, valign: "middle", ...muted });
       bar(s, bx, yy + 0.07, Math.max(v * sc, 0.04), 0.28, c);
-      txt(s, "$" + v, { x: bx + Math.max(v * sc, 0.04) + 0.1, y: yy, w: 0.8, h: 0.42, fontSize: 11, bold: true, valign: "middle", color: c });
+      txt(s, "$" + v, { x: bx + Math.max(v * sc, 0.04) + 0.1, y: yy, w: 0.9, h: 0.42, fontSize: 12, bold: true, valign: "middle", color: c });
     });
 
     voice(s, "Most foundations turn ashy on me, so I check a brand’s deepest shades before I follow it. If they get it wrong, I buy somewhere else and tell my followers why.",
@@ -297,7 +298,7 @@ module.exports = function contentSlides(k) {
     tracker(s, 1);
     title(s, "Own a panel of the customers AI gets wrong, and let AI answer alone only where it has proven itself");
     plan(s, [
-      ["Luma Circle: 10,000 opted-in shoppers, 40% not yet customers, every skin tone and age band filled. Answers in 48 hours", "Own", "$0.4M", "2,000 by day 90, 10,000 by month 9"],
+      ["Luma Circle: 10,000 opted-in shoppers, 40% not yet customers, every skin tone and age band filled. Answers in 48 hours", "Own", "$0.4M", "2,000 by day 90\n10,000 by month 9"],
       ["AI and real customers side by side on 8 studies. AI answers alone only after an 85% match in every segment", "Rule", "$0.4M once", "Month 12"],
       ["Human interviewers for confidence, identity and shade, the topics the AI interviewer missed", "Partner", "In agency spend", "Month 6"],
       ["Circle answers teach AI customers about these segments. Bain saw ~90% accuracy with a company’s own data", "Own", "None", "Month 12 on"],
@@ -314,7 +315,7 @@ module.exports = function contentSlides(k) {
     const s = slide();
     tracker(s, 2);
     title(s, "Most of the budget buys agency reports that arrive late, go unused, and stay on agency drives");
-    txt(s, "Insights budget today, $16.0M a year", { x: L, y: 1.6, w: 6.9, h: 0.28, fontSize: 12, bold: true });
+    txt(s, "Insights budget today, $16.0M a year", { x: L, y: 1.6, w: 6.9, h: 0.3, fontSize: 13, bold: true });
     const parts = [["Agencies", 9.4, BERRY, 0], ["24 people", 4.1, INK, 35], ["Data", 1.6, INK, 60], ["Other", 0.9, INK, 80]];
     let x = L; const sc = 6.9 / 16;
     parts.forEach(([lab, v, c, tr]) => {
@@ -326,9 +327,9 @@ module.exports = function contentSlides(k) {
     parts.forEach(([lab, v, c, tr], i) => {
       const lx = L + i * lw4;
       bar(s, lx, 2.8, 0.16, 0.16, c, tr);
-      txt(s, [b(lab + " "), p("$" + v + "M")], { x: lx + 0.24, y: 2.74, w: lw4 - 0.3, h: 0.28, fontSize: 10.5, valign: "middle", ...ink });
+      txt(s, [b(lab + " "), p("$" + v + "M")], { x: lx + 0.24, y: 2.74, w: lw4 - 0.3, h: 0.28, fontSize: 11.5, valign: "middle", ...ink });
     });
-    txt(s, "59% of the budget goes to three agencies.", { x: L, y: 3.15, w: 6.9, h: 0.28, fontSize: 11, ...muted });
+    txt(s, "59% of the budget goes to three agencies.", { x: L, y: 3.15, w: 6.9, h: 0.3, fontSize: 12, ...muted });
 
     const stats = [["6–10 weeks", "per study, so leaders decide first"], ["~11 of 50", "qual studies with no decision owner, ~$1.0M a year"], ["3 of 3", "agency contracts renew within 12 months"]];
     const sw = 6.9 / 3;
@@ -336,9 +337,9 @@ module.exports = function contentSlides(k) {
       const sx = L + i * sw;
       rule(s, sx, 3.75, sw - 0.25);
       big(s, num, { x: sx, y: 3.85, w: sw - 0.2, h: 0.55, fontSize: 26, ...(i === 0 ? ink : berry) });
-      txt(s, cap, { x: sx, y: 4.42, w: sw - 0.3, h: 0.6, fontSize: 10.5, ...muted });
+      txt(s, cap, { x: sx, y: 4.42, w: sw - 0.25, h: 0.7, fontSize: 11.5, ...muted });
     });
-    txt(s, "If customer data leaks into a public chatbot, the GDPR fine ceiling is $72M, 4% of revenue.", { x: L, y: 5.35, w: 6.9, h: 0.4, fontSize: 11, ...ink });
+    txt(s, "If customer data leaks into a public chatbot, the GDPR fine ceiling is $72M, 4% of revenue.", { x: L, y: 5.4, w: 6.9, h: 0.45, fontSize: 12, ...ink });
 
     voice(s, "My pricing call is Friday and the agency study lands in 8 weeks. So I pasted 2,000 customer reviews into a free chatbot.",
       "A Luma brand manager. Illustrative, built from the brief",
@@ -376,12 +377,12 @@ module.exports = function contentSlides(k) {
       ["Too late", "Trend feeds and review analytics on public data. Weekly brief live", "6-month concept rule on every launch. Trend engine backtest, build from month 9 only if it passes", "Full study in 2 weeks. Forecast error within ±20%"],
       ["AI blind spots", "Consent and privacy review. First 2,000 Circle members", "10,000 members by month 9. AI and humans side by side on 8 studies", "AI licensed or refused, segment by segment"],
       ["Money and data leak out", "AI policy and sandbox by day 30. Renewal 1 on new terms", "Renewals 2 and 3, three agencies to two. Repository live by month 9", "Insight before 95% of launch and pricing calls"],
-      [{ text: "Run-rate", options: { color: BERRY } }, { text: "$14.0M", options: { bold: true } }, { text: "$12.0M, $10.4M, then $9.6M by month 12", options: { bold: true } }, { text: "Hold $9.6M", options: { bold: true, color: BERRY } }],
-    ], { x: L, y: 1.5, w: CW, colW: [2.5, 3.2, 3.3, 3.13], fontSize: 11, rowH: 0.58, boldFirst: true, align: ["left", "left", "left", "left"] });
+      [{ text: "Run-rate", options: { color: BERRY } }, { text: "$14.0M", options: { bold: true } }, { text: "$12.0M → $10.4M → $9.6M", options: { bold: true } }, { text: "Hold $9.6M", options: { bold: true, color: BERRY } }],
+    ], { x: L, y: 1.5, w: CW, colW: [2.5, 3.2, 3.3, 3.13], fontSize: 12, rowH: 0.6, boldFirst: true, align: ["left", "left", "left", "left"] });
     txt(s, [b("Gates  ", { color: BERRY }), p("Month 3: zero customer data leaks.   Month 9: repository and legal sign-off, or no build.   Month 12: $9.6M run-rate.")],
-      { x: L, y: 4.75, w: CW, h: 0.3, fontSize: 11.5, ...ink });
+      { x: L, y: 4.85, w: CW, h: 0.3, fontSize: 12.5, ...ink });
 
-    txt(s, "Five risks we manage from day one", { x: L, y: 5.25, w: CW, h: 0.35, fontSize: 13.5, bold: true });
+    txt(s, "Five risks we manage from day one", { x: L, y: 5.3, w: CW, h: 0.35, fontSize: 13.5, bold: true });
     const risks = [
       ["Shadow AI leaks", "Sandbox by day 30"],
       ["Over-trusted AI", "Licenses, real customers for big calls"],
@@ -392,9 +393,9 @@ module.exports = function contentSlides(k) {
     const gap = 0.2, rw = (CW - gap * 4) / 5;
     risks.forEach(([k2, v], i) => {
       const x = L + i * (rw + gap);
-      rule(s, x, 5.68, rw, { color: BERRY, transparency: 0, width: 1.25 });
-      txt(s, k2, { x, y: 5.78, w: rw, h: 0.3, fontSize: 12, bold: true });
-      txt(s, v, { x, y: 6.1, w: rw, h: 0.6, fontSize: 11, ...muted });
+      rule(s, x, 5.7, rw, { color: BERRY, transparency: 0, width: 1.25 });
+      txt(s, k2, { x, y: 5.8, w: rw, h: 0.3, fontSize: 13, bold: true });
+      txt(s, v, { x, y: 6.13, w: rw, h: 0.65, fontSize: 12, ...muted });
     });
     source(s, "Sponsors: CFO and CMO. Owner: Head of Insights. AI licenses approved by the Head of Insights and Legal, reported to the CFO each quarter.");
   }

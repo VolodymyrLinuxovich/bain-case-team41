@@ -65,7 +65,7 @@ function table(s, rows, o) {
       options: {
         fontFace: B, fontSize: isHead ? fontSize - 0.5 : fontSize, color: INK,
         bold: isHead || (j === 0 && !!o.boldFirst),
-        align: align ? align[j] : (j === 0 ? "left" : "center"),
+        align: isHead ? "center" : align ? align[j] : (j === 0 ? "left" : "center"),
         valign: "middle", margin: [5, 9, 5, 9],
         fill: { color: isHead ? "F2F2F2" : "FFFFFF" },
         border: [line, line, line, line],
@@ -105,7 +105,7 @@ require("./slides.cjs")({ pres, slide, title, txt, rule, source, b, p, br, table
     const x = L + (i % 2) * 6.15, y = 1.6 + Math.floor(i / 2) * 2.4;
     rule(s, x, y, 5.9);
     txt(s, h, { x, y: y + 0.12, w: 5.9, h: 0.35, fontSize: 13.5, bold: true, ...(i === 2 ? berry : ink) });
-    txt(s, t, { x, y: y + 0.55, w: 5.9, h: 1.7, fontSize: 11.5, ...muted });
+    txt(s, t, { x, y: y + 0.55, w: 5.9, h: 1.75, fontSize: 13, ...muted });
   });
 }
 

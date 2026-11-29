@@ -1,28 +1,28 @@
-# Speaker script: 10 minutes, 2 speakers (lean deck)
+# Speaker script: 10 minutes, 2 speakers (problem and solution deck)
 
-**Vova:** title and slides 1 to 5, the point of view and the money (4:50).
-**Mert:** slides 6 to 10, the plan and how we earn trust (4:55).
+**Vova:** title and slides 1 to 5: the point of view, the money, and problem 1 (4:45).
+**Mert:** slides 6 to 10: problems 2 and 3, and the plan (4:45).
 
-**Measured time (round 3): 8:18 of speech** (Vova 4:17, Mert 4:01), read by macOS text-to-speech at 140 words a minute (`say -r 140`), section by section. With about 5 seconds per slide change, the talk runs about 9:15, leaving ~45 seconds of buffer. Before the round 3 trim it measured 11:21. This is a machine read, so each of us still needs to time our own half out loud once. If your half runs over 5:00, slow down rather than cut. The ideas are all here now.
+Length: 1,131 spoken words (Vova 558, Mert 573), about 8:05 at 140 words a minute. With about 5 seconds per slide change it runs about 9:00, leaving ~1 minute of buffer. That is a word count, not a timed read. Each of us times our own half out loud once. If your half runs over 5:00, slow down rather than cut.
 
 Slide numbers follow the README (content slides 1 to 10). The number printed in the slide corner is one higher, because the title slide counts as 1.
 
-The slides carry about half the words, so the script says the detail out loud. The round 3 trim cut words, not ideas: anything the slide already shows (the line items, the risk names, the role counts) is pointed at, not read. Sentences are short on purpose: say them, don't read them. Bold lines are the handoffs.
+Every problem slide is told the same way: the customer first, then why it happens, then what it costs. Every solution slide: what we do, what it costs, what we get. Point at the chart. Don't read the table. Bold lines are the handoffs.
 
 | Time | Slide | Speaker | What the slide shows |
 | --- | --- | --- | --- |
 | 0:00–0:10 | Title | Vova | Report factory to customer truth desk |
-| 0:10–1:15 | 1 | Vova | Pilot finding, three shifts, the rule bar, three "we will not" |
-| 1:15–2:15 | 2 | Vova | Waterfall $16.0M to $9.6M, people as the fixed base. 54%, 68%, +$1.8M |
-| 2:15–3:15 | 3 | Vova | Run-rate bars, one-time cost bars, three asks, plan B |
-| 3:15–4:10 | 4 | Vova | Risk bars: $6.4M saved vs $16.8M vs $72M, four things money doesn't show |
-| 4:10–4:50 | 5 | Vova | Sourcing board: buy, partner, own, build later, stop |
-| 4:50–5:45 | 6 | Mert | Agency table, contract terms, innovation decision tree |
-| 5:45–6:50 | 7 | Mert | AI trust map, why AI fails, how a method earns the zone |
-| 6:50–7:50 | 8 | Mert | First 90 days with owners. Day-90 test |
-| 7:50–8:40 | 9 | Mert | 18-month Gantt, gates, run-rate, 24 roles |
-| 8:40–9:30 | 10 | Mert | KPI tiles (research time vs the rival), five risks |
-| 9:30–9:45 | 10 | Mert | Close |
+| 0:10–1:10 | 1 | Vova | Pilot finding, three shifts, "calibrate before you cut", three "we will not" |
+| 1:10–2:05 | 2 | Vova | Waterfall $16.0M to $9.6M, people as the fixed base. 54%, 68%, +$1.8M |
+| 2:05–3:00 | 3 | Vova | Run-rate bars, one-time cost, three asks, plan B |
+| 3:00–3:55 | 4 | Vova | Problem 1, too late: Glow Drops timeline, $40M forecast vs $16M actual |
+| 3:55–4:45 | 5 | Vova | Solution 1: trend feeds, review analytics, 6-month rule, trend engine test |
+| 4:45–5:40 | 6 | Mert | Problem 2, AI blind spots: pilot scorecard, $0.3M saved vs $16.8M at risk |
+| 5:40–6:30 | 7 | Mert | Solution 2: Luma Circle, AI license per segment, human interviewers |
+| 6:30–7:25 | 8 | Mert | Problem 3, money and data leak out: $16M split, 6–10 weeks, ~11 of 50, 3 of 3 |
+| 7:25–8:15 | 9 | Mert | Solution 3: bake-off, contract terms, repository, sandbox, insight leads |
+| 8:15–9:05 | 10 | Mert | 18-month table, gates, five risks |
+| 9:05–9:20 | 10 | Mert | Close |
 
 ---
 
@@ -31,73 +31,73 @@ The slides carry about half the words, so the script says the detail out loud. T
 **Title (0:00–0:10)**
 We're Team 41. Luma's CFO wants 40% out of insights, because of AI. So we started with the AI pilot.
 
-**Slide 1, point of view (0:10–1:15)**
-On paper, the pilot was a win: synthetic respondents matched 9 of 12 concepts.
+**Slide 1, point of view (0:10–1:10)**
+On paper, the pilot was a win: synthetic shoppers matched 9 of 12 concepts.
 But it missed badly on Gen Z, over-predicted premium, and failed on deeper skin tones. Those are Luma's growth customers. AI is right where Luma already knows the answer, and wrong where its growth is.
 So the insights team becomes Luma's customer truth desk. AI does the volume. The team owns the judgment.
-Three shifts. Always-on signals, because a rival already halved its cycle, and Glow Drops failed on a nine-month-old test. Inside the decision, with an insight lead in every launch and pricing call. And owning the customers AI misses, through Luma Circle. Forty percent of its members are not Luma customers yet. We find them through creators.
-One rule: calibrate before you cut. Only proven methods answer.
-And we won't build AI in year one, let synthetic data decide for growth segments, or count the 40% as year-one cash.
+One rule runs through the whole plan: calibrate before you cut. Only methods proven against real launches get to answer.
+And we won't build AI in year one, let synthetic data decide for growth customers, or count the 40% as year-one cash.
 
-**Slide 2, the CFO math (1:15–2:15)**
+**Slide 2, the CFO math (1:10–2:05)**
 40% of $16 million is $6.4 million. But there are no layoffs. The dark base is 24 people, $4.1 million, and it doesn't move.
 So the cut comes out of the other $11.9 million. That's 54%.
-Agencies carry most of it, down 68%. That's mostly volume, not price. Fifty qual projects become eighteen human-led ones plus AI-moderated waves. The tracker gets smaller. Bought surveys shrink to final launch and pricing tests. The 30% AI discount only applies to the AI-moderated work.
-Then we add back $1.8 million a year: Luma Circle, AI tools, the repository, a data partner and privacy. AI isn't free. It sits inside the $9.6 million.
+Agencies carry most of it, down 68%. That's mostly volume, not price. Fifty qual projects become eighteen human-led ones plus AI-moderated waves. The 30% AI discount only applies to that AI work.
+Then we add back $1.8 million a year for Luma Circle, AI tools, the repository, a data partner and privacy. AI isn't free. It sits inside the $9.6 million.
 
-**Slide 3, when savings land (2:15–3:15)**
+**Slide 3, when savings land (2:05–3:00)**
 The savings are real, but they arrive late.
-Q1 cuts volume. We pause studies with no decision owner. That needs no renewal, assuming contracts fix rates, not volumes. Each renewal then steps down to $9.6 million by month twelve.
+Q1 pauses studies nobody asked for. Then each agency renewal steps the run-rate down, to $9.6 million by month twelve.
 Year-one cash is $13 million, only 19% lower, because $1.5 million of one-time work comes first.
 So we ask the CFO: judge us on the month-12 run-rate, fund the one-time cost from savings, and check in every quarter.
-If she needs 40% in year-one cash anyway, the gap is $3.4 million. Freezing new qual for two quarters and skipping the parallel runs and the repository closes about $2.4 million. The rest means a whole year without new qual. That's the too-deep path.
+If she needs 40% in cash this year, the gap is $3.4 million. Closing it means a full year with no new qual, no testing and no repository. That's the too-deep path.
+Behind these numbers are three problems. Here's the first.
 
-**Slide 4, what's at risk (3:15–4:10)**
-Look at the bars. The cut saves $6.4 million a year. One more Glow Drops costs about $16.8 million of gross profit: a 60% miss on an assumed $40 million forecast. That's 2.6 years of savings. And the GDPR ceiling is $72 million.
-Money doesn't show the rest. The pilot failed on the growth customers. AI interviews missed confidence and self-expression. Drop an agency too early and years of research leave with it. And the best people in a bypassed team leave first.
+**Slide 4, problem 1: too late (3:00–3:55)**
+Meet Maya. She's 22 and learns skincare from creators. Last spring her feed moved to gentle routines, so she bought the indie serum built for that. When Glow Drops came out, it felt like last year's product.
+Why? Look at the timeline. The concept was tested nine months before launch and never checked again. Meanwhile, the shift was public, on social. An indie rival read it and launched first.
+The cost: Glow Drops came in at $16 million against a $40 million forecast. That's $24 million of sales and $16.8 million of gross profit. That's 2.6 years of the CFO's saving, gone in one launch.
 
-**Slide 5, sourcing (4:10–4:50)**
-So how does Luma get the capability? Buy the commodity: one platform, review analytics and trend feeds. Partner for the craft: two agencies on new terms. Own what competitors can't copy: Luma Circle, the repository and the Forecast Ledger. Build the trend engine later, only if it passes a backtest. And stop customer data going into free chatbots by day thirty.
-**Mert will show how we execute it, and how a method earns trust.**
+**Slide 5, solution 1 (3:55–4:45)**
+So Luma reads customers every week.
+We buy trend feeds and review analytics. A three-person signals desk sends brand teams a weekly brief. Every theme links back to a real customer comment.
+One new rule: no launch on a concept test older than six months. A flagged shift gets a two-week retest with real customers.
+The innovation team's trend engine waits. It gets built only if a backtest shows it would have caught Glow Drops three months early.
+Cost: $0.45 million a year. It pays for itself if it prevents 3% of one Glow Drops miss. We expect research time per launch to fall from eight weeks to two.
+**Mert will show the second problem: where AI itself goes wrong.**
 
 ---
 
 ## Mert
 
-**Slide 6, renewals and the innovation test (4:50–5:45)**
-Thanks, Vova. All three agency contracts renew this year. That's our leverage.
-Before each renewal, every agency runs its AI on the same closed study with a known outcome. We score them by segment and keep two of three.
-Every contract gets five terms: raw data back in 30 days, AI use disclosed, accuracy by segment, no training on Luma data, and AI work 30% cheaper, as the agency itself claims.
-The innovation team gets a test too: would its tool have caught the Glow Drops shift? Pass, and we build with a partner. Fail, and we keep buying signals.
-Replayed under our plan, the weekly brief flags the shift, and a two-week retest with real Gen Z customers runs before launch.
+**Slide 6, problem 2: AI blind spots (4:45–5:40)**
+Thanks, Vova. Meet Amara. She's 24, with deep skin and warm undertones. Most foundations turn ashy on her, so she checks a brand's deepest shades before she follows it. If they get it wrong, she buys elsewhere and tells her followers why.
+Now look at the pilot. Overall, AI matched 9 of 12 concepts. But by segment, which means a group of customers who buy for different reasons, it missed Gen Z, it got deeper skin tones wrong, and it over-predicted premium.
+Why? AI learns from the past, so it misses new tastes. And it pulls small groups toward the average.
+The trade is on the bars. Swapping real Gen Z and shade samples for AI saves $0.3 million a year. One launch that misses like Glow Drops costs $16.8 million.
 
-**Slide 7, the AI trust map (5:45–6:50)**
-This is the center of our answer: when can AI answer?
-AI answers only where customers are stable and well represented in its data: mainstream screens, copy tests, review themes with real quotes.
-Trends: AI flags, people confirm. Deeper skin tones and premium: Luma Circle measures. Gen Z and identity: humans lead.
-Every pilot miss fell outside the AI zone. Synthetic respondents are stale by construction, and pulled to the average.
-To enter the zone, a method needs an 85% match in every segment, traced outputs, a retest every six months, and approval from the Head of Insights and Legal.
-The pilot scored 75%. So today, AI shortlists and real customers decide.
+**Slide 7, solution 2 (5:40–6:30)**
+So Luma owns a panel of exactly the customers AI gets wrong. Luma Circle: 10,000 opted-in shoppers, 40% not yet Luma customers, every skin tone and age band filled. Answers in 48 hours.
+AI earns a license, segment by segment. It runs side by side with real customers on eight studies. It answers alone only after an 85% match in every segment. The pilot scored 75%, so today AI shortlists and real customers decide.
+Confidence, identity and shade stay with human interviewers.
+The net cost is zero. The Circle replaces samples we already buy. Skin tone is sensitive data, so legal approves consent before the first invite.
 
-**Slide 8, first 90 days (6:50–7:50)**
-Ninety days, three steps.
-Govern: an AI policy, a sandbox, and a legal fast lane for public data. Luma Circle starts with consent. Skin tone can reveal ethnic origin, so legal reviews first and members opt in explicitly.
-Prove: review analysis and trend signals go live, AI runs against real customers, and the agencies do their bake-off.
-Commit: Renewal 1 signed, the Ledger live, and the first 2,000 Circle members invited, 40% non-buyers, US first.
-Every action has an owner. The CFO and CMO sponsor it. The Head of Insights owns it.
-The day-90 test: screening in two weeks, zero leaks, and a $14 million run-rate.
+**Slide 8, problem 3: money and data leak out (6:30–7:25)**
+The third problem is inside Luma. A brand manager has a pricing call on Friday. The agency study lands in eight weeks. So she pastes 2,000 customer reviews into a free chatbot.
+Look at where the money goes: $9.4 million, 59% of the budget, to three agencies. Studies take six to ten weeks, so leaders decide first. About 11 of 50 studies have no decision owner. And the recordings stay on agency drives, where Luma can't search them.
+If that customer data leaks, the GDPR ceiling is $72 million.
+The good news: all three contracts renew within twelve months. That's the window.
 
-**Slide 9, 18 months (7:50–8:40)**
-Over 18 months: govern, re-contract, then differentiate, with a go or no-go gate before each phase.
-Renewals land at months three, six and ten. Luma Circle grows to 10,000 members.
-Gate one: zero leaks. Gate two: the repository live and legal approval, or no build.
-Then the Circle grounds synthetic customers, segment by segment.
-And it's the same 24 people in new jobs, led by eight insight leads inside decisions.
+**Slide 9, solution 3 (7:25–8:15)**
+So we use the renewals. At each one, every agency runs its AI on a past study with a known result. The best two stay. Agency spend falls from $9.4 million to $3 million.
+Every new contract gets five terms. The key one: raw data comes back to Luma within 30 days.
+Luma owns one repository of every study. One approved AI platform goes into a sandbox by day 30, so customer data stops going into free chatbots.
+And eight of the 24 become insight leads, with a seat in every launch and pricing decision. We expect insight before 95% of those calls, up from about 30%.
 
-**Slide 10, metrics and risks (8:40–9:30)**
-We measure decisions influenced, not reports shipped.
-Research time per launch drops from eight weeks to two. If a rival halved its cycle, research can't be the slow step. Decisions with insight first go from about 30% to 95%. Forecast error is scored on the Ledger. And the run-rate is $9.6 million.
-Five risks, managed from day one: leaks, over-trusted AI, data stuck at agencies, a bypassed team, and short savings. If savings lag, we cut agency volume first, never the real-customer checks.
+**Slide 10, the plan (8:15–9:05)**
+Here are all three problems on one plan.
+The first 90 days run on public data while legal reviews the rest. By month twelve, the renewals are done, the Circle has 10,000 members, and the run-rate is $9.6 million. By month eighteen, a study takes two weeks and AI is licensed or refused, segment by segment.
+Three gates: zero data leaks at month three, the repository and legal sign-off before any build at month nine, and $9.6 million at month twelve.
+Five risks we manage from day one. If savings lag, we cut agency volume first, never the real-customer checks.
 
-**Close (9:30–9:45)**
+**Close (9:05–9:20)**
 AI does the volume. The team owns the judgment. Luma calibrates before it cuts. That's how Luma hits $9.6 million without another Glow Drops. Thank you.

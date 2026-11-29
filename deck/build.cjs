@@ -5,8 +5,8 @@
 const pptxgen = require("pptxgenjs");
 
 const OUT = process.argv[2] || __dirname + "/../out/Team 41 - Luma.pptx";
-const BG = "FAF8F5", INK = "1E1B1C", BERRY = "8E2C48";
-const H = "Newsreader", B = "Inter";
+const BG = "FFFFFF", INK = "161616", BERRY = "8E2C48";
+const H = "Helvetica Neue Medium", B = "Helvetica Neue";
 
 const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE"; // 13.333 x 7.5
@@ -37,7 +37,7 @@ function slide() {
   return pres.addSlide({ masterName: "BASE" });
 }
 function title(s, text, o = {}) {
-  s.addText(text, { x: L, y: 0.38, w: CW, h: 0.95, fontFace: H, fontSize: 25, ...ink, valign: "top", margin: 0, lineSpacingMultiple: 0.95, ...o });
+  s.addText(text, { x: L, y: 0.38, w: CW, h: 0.95, fontFace: H, fontSize: 24, ...ink, valign: "top", margin: 0, lineSpacingMultiple: 0.98, ...o });
 }
 function txt(s, text, o) {
   s.addText(text, { fontFace: B, fontSize: 12, ...ink, margin: 0, valign: "top", lineSpacingMultiple: 1.05, ...o });
@@ -54,18 +54,21 @@ const br = (t, o = {}) => ({ text: t, options: { breakLine: true, ...o } });
 
 // Table helper: rows of strings or {text, options}. First row is the header.
 function table(s, rows, o) {
-  const { header = true, fontSize = 10.5, colW, ...rest } = o;
+  // Full light grid, grey header row, first column left, the rest centered unless `align` says otherwise.
+  const { header = true, fontSize = 10.5, colW, align, ...rest } = o;
+  const line = { pt: 0.75, color: "D4D4D4" };
   const data = rows.map((r, i) => r.map((c, j) => {
     const cell = typeof c === "string" ? { text: c } : c;
     const isHead = header && i === 0;
     return {
       text: cell.text,
       options: {
-        fontFace: B, fontSize: isHead ? fontSize - 1 : fontSize, color: INK,
+        fontFace: B, fontSize: isHead ? fontSize - 0.5 : fontSize, color: INK,
         bold: isHead || (j === 0 && !!o.boldFirst),
-        transparency: isHead ? 35 : 0,
-        valign: "middle", margin: [3, 6, 3, 6],
-        border: [{ type: "none" }, { type: "none" }, { pt: 0.5, color: "D9D5D2" }, { type: "none" }],
+        align: isHead ? "center" : align ? align[j] : (j === 0 ? "left" : "center"),
+        valign: "middle", margin: [5, 9, 5, 9],
+        fill: { color: isHead ? "F2F2F2" : "FFFFFF" },
+        border: [line, line, line, line],
         ...cell.options,
       },
     };
@@ -77,12 +80,12 @@ function table(s, rows, o) {
 {
   const s = slide();
   txt(s, "Team 41", { x: L, y: 0.6, w: 4, h: 0.4, fontSize: 14, ...berry, bold: true });
-  s.addText([br("From report factory"), p("to customer truth desk", { italic: true, color: BERRY })],
-    { x: L, y: 2.1, w: 11.5, h: 2.0, fontFace: H, fontSize: 54, ...ink, margin: 0, lineSpacingMultiple: 0.95, valign: "top" });
+  s.addText([br("From report factory"), p("to customer truth desk", { color: BERRY })],
+    { x: L, y: 2.1, w: 11.5, h: 2.0, fontFace: H, fontSize: 50, ...ink, margin: 0, lineSpacingMultiple: 1.0, valign: "top" });
   txt(s, "How Luma Beauty should generate, interpret and act on customer intelligence in the age of AI",
     { x: L, y: 4.35, w: 11.8, h: 0.5, fontSize: 17, ...muted });
   rule(s, L, 5.3, 1.2, { color: BERRY, transparency: 0, width: 1.5 });
-  txt(s, "BCEC x HBSA Bain & Company Case Competition  ·  November 2026", { x: L, y: 5.5, w: 10, h: 0.4, fontSize: 12, ...faint });
+  txt(s, "BCEC x HBSA Bain & Company Case Competition", { x: L, y: 5.5, w: 10, h: 0.4, fontSize: 12, ...faint });
 }
 
 // Content slides 1-10 live in slides.cjs.
@@ -102,7 +105,7 @@ require("./slides.cjs")({ pres, slide, title, txt, rule, source, b, p, br, table
     const x = L + (i % 2) * 6.15, y = 1.6 + Math.floor(i / 2) * 2.4;
     rule(s, x, y, 5.9);
     txt(s, h, { x, y: y + 0.12, w: 5.9, h: 0.35, fontSize: 13.5, bold: true, ...(i === 2 ? berry : ink) });
-    txt(s, t, { x, y: y + 0.55, w: 5.9, h: 1.7, fontSize: 11.5, ...muted });
+    txt(s, t, { x, y: y + 0.55, w: 5.9, h: 1.75, fontSize: 13, ...muted });
   });
 }
 

@@ -35,13 +35,13 @@ every method, AI, agency or human, on a **Forecast Ledger** against real launche
 | 1 | Point of view: the customer truth desk, and what Luma should not do |
 | 2 | The CFO math: with no layoffs, 40% of the budget is 54% of everything else |
 | 3 | When savings land: $9.6M run-rate by month 12, $1.5M one-time cost |
-| 4 | What is at risk: one more Glow Drops costs 2.6 years of savings |
-| 5 | Sourcing: buy, partner, own, build later, stop |
-| 6 | Agency renewals as leverage, and the innovation team's backtest |
-| 7 | The AI trust map: every pilot miss fell outside the box where AI can answer |
-| 8 | First 90 days |
-| 9 | 18-month roadmap with gates |
-| 10 | Metrics and the five risks |
+| 4 | Problem 1: Luma hears customers months late ($24M of Glow Drops sales missed) |
+| 5 | Solution 1: read customers weekly, re-check every concept before launch |
+| 6 | Problem 2: the cheap AI answer is wrong for Gen Z, deeper skin tones and premium |
+| 7 | Solution 2: Luma Circle, and AI licensed segment by segment |
+| 8 | Problem 3: agency reports arrive late, go unused, and the data stays with agencies |
+| 9 | Solution 3: three agencies to two, Luma's data back, insight in the room |
+| 10 | One 18-month plan, gates and the five risks |
 
 ---
 

@@ -1,27 +1,85 @@
-# Team 41: Luma Beauty case
+<div align="center">
 
-BCEC x HBSA Bain & Company Case Competition, Fall 2026.
+# From report factory to customer truth desk
 
-- Brief: `case/luma-case-brief.pdf`
-- Deck source: `deck/build.cjs` (pptxgenjs), output in `out/`
-- Budget model: `model/budget.py` (every dollar figure in the deck)
-- Sources: `research/sources.md`
-- Teammate prompts: `prompts/`
+**How should a beauty brand use AI to understand its customers when the CFO is cutting the research budget by 40%?**
+Luma's insights team becomes its **customer truth desk**. **AI does the volume, the team owns the judgment.** Luma
+recruits the customers AI gets wrong into **Luma Circle**, an owned panel balanced by skin tone and age, and scores
+every method, AI, agency or human, on a **Forecast Ledger** against real launches. Only proven methods answer.
 
-## Dates
+<br/>
 
-| What | When |
-| --- | --- |
-| Submission (one person, anonymous deck) | Sun Nov 29, 11:59pm PT |
-| Finalists announced (top 5) | Dec 1 |
-| Live final, Chou N100 Haas | Dec 3, 6 to 8pm: 10 min talk + 5 min Q&A |
+![Case](https://img.shields.io/badge/Bain_%26_Company_case-8E2C48?style=for-the-badge)
+![Python](https://img.shields.io/badge/Python_budget_model-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![JavaScript](https://img.shields.io/badge/pptxgenjs_deck-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Keynote](https://img.shields.io/badge/Keynote_export-1B1B18?style=for-the-badge&logo=apple&logoColor=white)
 
-## Rules that bite
+<br/>
 
-- Max 10 content slides (title, AI disclosure and references slides don't count).
-- Answer Q1 (CFO, full cost) and Q2 (90 days, 18 months, metrics, risks), plus one more. We chose sourcing.
-- No identifying info in the deck. Only "Team 41" on the title slide and in the filename.
-- AI disclosure slide required.
+<img src="docs/hero.png" alt="Point of view slide: Luma's insights team should become its customer truth desk" width="760">
+
+<br/>
+
+</div>
+
+---
+
+**Competition:** BCEC x HBSA Bain & Company Case Competition, UC Berkeley<br/>
+**Case:** The Luma Challenge: Reimagining Customer Insights<br/>
+**Questions:** the CFO conversation, making it stick, and sourcing the capability<br/>
+**Team:** Team 41<br/>
+**Deck:** [`out/Team 41 - Luma.pdf`](out/Team%2041%20-%20Luma.pdf), 10 slides plus title, AI disclosure and references
+
+| Slide | What you'll find |
+|------|------------------|
+| 1 | Point of view: the customer truth desk, and what Luma should not do |
+| 2 | The CFO math: with no layoffs, 40% of the budget is 54% of everything else |
+| 3 | When savings land: $9.6M run-rate by month 12, $1.5M one-time cost |
+| 4 | What is at risk: one more Glow Drops costs 2.6 years of savings |
+| 5 | Sourcing: buy, partner, own, build later, stop |
+| 6 | Agency renewals as leverage, and the innovation team's backtest |
+| 7 | The AI trust map: every pilot miss fell outside the box where AI can answer |
+| 8 | First 90 days |
+| 9 | 18-month roadmap with gates |
+| 10 | Metrics and the five risks |
+
+---
+
+## The idea
+
+The pilot looked like a win: synthetic respondents matched **9 of 12** concepts. But the 3 misses were **Gen Z,
+deeper skin tones and premium**, exactly where Luma's growth is. Synthetic customers are **stale by construction**
+(they learn from the past) and **pulled to the average** (they flatten minority groups). So:
+
+- **AI answers** only where customers are stable and well represented in its training data.
+- **Luma Circle** answers for everyone else in 48 hours, with real customers who opted in.
+- **The Forecast Ledger** decides which methods have earned the right to answer.
+
+## The numbers
+
+| | Today | Month 12 |
+|------|------|------|
+| Insights team, 24 people (no layoffs) | $4.1M | $4.1M |
+| Agencies | $9.4M | $3.0M |
+| Luma Circle, AI tools, repository, partner, privacy | | $1.8M |
+| Data feeds and other | $2.5M | $0.7M |
+| **Total** | **$16.0M** | **$9.6M** |
+
+Year-one cash is $13.0M (19% below today) because of $1.5M one-time cost and renewals at months 3, 6 and 10.
+Every figure comes from [`model/budget.py`](model/budget.py), which asserts the totals. Every assumption and its source
+is in [`research/sources.md`](research/sources.md).
+
+## Repo
+
+| Path | What it is |
+|------|------------|
+| [`case/luma-case-brief.pdf`](case/luma-case-brief.pdf) | The case brief and judging rubric |
+| [`deck/build.cjs`](deck/build.cjs), [`deck/slides.cjs`](deck/slides.cjs) | The deck, built with pptxgenjs |
+| [`model/budget.py`](model/budget.py) | Budget model and savings bridge |
+| [`research/sources.md`](research/sources.md) | Outside research and assumptions |
+| [`docs/script.md`](docs/script.md) | 10-minute talk for 2 speakers |
+| [`docs/qa-prep.md`](docs/qa-prep.md) | 25 hardest judge questions with answers |
+| [`docs/judge-review.md`](docs/judge-review.md) | Our deck scored against the rubric |
 
 ## Build
 
@@ -29,5 +87,13 @@ BCEC x HBSA Bain & Company Case Competition, Fall 2026.
 cd deck && npm install && cd ..
 python3 model/budget.py
 node deck/build.cjs "$PWD/out/Team 41 - Luma.pptx"
-./deck/render.sh   # Keynote must be open; writes the PDF and out/png/
+./deck/render.sh   # Keynote open; writes the PDF, scrubs its metadata to "Team 41", and renders out/png/
 ```
+
+## Dates
+
+| What | When |
+|------|------|
+| Submission | Sun Nov 29, 11:59pm PT |
+| Finalists (top 5) | Dec 1 |
+| Live final, Chou N100 at Haas | Dec 3, 6 to 8pm, 10 min talk + 5 min Q&A |

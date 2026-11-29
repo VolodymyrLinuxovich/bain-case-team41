@@ -1,7 +1,7 @@
 // Content slides 1-10. Lean text, one visual per slide. Detail lives in docs/script.md and docs/qa-prep.md.
 // All dollar figures come from model/budget.py.
 module.exports = function contentSlides(k) {
-  const { pres, slide, title, txt, rule, source, b, p, br, L, CW, H, B, INK, BERRY, BG, ink, muted, faint, berry } = k;
+  const { pres, slide, title, txt, rule, source, b, p, br, table, L, CW, H, B, INK, BERRY, BG, ink, muted, faint, berry } = k;
   const box = (s, x, y, w, h, o = {}) => s.addShape(pres.shapes.RECTANGLE, { x, y, w, h, line: { type: "none" }, fill: { color: INK, transparency: 95 }, ...o });
   const bar = (s, x, y, w, h, color, transparency = 0) => s.addShape(pres.shapes.RECTANGLE, { x, y, w, h, line: { type: "none" }, fill: { color, transparency } });
   const big = (s, text, o) => txt(s, text, { fontFace: H, fontSize: 44, ...berry, ...o });
@@ -10,7 +10,7 @@ module.exports = function contentSlides(k) {
   // ---------------------------------------------------------------- 1. Point of view
   {
     const s = slide();
-    title(s, [p("Luma’s insights team should become its "), p("customer truth desk", { italic: true, color: BERRY }), p(". AI does the volume. The team owns the judgment.")]);
+    title(s, "Luma’s insights team should become its customer truth desk: AI does the volume, the team owns the judgment");
     const cols = [
       ["Always-on signals", "Glow Drops failed on a 9-month-old test. Live signals catch a shift in weeks."],
       ["Inside the decision", "An insight lead in every launch and pricing call. Routine answers in 48 hours."],
@@ -156,7 +156,7 @@ module.exports = function contentSlides(k) {
   // ---------------------------------------------------------------- 5. Sourcing board
   {
     const s = slide();
-    title(s, [p("Sourcing: buy the commodity, partner for the craft, own what makes Luma different, "), p("build last", { italic: true, color: BERRY })]);
+    title(s, "Buy the commodity, partner for the craft, own what makes Luma different, and build last");
     const cols = [
       ["Buy", "Vendors improve faster than Luma could", ["One AI research platform, ~30 seats", "Review analytics that trace every theme", "Social and retail trend feeds"]],
       ["Partner", "Craft Luma can’t staff", ["2 agencies on new AI terms", "Deep qual and ethnography", "Inclusive recruiting, shade studies"]],
@@ -179,82 +179,110 @@ module.exports = function contentSlides(k) {
     source(s, "Skills: train all 24, borrow one analyst from the central data team, keep a data-science partner on retainer. No new hires.");
   }
 
-  // ---------------------------------------------------------------- 6. Renewals + innovation test
+  // ---------------------------------------------------------------- 6. Agency renewals + innovation decision tree
   {
     const s = slide();
-    title(s, "Use the three agency renewals as leverage, and make the innovation team prove its idea first");
-    txt(s, "Before each renewal: a bake-off", { x: L, y: 1.6, w: 6.8, h: 0.35, fontSize: 13.5, bold: true });
-    const flow = ["Same closed study, known outcome", "Score each agency’s AI by segment", "Keep 2 of 3"];
-    const fw = 2.05, fg = 0.3;
-    flow.forEach((t, i) => {
-      const x = L + i * (fw + fg), last = i === 2;
-      box(s, x, 2.05, fw, 1.0, last ? { fill: { color: BERRY } } : {});
-      txt(s, t, { x: x + 0.15, y: 2.05, w: fw - 0.3, h: 1.0, fontSize: 12.5, valign: "middle", align: "center", ...(last ? { color: BG, bold: true } : ink) });
-      if (i < 2) txt(s, "→", { x: x + fw, y: 2.05, w: fg, h: 1.0, fontSize: 16, align: "center", valign: "middle", ...faint });
-    });
-    txt(s, "New terms in every contract", { x: L, y: 3.45, w: 6.8, h: 0.35, fontSize: 13.5, bold: true });
-    const terms = [["Data", "Raw files back to Luma in 30 days"], ["Disclosure", "What AI did, what a human checked"], ["Proof", "Accuracy by segment"], ["Privacy", "No training on Luma data"], ["Price", "AI work at least 30% cheaper"]];
-    terms.forEach(([k2, v], i) => {
-      const y = 3.9 + i * 0.47;
-      rule(s, L, y, 6.75);
-      txt(s, k2, { x: L, y: y + 0.08, w: 1.5, h: 0.35, fontSize: 12, bold: true, ...berry });
-      txt(s, v, { x: L + 1.5, y: y + 0.08, w: 5.2, h: 0.35, fontSize: 12, ...muted });
+    title(s, "Use the three renewals to reprice, re-scope and go from three agencies to two, and make the innovation team prove its idea first");
+    const hdr = (t) => ({ text: t, options: { bold: true, color: INK, transparency: 0 } });
+    table(s, [
+      ["", hdr("Agency A"), hdr("Agency B"), hdr("Agency C")],
+      ["AI maturity (assumed)", "High", "Medium", "Low"],
+      ["Contract renews", "Month 3", "Month 6", "Month 10"],
+      ["Bake-off must show", "Its 30% saving holds in every segment", "Human depth AI cannot match", "It can close the gap"],
+      ["Role after renewal", "AI-moderated waves, continuous tracker", "Deep qual, ethnography, shade studies", { text: "Exit. Volume moves to A and Luma Circle", options: { color: BERRY, bold: true } }],
+    ], { x: L, y: 1.75, w: 7.3, colW: [1.9, 1.8, 1.8, 1.8], fontSize: 11, rowH: 0.5, boldFirst: true });
+    txt(s, "Bake-off: each agency runs its AI method on the same closed study with a known outcome, scored segment by segment.", { x: L, y: 4.7, w: 7.3, h: 0.45, fontSize: 10.5, ...faint });
+    txt(s, "Terms in every new contract", { x: L, y: 5.25, w: 7.3, h: 0.3, fontSize: 12, bold: true });
+    const terms = ["Raw data back to Luma in 30 days", "AI use disclosed per deliverable", "Accuracy shown by segment", "No vendor training on Luma data", "AI work priced 30% lower"];
+    const tw = (7.3 - 0.15 * 4) / 5;
+    terms.forEach((t, i) => {
+      const x = L + i * (tw + 0.15);
+      rule(s, x, 5.62, tw, { color: BERRY, transparency: 0, width: 1.25 });
+      txt(s, t, { x, y: 5.72, w: tw, h: 0.7, fontSize: 10.5, ...muted });
     });
 
-    const x = 7.85, w = RIGHT - x;
-    box(s, x, 1.6, w, 4.85);
-    const ix = x + 0.3, iw = w - 0.6;
-    txt(s, "The innovation team’s test", { x: ix, y: 1.8, w: iw, h: 0.35, fontSize: 13.5, bold: true });
-    txt(s, "“Would it have caught the Glow Drops shift before launch?”", { x: ix, y: 2.2, w: iw, h: 0.9, fontFace: H, fontSize: 19, italic: true, ...berry });
-    txt(s, [
-      br("Backtest 18 months of public data.", { bold: true, color: INK }),
-      br("Pass: build with a partner from month 9, capped at $0.5M."),
-      br("Fail: keep buying signals.", { paraSpaceAfter: 10 }),
-      br("Glow Drops, replayed", { bold: true, color: BERRY }),
-      p("The weekly brief flags the shift. A 2-week retest with real Gen Z customers runs before launch."),
-    ], { x: ix, y: 3.25, w: iw, h: 3.0, fontSize: 12.5, ...muted, paraSpaceAfter: 4 });
+    // decision tree, outlined nodes and thin connectors
+    const x = 8.45, w = RIGHT - x;
+    txt(s, "Innovation team’s trend engine", { x, y: 1.75, w, h: 0.3, fontSize: 12, bold: true });
+    const node = (nx, ny, nw, nh, t, strong) => {
+      s.addShape(pres.shapes.RECTANGLE, { x: nx, y: ny, w: nw, h: nh, fill: { color: strong ? BERRY : BG }, line: { color: strong ? BERRY : INK, width: 0.75, transparency: strong ? 0 : 40 } });
+      txt(s, t, { x: nx + 0.12, y: ny, w: nw - 0.24, h: nh, fontSize: 10.5, valign: "middle", ...(strong ? { color: BG, bold: true } : ink) });
+    };
+    const line = (x1, y1, x2, y2) => s.addShape(pres.shapes.LINE, { x: Math.min(x1, x2), y: Math.min(y1, y2), w: Math.abs(x2 - x1), h: Math.abs(y2 - y1), line: { color: INK, transparency: 50, width: 0.75 } });
+    node(x, 2.2, w, 0.95, "Backtest 18 months of public data: would it have flagged the Glow Drops shift 3+ months early?", false);
+    const mid = x + w / 2, bw2 = (w - 0.3) / 2;
+    line(mid, 3.15, mid, 3.45);
+    line(x + bw2 / 2, 3.45, x + w - bw2 / 2, 3.45);
+    line(x + bw2 / 2, 3.45, x + bw2 / 2, 3.7);
+    line(x + w - bw2 / 2, 3.45, x + w - bw2 / 2, 3.7);
+    txt(s, "Pass", { x, y: 3.75, w: bw2, h: 0.25, fontSize: 10, bold: true, align: "center", ...berry });
+    txt(s, "Fail", { x: x + bw2 + 0.3, y: 3.75, w: bw2, h: 0.25, fontSize: 10, bold: true, align: "center", ...faint });
+    node(x, 4.05, bw2, 1.0, "Build with a partner from month 9, capped at $0.5M", true);
+    node(x + bw2 + 0.3, 4.05, bw2, 1.0, "Keep buying signal feeds. No sunk cost", false);
+    txt(s, "No build before an owner is named: insights owns use, the central data team and a partner maintain it.", { x, y: 5.35, w, h: 0.75, fontSize: 10.5, ...faint });
   }
 
-  // ---------------------------------------------------------------- 7. Trust map 2x2
+  // ---------------------------------------------------------------- 7. Trust map, consulting 2x2 with plotted use cases
   {
     const s = slide();
-    title(s, [p("AI answers only where customers are stable and well represented. "), p("Every pilot miss fell outside that box.", { italic: true, color: BERRY })]);
-    const gx = L + 0.95, gy = 1.95, qw = 3.35, qh = 2.15, gap = 0.08;
-    txt(s, "Well represented in AI data", { x: L - 0.05, y: gy + 0.1, w: 0.9, h: 0.6, fontSize: 9.5, ...faint });
-    txt(s, "Poorly represented", { x: L - 0.05, y: gy + qh + gap + 0.1, w: 0.9, h: 0.6, fontSize: 9.5, ...faint });
-    txt(s, "Stable customers", { x: gx, y: gy - 0.32, w: qw, h: 0.25, fontSize: 9.5, ...faint });
-    txt(s, "Fast-changing customers", { x: gx + qw + gap, y: gy - 0.32, w: qw, h: 0.25, fontSize: 9.5, ...faint });
-    const quads = [
-      [0, 0, "AI answers", "Mainstream concept screens, copy tests, review themes with real quotes.", "Pilot: 9 of 12 matched", true],
-      [1, 0, "AI spots, humans confirm", "Ingredient and routine trends. Real customers confirm in 2 weeks.", "Glow Drops lived here", false],
-      [0, 1, "Real customers measure", "Shade range, deeper skin tones, premium prices. Luma Circle, 48 hours.", "Pilot: missed deeper tones, premium", false],
-      [1, 1, "Humans lead", "Gen Z, identity, self-expression. Human qual. AI only transcribes.", "Pilot: missed Gen Z, emotion", false],
+    title(s, "AI answers only where customers are stable and well represented in its data, and every pilot miss fell outside that zone");
+    const px = L + 0.55, py = 1.85, pw = 7.0, ph = 4.35;
+    // AI zone shading (top-left quadrant), axes, midlines
+    s.addShape(pres.shapes.RECTANGLE, { x: px, y: py, w: pw / 2, h: ph / 2, fill: { color: BERRY, transparency: 90 }, line: { type: "none" } });
+    s.addShape(pres.shapes.LINE, { x: px, y: py - 0.1, w: 0, h: ph + 0.1, line: { color: INK, width: 1, transparency: 30, beginArrowType: "triangle" } });
+    s.addShape(pres.shapes.LINE, { x: px, y: py + ph, w: pw + 0.1, h: 0, line: { color: INK, width: 1, transparency: 30, endArrowType: "triangle" } });
+    s.addShape(pres.shapes.LINE, { x: px + pw / 2, y: py, w: 0, h: ph, line: { color: INK, width: 0.75, transparency: 70, dashType: "dash" } });
+    s.addShape(pres.shapes.LINE, { x: px, y: py + ph / 2, w: pw, h: 0, line: { color: INK, width: 0.75, transparency: 70, dashType: "dash" } });
+    txt(s, "Well represented in AI training data", { x: L - 0.05, y: py - 0.38, w: 4, h: 0.25, fontSize: 9.5, bold: true, ...muted });
+    txt(s, "Customers change fast", { x: px + pw - 2.6, y: py + ph + 0.1, w: 2.7, h: 0.25, fontSize: 9.5, bold: true, align: "right", ...muted });
+    txt(s, "Stable", { x: px, y: py + ph + 0.1, w: 1.5, h: 0.25, fontSize: 9.5, ...faint });
+    txt(s, "Poorly", { x: L - 0.05, y: py + ph - 0.3, w: 0.55, h: 0.25, fontSize: 9.5, ...faint });
+    const ql = [[0, 0, "AI ANSWERS", true], [1, 0, "AI FLAGS, PEOPLE CONFIRM"], [0, 1, "REAL CUSTOMERS MEASURE"], [1, 1, "PEOPLE LEAD"]];
+    ql.forEach(([cx, cy, t, ok]) => txt(s, t, { x: px + cx * pw / 2 + 0.15, y: py + cy * ph / 2 + 0.12, w: pw / 2 - 0.3, h: 0.25, fontSize: 10, bold: true, charSpacing: 0.5, ...(ok ? berry : faint) }));
+    // plotted use cases: [x 0-1 change, y 0-1 representation, label, kind]
+    const pts = [
+      [0.16, 0.8, "Mainstream concept screening", "hit"],
+      [0.3, 0.64, "Copy and claim tests", "hit"],
+      [0.12, 0.6, "Review themes", "hit"],
+      [0.62, 0.76, "Ingredient trends", "gd"],
+      [0.33, 0.32, "Premium pricing", "miss"],
+      [0.14, 0.16, "Shade range, deeper tones", "miss"],
+      [0.8, 0.3, "Gen Z preferences", "miss"],
+      [0.62, 0.12, "Confidence, self-expression", "miss"],
     ];
-    quads.forEach(([cx, cy, head, body, pilot, ok]) => {
-      const x = gx + cx * (qw + gap), y = gy + cy * (qh + gap);
-      box(s, x, y, qw, qh, ok ? { fill: { color: BERRY, transparency: 86 } } : {});
-      txt(s, head, { x: x + 0.2, y: y + 0.15, w: qw - 0.4, h: 0.4, fontFace: H, fontSize: 18, ...(ok ? berry : ink) });
-      txt(s, body, { x: x + 0.2, y: y + 0.62, w: qw - 0.4, h: 0.9, fontSize: 11.5, ...muted });
-      txt(s, pilot, { x: x + 0.2, y: y + qh - 0.45, w: qw - 0.4, h: 0.3, fontSize: 10.5, bold: true, ...(ok ? berry : ink) });
+    pts.forEach(([u, v, label, kind]) => {
+      const cx = px + u * pw, cy = py + (1 - v) * ph, r = 0.16;
+      if (kind === "gd") {
+        s.addShape(pres.shapes.DIAMOND, { x: cx - r, y: cy - r, w: 2 * r, h: 2 * r, fill: { color: INK }, line: { type: "none" } });
+      } else {
+        s.addShape(pres.shapes.OVAL, { x: cx - r / 1.3, y: cy - r / 1.3, w: 2 * r / 1.3, h: 2 * r / 1.3, fill: { color: kind === "miss" ? BERRY : INK, transparency: kind === "miss" ? 0 : 30 }, line: { color: BG, width: 1.5 } });
+      }
+      txt(s, label, { x: cx + 0.2, y: cy - 0.14, w: 2.3, h: 0.28, fontSize: 10.5, ...ink });
+    });
+    // legend
+    const ly = py + ph + 0.5;
+    [["hit", "Pilot matched real survey"], ["miss", "Pilot missed"], ["gd", "Glow Drops shift"]].forEach(([kind, t], i) => {
+      const lx = px + i * 2.45;
+      if (kind === "gd") s.addShape(pres.shapes.DIAMOND, { x: lx, y: ly + 0.03, w: 0.2, h: 0.2, fill: { color: INK }, line: { type: "none" } });
+      else s.addShape(pres.shapes.OVAL, { x: lx, y: ly + 0.04, w: 0.18, h: 0.18, fill: { color: kind === "miss" ? BERRY : INK, transparency: kind === "miss" ? 0 : 30 }, line: { type: "none" } });
+      txt(s, t, { x: lx + 0.28, y: ly, w: 2.1, h: 0.26, fontSize: 10, ...muted });
     });
 
-    const x = 8.95, w = RIGHT - x;
-    txt(s, "Why AI breaks outside it", { x, y: 1.65, w, h: 0.35, fontSize: 13.5, bold: true });
+    const x = 8.75, w = RIGHT - x;
+    txt(s, "Why AI fails outside the zone", { x, y: 1.85, w, h: 0.3, fontSize: 12, bold: true });
     txt(s, [
-      br("Stale by construction", { bold: true, color: INK }),
-      br("It learns from the past. It can’t see a new shift.", { paraSpaceAfter: 8 }),
-      br("Pulled to the average", { bold: true, color: INK }),
-      p("It flattens minority groups toward the mean."),
-    ], { x, y: 2.05, w, h: 1.9, fontSize: 12, ...muted, paraSpaceAfter: 2 });
-    rule(s, x, 4.1, w);
-    txt(s, "A license to answer", { x, y: 4.22, w, h: 0.35, fontSize: 13, bold: true, ...berry });
+      br("1.  Stale by construction. It learns from the past, so it cannot see a new shift."),
+      p("2.  Pulled to the average. It flattens minority groups toward the mean."),
+    ], { x, y: 2.25, w, h: 1.4, fontSize: 11.5, ...muted, paraSpaceAfter: 6 });
+    rule(s, x, 3.8, w);
+    txt(s, "How a method earns the zone", { x, y: 3.95, w, h: 0.3, fontSize: 12, bold: true, ...berry });
     txt(s, [
-      br("85% match in every segment"),
+      br("85% match with real customers in every segment"),
       br("Every output traced to real data"),
       p("Re-tested every 6 months"),
-    ], { x, y: 4.62, w, h: 1.1, fontSize: 12, ...muted, paraSpaceAfter: 4 });
-    txt(s, "The pilot’s 75% fails the bar. AI shortlists, real customers decide.", { x, y: 5.8, w, h: 0.6, fontSize: 11, bold: true, ...ink });
-    source(s, "Bain, “Synthetic Customers Earn Their Stripes” (~90% once built on internal data). Li, Li and Qiu (2025); Kim et al. (2025). Monk Skin Tone Scale.");
+    ], { x, y: 4.35, w, h: 1.1, fontSize: 11.5, ...muted, paraSpaceAfter: 4 });
+    txt(s, "Today the pilot scores 75%, so AI shortlists and real customers decide.", { x, y: 5.55, w, h: 0.6, fontSize: 11, bold: true, ...ink });
+    source(s, "Placement is our judgment from the pilot results. Bain, “Synthetic Customers Earn Their Stripes.” Li, Li and Qiu (2025); Kim et al. (2025).");
   }
 
   // ---------------------------------------------------------------- 8. First 90 days
@@ -284,52 +312,52 @@ module.exports = function contentSlides(k) {
     tests.forEach((t, i) => txt(s, t, { x: L + 2.2 + i * 2.45, y: 5.45, w: 2.35, h: 0.95, fontSize: 12.5, valign: "middle", ...ink }));
   }
 
-  // ---------------------------------------------------------------- 9. 18-month roadmap (Gantt)
+  // ---------------------------------------------------------------- 9. 18-month roadmap, consulting Gantt
   {
     const s = slide();
-    title(s, "18 months: govern, re-contract, then differentiate, with a gate before each phase");
-    const x0 = L + 2.3, mw = (RIGHT - x0) / 18, y0 = 1.95, lh = 0.56;
-    // month axis and phase bands
-    const phases = [[0, 3, "Govern and prove"], [3, 9, "Re-contract"], [9, 18, "Differentiate"]];
+    title(s, "18-month roadmap: govern, re-contract, then differentiate, with a go or no-go gate before each phase");
+    const x0 = L + 2.2, mw = (RIGHT - x0) / 18, y0 = 2.3, lh = 0.5;
+    // phase chevrons
+    const phases = [[0, 3, "1. Govern"], [3, 9, "2. Re-contract"], [9, 18, "3. Differentiate"]];
     phases.forEach(([a, z, t], i) => {
-      bar(s, x0 + a * mw, y0 - 0.42, (z - a) * mw - 0.04, 0.08, BERRY, 60 - i * 30);
-      txt(s, t, { x: x0 + a * mw, y: y0 - 0.33, w: (z - a) * mw, h: 0.28, fontSize: 10.5, bold: true, ...ink });
+      s.addShape(i === 0 ? pres.shapes.PENTAGON : pres.shapes.CHEVRON, { x: x0 + a * mw, y: 1.6, w: (z - a) * mw + 0.12, h: 0.42, fill: { color: BERRY, transparency: [35, 15, 0][i] }, line: { color: BG, width: 2 } });
+      txt(s, t, { x: x0 + a * mw + 0.25, y: 1.6, w: (z - a) * mw - 0.3, h: 0.42, fontSize: 11, bold: true, valign: "middle", color: BG });
+    });
+    // month grid
+    [0, 3, 6, 9, 12, 15, 18].forEach(m => {
+      s.addShape(pres.shapes.LINE, { x: x0 + m * mw, y: y0 - 0.1, w: 0, h: 6 * lh + 0.1, line: { color: INK, transparency: 88, width: 0.5 } });
+      txt(s, "M" + m, { x: x0 + m * mw - 0.3, y: y0 + 6 * lh + 0.03, w: 0.6, h: 0.22, fontSize: 9, align: "center", ...faint });
     });
     const lanes = [
-      ["Agencies", [[0, 1.5, "Bake-off"]], [[3, "R1"], [6, "R2"], [10, "R3"]]],
-      ["Governance", [[0, 2, "Policy, sandbox"], [2, 18, "AI licenses, re-tested every 6 months"]], []],
-      ["Repository", [[1, 9, "Archives pulled in"], [9, 18, "Live, grounds every tool"]], []],
-      ["Luma Circle", [[0, 2.5, "Consent"], [2.5, 9, "2,000 → 10,000 members"], [9, 18, "Grounds synthetic customers"]], []],
-      ["Forecast Ledger", [[2.5, 18, "Every test logs a prediction, scored after launch"]], []],
-      ["Trend engine", [[1.5, 3, "Backtest"], [9, 18, "Build with partner, if passed"]], []],
+      ["Agency renewals", [[0, 1.5]], [[3, "Agency A"], [6, "Agency B"], [10, "Agency C"]]],
+      ["Governance", [[0, 18]], [[1, "Sandbox"], [3, "First licenses"]]],
+      ["Repository", [[1, 18]], [[9, "Live"]]],
+      ["Luma Circle", [[0, 18]], [[2.5, "2,000 members"], [9, "10,000"]]],
+      ["Forecast Ledger", [[2.5, 18]], [[2.5, "Live"]]],
+      ["Trend engine", [[1.5, 3], [9, 18]], [[3, "Backtest result"]]],
     ];
     lanes.forEach(([name, spans, marks], i) => {
       const y = y0 + i * lh;
-      txt(s, name, { x: L, y, w: 2.2, h: lh - 0.1, fontSize: 12, bold: true, valign: "middle" });
-      spans.forEach(([a, z, t], j) => {
-        const strong = j === spans.length - 1 && spans.length > 1;
-        bar(s, x0 + a * mw, y + 0.06, (z - a) * mw - 0.05, lh - 0.18, strong ? BERRY : INK, strong ? 80 : 90);
-        txt(s, t, { x: x0 + a * mw + 0.08, y: y + 0.06, w: (z - a) * mw - 0.15, h: lh - 0.18, fontSize: 10, valign: "middle", ...ink });
-      });
+      rule(s, L, y + lh, RIGHT - L, { transparency: 88 });
+      txt(s, name, { x: L, y, w: 2.1, h: lh, fontSize: 11.5, bold: true, valign: "middle" });
+      spans.forEach(([a, z]) => s.addShape(pres.shapes.RECTANGLE, { x: x0 + a * mw, y: y + lh / 2 - 0.06, w: (z - a) * mw, h: 0.12, fill: { color: INK, transparency: 55 }, line: { type: "none" } }));
       marks.forEach(([m, t]) => {
-        s.addShape(pres.shapes.DIAMOND, { x: x0 + m * mw - 0.13, y: y + 0.1, w: 0.26, h: 0.26, fill: { color: BERRY }, line: { type: "none" } });
-        txt(s, t, { x: x0 + m * mw + 0.15, y: y + 0.06, w: 0.5, h: 0.32, fontSize: 10, bold: true, valign: "middle", ...berry });
+        s.addShape(pres.shapes.DIAMOND, { x: x0 + m * mw - 0.12, y: y + lh / 2 - 0.12, w: 0.24, h: 0.24, fill: { color: BERRY }, line: { color: BG, width: 1 } });
+        txt(s, t, { x: x0 + m * mw + 0.15, y: y + 0.0, w: t.length > 8 ? 1.4 : 0.8, h: 0.22, fontSize: 9.5, ...ink });
       });
     });
-    const yb = y0 + lanes.length * lh;
-    rule(s, x0, yb + 0.02, RIGHT - x0);
-    [0, 3, 6, 9, 12, 15, 18].forEach(m => txt(s, "M" + m, { x: x0 + m * mw - 0.3, y: yb + 0.07, w: 0.6, h: 0.25, fontSize: 9.5, align: "center", ...faint }));
-    // run-rate milestones
-    txt(s, "Run-rate", { x: L, y: yb + 0.38, w: 2.2, h: 0.35, fontSize: 12, bold: true, valign: "middle" });
-    [[3, "$14.0M"], [6, "$12.0M"], [9, "$10.4M"], [12, "$9.6M"]].forEach(([m, t], i) => {
-      txt(s, t, { x: x0 + m * mw - 0.45, y: yb + 0.38, w: 0.9, h: 0.35, fontSize: 11.5, align: "center", valign: "middle", bold: i === 3, ...(i === 3 ? berry : ink) });
+    // gates
+    const yb = y0 + 6 * lh;
+    [[3, "Gate 1: zero leaks"], [9, "Gate 2: repository + legal, or no build"], [12, "Gate 3: $9.6M"]].forEach(([m, t], i) => {
+      s.addShape(pres.shapes.LINE, { x: x0 + m * mw, y: y0 - 0.15, w: 0, h: 6 * lh + 0.15, line: { color: BERRY, width: 1.25, dashType: "dash" } });
+      txt(s, t, { x: x0 + m * mw + 0.08, y: yb + 0.32, w: i === 1 ? 1.55 : 2.0, h: 0.25, fontSize: 9.5, bold: true, ...berry });
     });
+    // run-rate
+    txt(s, "Run-rate, $M", { x: L, y: yb + 0.95, w: 2.1, h: 0.3, fontSize: 11.5, bold: true, valign: "middle" });
+    [[0, "16.0"], [3, "14.0"], [6, "12.0"], [9, "10.4"], [12, "9.6"]].forEach(([m, t], i) => txt(s, t, { x: x0 + m * mw - 0.35, y: yb + 0.95, w: 0.7, h: 0.3, fontSize: 11, align: "center", valign: "middle", bold: i === 4, ...(i === 4 ? berry : ink) }));
     // team strip
-    rule(s, L, 6.0, CW);
-    txt(s, "Same 24 people, new jobs", { x: L, y: 6.08, w: 2.3, h: 0.4, fontSize: 11, bold: true, valign: "middle" });
-    const roles = [["8", "insight leads"], ["6", "qual craft"], ["3", "signals and Circle"], ["3", "methods and AI"], ["2", "repository"], ["2", "leadership"]];
-    const rw = (RIGHT - x0) / roles.length;
-    roles.forEach(([k2, a], i) => txt(s, [p(k2 + " ", { fontFace: H, fontSize: 17, color: BERRY }), p(a, { fontSize: 11 })], { x: x0 + i * rw, y: 6.05, w: rw, h: 0.45, valign: "middle", ...muted }));
+    txt(s, "Same 24 people:  8 insight leads in decisions  ·  6 qual craft  ·  3 signals and Luma Circle  ·  3 methods and AI  ·  2 repository  ·  2 leadership",
+      { x: L, y: 6.62, w: CW, h: 0.3, fontSize: 10.5, ...muted });
   }
 
   // ---------------------------------------------------------------- 10. Metrics + risks

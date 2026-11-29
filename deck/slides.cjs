@@ -28,31 +28,31 @@ module.exports = function contentSlides(k) {
       txt(s, "✕  " + t, { x: sx, y: 3.05, w, h: 0.42, fontSize: 11.5, bold: true, align: "center", valign: "middle", color: BG });
       sx += w + 0.12;
     });
-    txt(s, "But it failed on these, the customers Luma needs to grow", { x: L, y: 3.55, w: lw, h: 0.3, fontSize: 12, ...muted });
+    txt(s, "But it failed on the customers Luma needs to grow", { x: L, y: 3.55, w: lw, h: 0.3, fontSize: 12, ...muted });
     txt(s, "Right where Luma already knows the answer. Wrong where its growth is.", { x: L, y: 4.0, w: lw, h: 0.85, fontFace: H, fontSize: 21, ...berry });
 
     // right: what the team becomes
     const x = 7.35, w = RIGHT - x;
     txt(s, "So the team becomes", { x, y: 1.6, w, h: 0.3, fontSize: 11, bold: true, ...muted });
     const cols = [
-      ["Always-on signals", "A rival already halved its development cycle this way. Glow Drops failed on a 9-month-old test."],
-      ["Inside the decision", "An insight lead in every launch and pricing call. Routine answers in 48 hours."],
-      ["Owner of the customers AI misses", "Luma Circle: a consented panel, 40% non-customers found through creators."],
+      ["Always-on signals", "Catch shifts in weeks, like the rival does"],
+      ["Inside the decision", "A lead in every launch and pricing call"],
+      ["Owner of the customers AI misses", "Luma Circle, a panel of real customers"],
     ];
     cols.forEach(([h, t], i) => {
-      const y = 1.98 + i * 0.98;
+      const y = 2.0 + i * 0.95;
       rule(s, x, y, w, { color: BERRY, transparency: 0, width: 1.25 });
       txt(s, h, { x, y: y + 0.08, w, h: 0.38, fontFace: H, fontSize: 17 });
-      txt(s, t, { x, y: y + 0.46, w, h: 0.5, fontSize: 11.5, ...muted });
+      txt(s, t, { x, y: y + 0.46, w, h: 0.35, fontSize: 12.5, ...muted });
     });
 
     bar(s, L, 5.05, CW, 0.82, BERRY);
     s.addText([b("Calibrate before you cut.  ", { fontFace: H, fontSize: 19 }),
-      p("Every method, AI, agency or human, is scored on a Forecast Ledger against real launches. Only proven methods answer.", { fontSize: 13 })],
+      p("Only methods proven against real launches get to answer.", { fontSize: 14 })],
       { x: L + 0.3, y: 5.05, w: CW - 0.6, h: 0.82, fontFace: B, color: BG, margin: 0, valign: "middle" });
-    txt(s, [b("We will not  ", { color: BERRY }), p("build proprietary AI in year one   ·   let synthetic data decide for Gen Z, deeper skin tones or premium   ·   count the 40% as year-one cash")],
+    txt(s, [b("We will not  ", { color: BERRY }), p("build AI in year one   ·   let synthetic data decide for growth customers   ·   count the 40% as year-one cash")],
       { x: L, y: 6.1, w: CW, h: 0.4, fontSize: 11.5, ...muted });
-    source(s, "Pilot results from the case brief. The 9 of 12 match and the segment failures are separate findings.");
+    source(s, "Pilot results from the case brief, reported as separate findings.");
   }
 
   // ---------------------------------------------------------------- 2. CFO math: waterfall

@@ -1,0 +1,22 @@
+# Outside research
+
+| Claim used | Source | Note |
+| --- | --- | --- |
+| Synthetic customers grounded in internal data replicated ~90% of key outcomes in a backtest; start by augmenting research, not replacing it | [Bain, Synthetic Customers Earn Their Stripes](https://www.bain.com/insights/synthetic-customers-earn-their-stripes/) | Judges are from Bain. Contrast with the pilot's 9 of 12 (75%) using off-the-shelf tools with no Luma data |
+| LLM purchase-intent answers can match human distributions on personal care concepts (57 surveys) | [Maier et al. 2025, arXiv:2510.08338](https://arxiv.org/abs/2510.08338) | One category only, depends on the elicitation method |
+| Silicon samples flatten minority opinions and fail across demographic subgroups | [Li, Li, Qiu 2025, arXiv:2507.02919](https://arxiv.org/abs/2507.02919); [Kim et al., arXiv:2512.23889](https://arxiv.org/abs/2512.23889) | Supports "not licensed for Gen Z and deeper skin tones" |
+| Monk Skin Tone scale, 10 shades, more representative than Fitzpatrick | [Google](https://blog.google/technology/research/ai-monk-scale-skin-tone-story/) | Quotas in real samples |
+| GDPR fines up to 4% of global turnover; biometric data is special category when used to identify people | GDPR Art. 9, Art. 83(5); [IAPP](https://iapp.org/news/a/biometrics-in-the-eu-navigating-the-gdpr-ai-act) | $1.8B x 4% = $72M ceiling |
+| 57% of enterprise employees entered confidential info into public AI tools | TELUS Digital 2025, via [TechRepublic](https://www.techrepublic.com/article/news-employees-share-company-secrets-on-chatgpt/) | The "77%" LayerX figure is a share of AI users only. Don't cite it as all employees |
+| Research teams with only basic AI features are 4x more likely to lose influence | [Qualtrics 2026 Market Research Trends](https://www.qualtrics.com/news/research-teams-not-using-ai-are-four-times-more-likely-lose-organizational-influence/) | Vendor survey |
+| 98% of US market researchers used gen AI, 4 in 10 report errors | [Harris Poll and QuestDIY via VentureBeat](https://venturebeat.com/ai/98-of-market-researchers-use-ai-daily-but-4-in-10-say-it-makes-errors) | Vendor survey |
+| Gen Z discovers beauty products on social media (TikTok first) | [Tinuiti 2025 Beauty Marketing Study](https://tinuiti.com/research-insights/research/2025-beauty-marketing-study/) | Figures vary by survey wording |
+| Fenty 40-shade launch: deeper shades sold out, sales $72M to $100M in the first month or so | [Time](https://time.com/collection-post/5412503/fenty-beauty) | Sources disagree. Not used on slides |
+
+## Our assumptions (all in model/budget.py)
+
+- The $16M includes the 24 people at about $170k loaded each ($4.1M).
+- Agency spend $9.4M: about 50 qual projects at about $90k, a $2.4M tracker, $2.5M of surveys and tests.
+- Renewals at months 3, 6 and 10.
+- Glow Drops first-year forecast was $40M, so a 60% miss is $24M.
+- About 30% of major launch and pricing decisions get insight input before the call today.

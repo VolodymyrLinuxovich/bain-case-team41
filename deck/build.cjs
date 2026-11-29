@@ -1,5 +1,5 @@
 // Team 41 deck for the BCEC x HBSA Bain case (Luma Beauty).
-// Usage: node deck/build.cjs [out.pptx]   then   python3 deck/fade.py out.pptx
+// Usage: node deck/build.cjs [out.pptx]   then   ./deck/render.sh (Keynote export to PDF and PNGs)
 // All dollar figures come from model/budget.py. Change the model first, then the slide.
 // Anonymous submission: no names anywhere, author metadata is "Team 41".
 const pptxgen = require("pptxgenjs");
@@ -80,7 +80,7 @@ function table(s, rows, o) {
   s.addText([br("From report factory"), p("to customer truth desk", { italic: true, color: BERRY })],
     { x: L, y: 2.1, w: 11.5, h: 2.0, fontFace: H, fontSize: 54, ...ink, margin: 0, lineSpacingMultiple: 0.95, valign: "top" });
   txt(s, "How Luma Beauty should generate, interpret and act on customer intelligence in the age of AI",
-    { x: L, y: 4.35, w: 10, h: 0.5, fontSize: 17, ...muted });
+    { x: L, y: 4.35, w: 11.8, h: 0.5, fontSize: 17, ...muted });
   rule(s, L, 5.3, 1.2, { color: BERRY, transparency: 0, width: 1.5 });
   txt(s, "BCEC x HBSA Bain & Company Case Competition  ·  November 2026", { x: L, y: 5.5, w: 10, h: 0.4, fontSize: 12, ...faint });
 }
@@ -140,8 +140,8 @@ function table(s, rows, o) {
   const x = 7.75, w = CW + L - x;
   const points = [
     ["40% of the budget is 54% of what can move.", "24 people cost about $4.1M and are protected, so $11.9M must fall to $5.5M."],
-    ["Agencies fall 68%, from $9.4M to $3.0M.", "Possible only because all three contracts renew this year. AI-moderated work priced 30% lower (one agency’s own claim), three agencies become two, review analysis moves in house, and Luma Circle replaces bought samples of hard-to-reach customers."],
-    ["AI is not free: $1.4M a year of new lines.", "Platform, review analytics, trend signals, the repository, a data-science partner, privacy reviews and training all sit inside the $9.6M."],
+    ["Agencies fall 68%, from $9.4M to $3.0M.", "Possible because all three contracts renew this year. Mostly volume: 50 qual projects become 18 human-led plus AI-moderated waves, and the tracker shrinks. The 30% discount (one agency’s claim) applies only to AI-moderated work. Luma Circle replaces bought hard-to-reach samples."],
+    ["The new model is not free: $1.8M a year of new lines.", "Luma Circle, the AI platform, review analytics, trend signals, the repository, a data-science partner, privacy reviews and training all sit inside the $9.6M."],
   ];
   points.forEach(([h, t], i) => {
     const y = 1.75 + i * 1.45;
@@ -166,12 +166,14 @@ function table(s, rows, o) {
   });
   rule(s, L + 0.05, base, 6.1);
   txt(s, "Annualized run-rate by quarter, $M", { x: L, y: 1.55, w: 6, h: 0.3, fontSize: 11, bold: true, ...muted });
-  [["Renewal 1", 1], ["Renewal 2", 2], ["Renewal 3", 4]].forEach(([t, q]) => {
+  [["Volume cuts", 1], ["Renewal 1 terms", 2], ["Renewal 2 terms", 3], ["Renewal 3 terms", 4]].forEach(([t, q]) => {
     const x = L + 0.2 + q * step;
     txt(s, t, { x: x - 0.2, y: base + 0.32, w: bw + 0.4, h: 0.25, fontSize: 9, align: "center", ...berry });
   });
-  txt(s, "Renewals land at months 3, 6 and 10. Year-one cash: $11.5M of running spend plus $1.5M one-time = $13.0M, 19% below today.",
-    { x: L, y: 5.75, w: 6.3, h: 0.45, fontSize: 9.5, ...faint });
+  txt(s, [
+    br("Assumption: agency contracts fix rates, not volumes, so Q1 savings need no renewal. If there are volume minimums, they wait a quarter and year-one cash rises ~$0.65M. Renewals at months 3, 6 and 10.", { paraSpaceAfter: 4 }),
+    p("Year-one cash: $11.5M of running spend plus $1.5M one-time = $13.0M, 19% below today."),
+  ], { x: L, y: 5.75, w: 6.3, h: 0.85, fontSize: 9.5, ...faint });
 
   const x = 7.4, w = CW + L - x;
   txt(s, "Costs that never show up in a tool price", { x, y: 1.6, w, h: 0.35, fontSize: 13.5, bold: true });
@@ -195,8 +197,8 @@ function table(s, rows, o) {
 {
   const s = slide();
   title(s, "Cut too deep, too fast, and Luma saves $6.4M a year while putting far more than that at risk");
-  txt(s, "$24M", { x: L, y: 1.65, w: 3.6, h: 1.1, fontFace: H, fontSize: 64, ...berry });
-  txt(s, "One more Glow Drops: a 60% miss on an assumed $40M first-year forecast. That is 3.8 times the annual saving.",
+  txt(s, "~$17M", { x: L, y: 1.65, w: 3.6, h: 1.1, fontFace: H, fontSize: 64, ...berry });
+  txt(s, "Gross profit lost to one more Glow Drops: a 60% miss on an assumed $40M forecast is $24M of sales. That is 2.6 times the annual saving.",
     { x: L, y: 2.85, w: 3.4, h: 1.2, fontSize: 12.5, ...muted });
   txt(s, "Pilot evidence: AI was right where Luma already knows the answer, and wrong where its growth is.",
     { x: L, y: 4.35, w: 3.4, h: 1.0, fontSize: 12.5, bold: true });
@@ -216,7 +218,7 @@ function table(s, rows, o) {
     txt(s, hd, { x, y: y + 0.1, w, h: 0.3, fontSize: 12.5, bold: true });
     txt(s, t, { x, y: y + 0.42, w, h: h - 0.45, fontSize: 10.5, ...muted });
   });
-  source(s, "Assumption: Glow Drops was forecast at $40M in year one, ~2% of revenue. Even at $15M, the miss ($9M) beats the yearly saving. GDPR Art. 83(5).");
+  source(s, "Assumptions: $40M first-year forecast (~2% of revenue), ~70% gross margin (Estée Lauder: 74% in FY2025). Breakeven is a ~$15M forecast. GDPR Art. 83(5).");
 }
 
 // ---------------------------------------------------------------- 5. Sourcing map
@@ -231,7 +233,7 @@ function table(s, rows, o) {
     ["Social and retail trend signals", tag("BUY data feeds"), "The Glow Drops shift was visible in social conversations. Luma was not listening.", "Public data, cleared fastest"],
     ["Deep qual, ethnography, inclusive recruiting, shade studies", tag("PARTNER: 2 agencies on new terms"), "Emotion and identity need skilled humans. Deeper-tone and Gen Z panels need recruiting reach Luma lacks.", "Renewal 1 at month 3"],
     ["Research repository of every past study", tag("OWN the data"), "Configured from bought software. Grounds every AI tool in Luma’s customers and ends agency lock-in.", "Inventory, data-return clauses"],
-    ["Real customers on demand", tag("OWN: Luma Circle panel"), "AI fails on Gen Z and deeper tones, so ask them. Explicit opt-in gives legal a clean basis. Incentives paid partly in product.", "2,000 members invited"],
+    ["Real customers on demand", tag("OWN: Luma Circle panel"), "AI fails on Gen Z and deeper tones, so ask them. Explicit opt-in gives legal a clean basis. Incentives paid partly in product.", "Privacy review, then 2,000 invited by day 90"],
     ["Calibration and the Forecast Ledger", tag("OWN, insights team"), "Deciding what to trust cannot be outsourced to whoever sells the tool.", "Ledger live by day 90"],
     ["Early-warning trend engine (innovation team idea)", tag("BUILD LATER, month 9+"), "Needs the repository, legal approval and engineers Luma does not have yet.", "Backtest only"],
     ["Free public chatbots with customer data", tag("STOP"), "Unreviewed GDPR exposure on skin and hair data.", "Approved sandbox by day 30"],
@@ -269,7 +271,7 @@ function table(s, rows, o) {
   txt(s, "“Would it have caught the ingredient shift before Glow Drops launched?”", { x: ix, y: 2.25, w: iw, h: 0.8, fontFace: H, fontSize: 17, italic: true, ...berry });
   txt(s, [
     br("Backtest on the last 18 months of public social and retail data.", { bold: true }),
-    br("Pass: it flags the shift 3+ months before launch. Fund a build with a partner from month 9, inside the trend-signal and partner lines. Fail: keep buying signals. No sunk cost.", { paraSpaceAfter: 8 }),
+    br("Pass: it flags the shift 3+ months before launch. Build with a partner from month 9, capped at the $0.5M already in the signal and partner lines. More needs its own case. Fail: keep buying signals.", { paraSpaceAfter: 8 }),
     br("Who owns it", { bold: true }),
     br("Insights owns the questions and what is trusted. Innovation prototypes. The central data team and a partner maintain it. No owner, no build.", { paraSpaceAfter: 8 }),
     br("Glow Drops, replayed under our plan", { bold: true, color: BERRY }),
@@ -288,7 +290,7 @@ function table(s, rows, o) {
   txt(s, "Stable customers", { x: gx, y: gy - 0.3, w: qw, h: 0.25, fontSize: 9, ...faint });
   txt(s, "Fast-changing customers", { x: gx + qw + gap, y: gy - 0.3, w: qw, h: 0.25, fontSize: 9, ...faint });
   const quads = [
-    [0, 0, "AI answers", "Mainstream concept screening, copy and claim tests, review themes linked to real quotes.", "Pilot: 9 of 12 concepts matched", true],
+    [0, 0, "AI answers", "Mainstream concept screening, copy and claim tests, review themes. Every theme must link to real quotes, so untraceable themes are refused.", "Pilot: 9 of 12 is 75%, under our 85% bar. AI shortlists, real samples decide", true],
     [1, 0, "AI spots, humans confirm", "Ingredient and routine trends. Live signals flag weekly, real customers confirm in 2 weeks. No synthetic respondents here.", "Glow Drops: the shift an indie brand caught first", false],
     [0, 1, "Real customers measure", "Shade range, deeper skin tones, premium price points. Luma Circle answers in 48 hours, with 10-point Monk scale quotas.", "Pilot: failed on deeper tones, over-predicted premium", false],
     [1, 1, "Humans lead", "Gen Z, identity, confidence, self-expression. Human qual with Gen Z creators from Luma Circle. AI only transcribes and sorts.", "Pilot: missed Gen Z and the emotional topics", false],
@@ -331,7 +333,7 @@ function table(s, rows, o) {
       "AI use policy and an approved enterprise sandbox. Customer data blocked from public tools",
       "Fast-lane legal review for 3 tools on public or anonymized data",
       "Pause studies with no named decision and owner",
-      "Invite 2,000 loyalty and social-commerce customers to Luma Circle, explicit consent, skin tone and age quotas",
+      "Luma Circle: consent flow and privacy review with legal. Skin tone can reveal ethnic origin, so explicit opt-in",
       "Name an insight lead for each category’s launch decisions",
     ]],
     ["Days 31–60", "Prove", [
@@ -344,6 +346,7 @@ function table(s, rows, o) {
     ["Days 61–90", "Commit", [
       "Renewal 1 signed on the new terms",
       "Forecast Ledger live: every concept test logs its prediction",
+      "First 2,000 Luma Circle members invited, US first, skin tone and age quotas",
       "Innovation team backtest on Glow Drops",
       "Platform chosen. Privacy impact assessment for customer-level data starts",
       "CFO checkpoint at a $14.0M run-rate",
@@ -404,12 +407,13 @@ function table(s, rows, o) {
     r("Brief to answer, routine screening", "6–10 wks", "48 hrs", "48 hrs"),
     r("Brief to answer, full study", "6–10 wks", "3 wks", "2 wks"),
     r("Launch and pricing decisions with insight input before the call", "~30%*", "80%", "95%"),
-    r("Launch forecast error, on the Forecast Ledger", "−60%", "±30%", "±20%"),
+    r("Launch forecast error on the Forecast Ledger (today: Glow Drops)", "−60%", "±30%", "±20%"),
     r("AI themes traceable to real comments", "not tracked", "100%", "100%"),
     r("Launch tests with Gen Z and deeper-tone samples", "uneven", "100%", "100%"),
+    r("Luma Circle cells filled: 10 Monk tones × age bands", "no panel", "100%", "100%"),
     r("Customer data in unapproved tools", "unknown", "0", "0"),
     r("Insights run-rate", "$16.0M", "$9.6M", "≤ $9.6M"),
-  ], { x: L, y: 1.6, w: 6.9, colW: [3.6, 1.1, 1.1, 1.1], fontSize: 10.5, rowH: 0.47 });
+  ], { x: L, y: 1.6, w: 6.9, colW: [3.6, 1.1, 1.1, 1.1], fontSize: 10.5, rowH: 0.41 });
   txt(s, "* Assumption. We measure the real baseline in the first 30 days and keep the targets relative to it.", { x: L, y: 5.95, w: 6.9, h: 0.25, fontSize: 9, ...faint });
 
   const x = 7.95, w = CW + L - x;
@@ -419,7 +423,7 @@ function table(s, rows, o) {
     ["Synthetic answers get over-trusted", "License system. High-stakes calls always use real customers"],
     ["Data stays stuck at agencies", "Data-return clauses at every renewal. Start with 3 years"],
     ["Leaders keep bypassing the team", "48-hour answers, insight leads inside decisions"],
-    ["Savings fall short", "Quarterly CFO checkpoint. Cut agency volume before validation"],
+    ["Savings fall short", "Quarterly CFO checkpoint. Cut agency volume first, never the real-customer checks"],
   ];
   risks.forEach(([k, v], i) => {
     const y = 2.05 + i * 0.82;
@@ -460,6 +464,7 @@ function table(s, rows, o) {
     "Regulation (EU) 2016/679 (GDPR), Art. 9 (special categories) and Art. 83(5) (fines up to 4% of worldwide annual turnover)",
     "TELUS Digital (2025) survey: 57% of enterprise employees entered confidential information into public AI tools",
     "Qualtrics (2025), 2026 Market Research Trends report. Harris Poll and QuestDIY (2025) survey of US market researchers",
+    "Estée Lauder Companies, fiscal 2025 results (Aug 20, 2025): gross margin 74.0%",
     "Salary.com (2025), Consumer Insights Manager salary. BLS (2026), Employer Costs for Employee Compensation, December 2025: benefits 29.9% of private-industry pay",
     "Drive Research and AQR, qualitative research pricing guides (focus groups $7k to $20k per group, small studies $20k to $80k)",
     "Case brief: UC Berkeley HBSA x BCEC, “The Luma Challenge: Reimagining Customer Insights.” All Luma figures, pilot results and constraints",

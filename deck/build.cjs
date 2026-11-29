@@ -91,11 +91,11 @@ function table(s, rows, o) {
   title(s, [p("The insights team should become Luma’s "), p("customer truth desk", { italic: true, color: BERRY }), p(": AI does the volume, the team owns the judgment")]);
   const cols = [
     ["From studies to always-on signals",
-      "Glow Drops missed forecast by 60% on a concept test that was 9 months old. The failure was freshness, not cost. AI’s first job at Luma is speed and staying current."],
+      "Glow Drops missed forecast by 60% on a 9-month-old concept test. Synthetic respondents learn from the past, so they would have repeated that stale answer. Freshness comes from live signals and fast checks with real customers."],
     ["From reports to decisions",
       "Leaders already go around the team for AI answers. An insight lead sits in every launch and pricing decision, with answers in 48 hours for routine questions."],
-    ["From renting research to owning memory",
-      "Luma owns every transcript, review and result in one repository. Agencies and tools plug into it. Without Luma’s own data, AI gives generic answers."],
+    ["From renting research to owning customers",
+      "Don’t simulate the customers AI gets wrong. Recruit them. Luma Circle, a consented panel of real customers balanced by skin tone and age, answers in 48 hours."],
   ];
   const w = 3.75, gap = (CW - 3 * w) / 2;
   cols.forEach(([h, t], i) => {
@@ -107,7 +107,7 @@ function table(s, rows, o) {
   // Rule and the do-nots
   s.addShape(pres.shapes.RECTANGLE, { x: L, y: 4.55, w: CW, h: 1.05, fill: { color: BERRY }, line: { type: "none" } });
   s.addText([b("Our rule: calibrate before you cut.  ", { fontFace: H, fontSize: 18 }),
-    p("An AI method may answer a question only after it has matched real customers for that decision and that segment.", { fontSize: 13 })],
+    p("Every method, AI, agency or human, logs its predictions on a Forecast Ledger and is scored against real launch results. Only proven methods answer.", { fontSize: 13 })],
     { x: L + 0.3, y: 4.6, w: CW - 0.6, h: 0.95, fontFace: B, color: BG, margin: 0, valign: "middle" });
   txt(s, [b("What we will not do  "),
     p("Build proprietary AI in year one.   Let synthetic respondents decide anything for Gen Z, deeper skin tones or premium pricing.   Treat the 40% as year-one cash instead of a month-12 run-rate.")],
@@ -122,24 +122,25 @@ function table(s, rows, o) {
   table(s, [
     ["Insights budget, $M per year", { text: "Today", options: { align: "right" } }, { text: "Month 12", options: { align: "right" } }],
     R("Insights team, 24 people (no layoffs)", "4.1", "4.1"),
-    R("Agencies: qual, brand tracker, surveys and tests", "9.4", "3.3", { bold: true, color: BERRY }),
+    R("Agencies: qual, brand tracker, surveys and tests", "9.4", "3.0", { bold: true, color: BERRY }),
+    R("Luma Circle: owned, consented customer panel", "0", "0.4"),
     R("AI platform, review analytics, trend signals, repository", "0", "1.0"),
     R("Syndicated sales, panel and social data", "1.6", "0.6"),
     R("Data-science partner, privacy reviews, training", "0", "0.4"),
-    R("Incentives, travel, other", "0.9", "0.2"),
+    R("Incentives, travel, other", "0.9", "0.1"),
     R("Total", "16.0", "9.6", { bold: true }),
   ], { x: L, y: 1.75, w: 6.6, colW: [4.4, 1.1, 1.1], fontSize: 11, rowH: 0.34 });
-  txt(s, "Our assumptions (the brief gives only the $16M total)", { x: L, y: 4.72, w: 6.6, h: 0.3, fontSize: 11, bold: true, ...berry });
+  txt(s, "Our assumptions (the brief gives only the $16M total)", { x: L, y: 5.02, w: 6.6, h: 0.3, fontSize: 11, bold: true, ...berry });
   table(s, [
     ["The $16M includes the team’s pay: 24 people at ~$170k loaded", "~$120k average base for insights managers, benefits ~30% of pay"],
     ["Qual: ~50 projects at ~$90k. Tracker $2.4M. Surveys and tests $2.5M", "Multi-market studies with video. Single small studies run $20k to $80k"],
     ["Contracts renew at months 3, 6 and 10", "Brief says all three renew within 12 months. We spread them"],
-  ], { x: L, y: 5.02, w: 6.6, colW: [3.5, 3.1], fontSize: 9, rowH: 0.36, header: false, boldFirst: true });
+  ], { x: L, y: 5.3, w: 6.6, colW: [3.5, 3.1], fontSize: 9, rowH: 0.33, header: false, boldFirst: true });
 
   const x = 7.75, w = CW + L - x;
   const points = [
     ["40% of the budget is 54% of what can move.", "24 people cost about $4.1M and are protected, so $11.9M must fall to $5.5M."],
-    ["Agencies fall 65%, from $9.4M to $3.3M.", "Possible only because all three contracts renew this year. AI-moderated work priced 30% lower (one agency’s own claim), three agencies become two, review analysis and early screening move in house."],
+    ["Agencies fall 68%, from $9.4M to $3.0M.", "Possible only because all three contracts renew this year. AI-moderated work priced 30% lower (one agency’s own claim), three agencies become two, review analysis moves in house, and Luma Circle replaces bought samples of hard-to-reach customers."],
     ["AI is not free: $1.4M a year of new lines.", "Platform, review analytics, trend signals, the repository, a data-science partner, privacy reviews and training all sit inside the $9.6M."],
   ];
   points.forEach(([h, t], i) => {
@@ -221,7 +222,7 @@ function table(s, rows, o) {
 // ---------------------------------------------------------------- 5. Sourcing map
 {
   const s = slide();
-  title(s, [p("Sourcing: buy the commodity, partner for the craft, own the data and the judgment, and "), p("build last", { italic: true, color: BERRY })]);
+  title(s, [p("Sourcing: buy the commodity, partner for the craft, own the customers, the data and the judgment, and "), p("build last", { italic: true, color: BERRY })]);
   const tag = (t) => ({ text: t, options: { bold: true, color: BERRY } });
   table(s, [
     ["Capability", "How Luma gets it", "Why", "First 90 days"],
@@ -230,10 +231,11 @@ function table(s, rows, o) {
     ["Social and retail trend signals", tag("BUY data feeds"), "The Glow Drops shift was visible in social conversations. Luma was not listening.", "Public data, cleared fastest"],
     ["Deep qual, ethnography, inclusive recruiting, shade studies", tag("PARTNER: 2 agencies on new terms"), "Emotion and identity need skilled humans. Deeper-tone and Gen Z panels need recruiting reach Luma lacks.", "Renewal 1 at month 3"],
     ["Research repository of every past study", tag("OWN the data"), "Configured from bought software. Grounds every AI tool in Luma’s customers and ends agency lock-in.", "Inventory, data-return clauses"],
-    ["Calibration and AI licenses", tag("OWN, insights team"), "Deciding what to trust cannot be outsourced to whoever sells the tool.", "Parallel runs from week 6"],
+    ["Real customers on demand", tag("OWN: Luma Circle panel"), "AI fails on Gen Z and deeper tones, so ask them. Explicit opt-in gives legal a clean basis. Incentives paid partly in product.", "2,000 members invited"],
+    ["Calibration and the Forecast Ledger", tag("OWN, insights team"), "Deciding what to trust cannot be outsourced to whoever sells the tool.", "Ledger live by day 90"],
     ["Early-warning trend engine (innovation team idea)", tag("BUILD LATER, month 9+"), "Needs the repository, legal approval and engineers Luma does not have yet.", "Backtest only"],
     ["Free public chatbots with customer data", tag("STOP"), "Unreviewed GDPR exposure on skin and hair data.", "Approved sandbox by day 30"],
-  ], { x: L, y: 1.5, w: CW, colW: [2.9, 2.55, 4.68, 2.0], fontSize: 10, rowH: 0.56, boldFirst: true });
+  ], { x: L, y: 1.5, w: CW, colW: [2.9, 2.55, 4.68, 2.0], fontSize: 9.5, rowH: 0.5, boldFirst: true });
   source(s, "Skills: train all 24, borrow one analyst from the central data team, and retain a data-science partner instead of hiring (external hiring is limited).");
 }
 
@@ -267,44 +269,57 @@ function table(s, rows, o) {
   txt(s, "“Would it have caught the ingredient shift before Glow Drops launched?”", { x: ix, y: 2.25, w: iw, h: 0.8, fontFace: H, fontSize: 17, italic: true, ...berry });
   txt(s, [
     br("Backtest on the last 18 months of public social and retail data.", { bold: true }),
-    br("Pass: it flags the shift at least 3 months before launch. Fund a build with a partner from month 9, inside the trend-signal and partner lines."),
-    br("Fail: keep buying signals. No sunk cost.", { paraSpaceAfter: 8 }),
+    br("Pass: it flags the shift 3+ months before launch. Fund a build with a partner from month 9, inside the trend-signal and partner lines. Fail: keep buying signals. No sunk cost.", { paraSpaceAfter: 8 }),
     br("Who owns it", { bold: true }),
-    p("Insights team owns the questions and decides what is trusted. The innovation team prototypes. The central data team and a partner run and maintain it. Nobody builds before an owner is named."),
-  ], { x: ix, y: 3.15, w: iw, h: 3.2, fontSize: 11.5, ...muted, paraSpaceAfter: 4 });
+    br("Insights owns the questions and what is trusted. Innovation prototypes. The central data team and a partner maintain it. No owner, no build.", { paraSpaceAfter: 8 }),
+    br("Glow Drops, replayed under our plan", { bold: true, color: BERRY }),
+    p("The weekly signal brief flags the ingredient shift. A 2-week retest with real customers and a Gen Z boost runs before launch, not 9 months before."),
+  ], { x: ix, y: 3.1, w: iw, h: 3.3, fontSize: 11, ...muted, paraSpaceAfter: 3 });
 }
 
-// ---------------------------------------------------------------- 7. AI license
+// ---------------------------------------------------------------- 7. Where AI can answer (2x2)
 {
   const s = slide();
-  title(s, [p("Calibrate before you cut: each AI method earns a "), p("license", { italic: true, color: BERRY }), p(" for one decision and one segment before anyone acts on it")]);
-  const yes = (t) => ({ text: t, options: { color: BERRY, bold: true } });
-  table(s, [
-    ["Decision", "Who decides", "Why"],
-    ["Early concept screening, mainstream segments", yes("AI screens, real sample confirms the top 3"), "Pilot matched 9 of 12 overall"],
-    ["Concept screening for Gen Z, deeper skin tones, premium", yes("Real respondents only"), "Pilot missed these exact groups"],
-    ["Review and complaint themes", yes("AI first pass, every theme linked to real quotes"), "Some pilot themes had no source"],
-    ["Trend spotting", yes("AI flags weekly, human qual checks in 2 weeks"), "Fast signal, but trends need the why"],
-    ["Pricing", yes("AI frames scenarios, real pricing study decides"), "AI over-predicted premium interest"],
-    ["Shade range and product development", yes("Human-led, AI mines reviews"), "Identity and fit, highest brand risk"],
-  ], { x: L, y: 1.6, w: 7.6, colW: [2.9, 2.75, 1.95], fontSize: 10.5, rowH: 0.55, boldFirst: true });
+  title(s, [p("Calibrate before you cut: AI answers only where customers are stable and well represented, and "), p("every pilot miss fell outside that box", { italic: true, color: BERRY })]);
+  // axes
+  const gx = L + 0.85, gy = 1.95, qw = 3.4, qh = 2.25, gap = 0.08;
+  txt(s, "Well represented in AI data", { x: L - 0.05, y: gy + 0.1, w: 0.85, h: 0.6, fontSize: 9, ...faint });
+  txt(s, "Poorly represented", { x: L - 0.05, y: gy + qh + gap + 0.1, w: 0.85, h: 0.6, fontSize: 9, ...faint });
+  txt(s, "Stable customers", { x: gx, y: gy - 0.3, w: qw, h: 0.25, fontSize: 9, ...faint });
+  txt(s, "Fast-changing customers", { x: gx + qw + gap, y: gy - 0.3, w: qw, h: 0.25, fontSize: 9, ...faint });
+  const quads = [
+    [0, 0, "AI answers", "Mainstream concept screening, copy and claim tests, review themes linked to real quotes.", "Pilot: 9 of 12 concepts matched", true],
+    [1, 0, "AI spots, humans confirm", "Ingredient and routine trends. Live signals flag weekly, real customers confirm in 2 weeks. No synthetic respondents here.", "Glow Drops: the shift an indie brand caught first", false],
+    [0, 1, "Real customers measure", "Shade range, deeper skin tones, premium price points. Luma Circle answers in 48 hours, with 10-point Monk scale quotas.", "Pilot: failed on deeper tones, over-predicted premium", false],
+    [1, 1, "Humans lead", "Gen Z, identity, confidence, self-expression. Human qual with Gen Z creators from Luma Circle. AI only transcribes and sorts.", "Pilot: missed Gen Z and the emotional topics", false],
+  ];
+  quads.forEach(([cx, cy, head, body, pilot, ok]) => {
+    const x = gx + cx * (qw + gap), y = gy + cy * (qh + gap);
+    s.addShape(pres.shapes.RECTANGLE, { x, y, w: qw, h: qh, fill: ok ? { color: BERRY, transparency: 86 } : { color: INK, transparency: 95 }, line: { type: "none" } });
+    txt(s, head, { x: x + 0.2, y: y + 0.15, w: qw - 0.4, h: 0.4, fontFace: H, fontSize: 17, ...(ok ? berry : ink) });
+    txt(s, body, { x: x + 0.2, y: y + 0.6, w: qw - 0.4, h: 1.0, fontSize: 10.5, ...muted });
+    txt(s, pilot, { x: x + 0.2, y: y + qh - 0.45, w: qw - 0.4, h: 0.3, fontSize: 9.5, bold: true, ...(ok ? berry : ink) });
+  });
 
-  const x = 8.6, w = CW + L - x;
-  txt(s, "How a method earns a license", { x, y: 1.6, w, h: 0.35, fontSize: 13.5, bold: true });
+  const x = 8.75, w = CW + L - x;
+  txt(s, "Why AI breaks outside the box", { x, y: 1.75, w, h: 0.35, fontSize: 13.5, bold: true });
   txt(s, [
-    br("1.  Parallel run against real customers on at least 3 studies."),
-    br("2.  85% rank agreement overall and inside every priority segment."),
-    br("3.  Output traceable to real customer data. No source, no use."),
-    p("4.  Re-test every 6 months. Customers move, as Glow Drops showed."),
-  ], { x, y: 2.0, w, h: 2.0, fontSize: 11, ...muted, paraSpaceAfter: 5 });
-  rule(s, x, 4.15, w);
+    br("Stale by construction. ", { bold: true, color: INK }),
+    br("Synthetic respondents learn from past text. They cannot see a shift that has not been written about yet.", { paraSpaceAfter: 6 }),
+    br("Pulled to the average. ", { bold: true, color: INK }),
+    p("Research on synthetic samples finds they flatten minority groups toward the mean. That is exactly where the pilot missed."),
+  ], { x, y: 2.15, w, h: 2.0, fontSize: 10.5, ...muted, paraSpaceAfter: 2 });
+  rule(s, x, 4.25, w);
+  txt(s, "How a method earns a license to answer", { x, y: 4.35, w, h: 0.3, fontSize: 12, bold: true, ...berry });
   txt(s, [
-    br("Why the pilot is not enough yet", { bold: true, color: INK }),
-    p("9 of 12 is 75%, below the bar, from tools with no Luma data. Grounding synthetic customers in first-party data is what lifts accuracy, which is why the repository comes before the cuts."),
-  ], { x, y: 4.3, w, h: 1.4, fontSize: 11, ...muted, paraSpaceAfter: 3 });
-  txt(s, "Every real sample has quotas for the 10-point Monk skin tone scale, age bands, and US and EU markets.",
-    { x, y: 5.75, w, h: 0.6, fontSize: 11, bold: true, ...berry });
-  source(s, "Bain, “Synthetic Customers Earn Their Stripes” (digital twins built on internal data replicated ~90% of outcomes in a backtest). Monk Skin Tone Scale, Google Research.");
+    br("1.  Parallel run against real customers on 3+ studies"),
+    br("2.  85% agreement inside every priority segment, scored on the Forecast Ledger"),
+    br("3.  Every output traces to real data. No source, no use"),
+    p("4.  Re-test every 6 months"),
+  ], { x, y: 4.7, w, h: 1.2, fontSize: 10.5, ...muted, paraSpaceAfter: 2 });
+  txt(s, "The pilot’s 75% came from tools with no Luma data. Bain saw ~90% once synthetic customers were built on internal data. The repository comes before the cuts.",
+    { x, y: 5.95, w, h: 0.75, fontSize: 9.5, ...faint });
+  source(s, "Bain, “Synthetic Customers Earn Their Stripes.” Li, Li and Qiu (2025); Kim et al. (2025) on silicon samples. Monk Skin Tone Scale, Google Research.");
 }
 
 // ---------------------------------------------------------------- 8. First 90 days
@@ -316,7 +331,7 @@ function table(s, rows, o) {
       "AI use policy and an approved enterprise sandbox. Customer data blocked from public tools",
       "Fast-lane legal review for 3 tools on public or anonymized data",
       "Pause studies with no named decision and owner",
-      "Inventory every past study and where its data sits",
+      "Invite 2,000 loyalty and social-commerce customers to Luma Circle, explicit consent, skin tone and age quotas",
       "Name an insight lead for each category’s launch decisions",
     ]],
     ["Days 31–60", "Prove", [
@@ -328,7 +343,7 @@ function table(s, rows, o) {
     ]],
     ["Days 61–90", "Commit", [
       "Renewal 1 signed on the new terms",
-      "First licenses, and refusals, published",
+      "Forecast Ledger live: every concept test logs its prediction",
       "Innovation team backtest on Glow Drops",
       "Platform chosen. Privacy impact assessment for customer-level data starts",
       "CFO checkpoint at a $14.0M run-rate",
@@ -353,8 +368,8 @@ function table(s, rows, o) {
   title(s, "18 months: govern, re-contract, then differentiate, with a gate before each phase");
   const phases = [
     ["Months 0–3", "Govern and prove", ["Policy, sandbox, legal fast lane", "Signals and review analysis live", "Parallel runs, first licenses", "Renewal 1"], "Gate: zero leaks, first calibration results"],
-    ["Months 3–9", "Re-contract and consolidate", ["Renewals 2 and 3 on new terms, three agencies become two", "Repository live with the last 3 years of studies", "Customer-level data approved for chosen tools", "Tracker becomes continuous"], "Gate: repository live and legal approval, or no build"],
-    ["Months 9–18", "Differentiate", ["Trend engine with a partner, if the backtest passed", "Insight leads in every launch and pricing decision", "Licenses extended to more decisions", "$9.6M run-rate from month 12"], "Gate: run-rate and quality metrics hold together"],
+    ["Months 3–9", "Re-contract and consolidate", ["Renewals 2 and 3 on new terms, three agencies become two", "Repository live with the last 3 years of studies", "Customer-level data approved for chosen tools", "Luma Circle at 10,000 members across US and EU"], "Gate: repository live and legal approval, or no build"],
+    ["Months 9–18", "Differentiate", ["Trend engine with a partner, if the backtest passed", "Insight leads in every launch and pricing decision", "Synthetic customers grounded in Luma Circle data, licensed segment by segment", "$9.6M run-rate from month 12"], "Gate: run-rate and quality metrics hold together"],
   ];
   const w = 3.75, gap = (CW - 3 * w) / 2;
   phases.forEach(([when, name, items, gate], i) => {
@@ -368,7 +383,7 @@ function table(s, rows, o) {
   });
   rule(s, L, 4.98, CW);
   txt(s, "The same 24 people, new jobs", { x: L, y: 5.1, w: 3.2, h: 0.35, fontSize: 13, bold: true });
-  const roles = [["8", "insight leads", "in category decisions"], ["6", "qual craft", "the why, shade, identity"], ["3", "signals desk", "weekly trend brief"], ["3", "methods", "calibration, AI licenses"], ["2", "repository", "data, privacy, vendors"], ["2", "leadership", "head and deputy"]];
+  const roles = [["8", "insight leads", "in category decisions"], ["6", "qual craft", "the why, shade, identity"], ["3", "signals desk", "trend brief, Luma Circle"], ["3", "methods", "calibration, AI licenses"], ["2", "repository", "data, privacy, vendors"], ["2", "leadership", "head and deputy"]];
   const rw = 1.48;
   roles.forEach(([k, a, c], i) => {
     const x = L + 3.3 + i * rw;
@@ -389,7 +404,7 @@ function table(s, rows, o) {
     r("Brief to answer, routine screening", "6–10 wks", "48 hrs", "48 hrs"),
     r("Brief to answer, full study", "6–10 wks", "3 wks", "2 wks"),
     r("Launch and pricing decisions with insight input before the call", "~30%*", "80%", "95%"),
-    r("New-launch forecast error", "−60%", "±30%", "±20%"),
+    r("Launch forecast error, on the Forecast Ledger", "−60%", "±30%", "±20%"),
     r("AI themes traceable to real comments", "not tracked", "100%", "100%"),
     r("Launch tests with Gen Z and deeper-tone samples", "uneven", "100%", "100%"),
     r("Customer data in unapproved tools", "unknown", "0", "0"),

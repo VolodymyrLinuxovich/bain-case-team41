@@ -21,7 +21,8 @@ TARGET = {
     "Agency deep qual, ~18 human-led projects": 1.5,
     "Agency AI-moderated qual waves (30% cheaper)": 0.3,
     "Continuous brand tracker, smaller sample + social": 0.8,
-    "Real-sample quant: final tests, boosted Gen Z + deeper-tone samples, calibration": 0.7,
+    "Agency real-sample quant: final launch and pricing tests": 0.4,
+    "Luma Circle: owned, consented customer panel (platform + incentives, partly in product)": 0.4,
     "AI research platform (one, ~30 seats)": 0.4,
     "Review/text analytics with source tracing": 0.2,
     "Social + retail trend signals": 0.25,
@@ -29,7 +30,7 @@ TARGET = {
     "Syndicated sales + panel data (kept)": 0.6,
     "Data-science partner retainer + borrowed analyst": 0.25,
     "Privacy reviews, training, validation tooling": 0.15,
-    "Fieldwork incentives, travel, other": 0.2,
+    "Fieldwork incentives, travel, other": 0.1,
 }
 
 ONE_TIME = {
@@ -60,7 +61,7 @@ def main():
     print(f"baseline {base:.1f}  target {tgt:.1f}  cut {1 - tgt / base:.0%}")
     print(f"non-people {non_people:.1f} -> {tgt - people:.1f}  cut {1 - (tgt - people) / non_people:.0%}")
     agencies_b = 4.5 + 2.4 + 2.5
-    agencies_t = 1.5 + 0.3 + 0.8 + 0.7
+    agencies_t = 1.5 + 0.3 + 0.8 + 0.4
     print(f"agencies {agencies_b:.1f} -> {agencies_t:.1f}  cut {1 - agencies_t / agencies_b:.0%}")
     new_lines = 0.4 + 0.2 + 0.25 + 0.15 + 0.25 + 0.15
     print(f"new recurring AI, data, skills, governance lines {new_lines:.2f}")

@@ -7,33 +7,52 @@ module.exports = function contentSlides(k) {
   const big = (s, text, o) => txt(s, text, { fontFace: H, fontSize: 44, ...berry, ...o });
   const RIGHT = L + CW;
 
-  // ---------------------------------------------------------------- 1. Point of view
+  // ---------------------------------------------------------------- 1. Point of view, opened by the pilot finding
   {
     const s = slide();
     title(s, "Luma’s insights team should become its customer truth desk: AI does the volume, the team owns the judgment");
+    // left: the hook
+    const lw = 6.0;
+    txt(s, "The AI pilot, read closely", { x: L, y: 1.6, w: lw, h: 0.3, fontSize: 11, bold: true, ...muted });
+    const r = 0.17, dg = 0.44;
+    for (let i = 0; i < 12; i++) {
+      const miss = i >= 9, x = L + i * dg, y = 2.05;
+      s.addShape(pres.shapes.OVAL, { x, y, w: 2 * r, h: 2 * r, fill: miss ? { color: BG } : { color: INK, transparency: 35 }, line: miss ? { color: BERRY, width: 1.5 } : { type: "none" } });
+    }
+    txt(s, [p("9 of 12", { bold: true, color: INK }), p(" concepts ranked the same as the real survey")], { x: L, y: 2.5, w: lw, h: 0.3, fontSize: 12, ...muted });
+    const segs = ["Gen Z", "Deeper skin tones", "Premium buyers"];
+    let sx = L;
+    segs.forEach((t) => {
+      const w = 0.32 + t.length * 0.095;
+      s.addShape(pres.shapes.RECTANGLE, { x: sx, y: 3.05, w, h: 0.42, fill: { color: BERRY }, line: { type: "none" } });
+      txt(s, "✕  " + t, { x: sx, y: 3.05, w, h: 0.42, fontSize: 11.5, bold: true, align: "center", valign: "middle", color: BG });
+      sx += w + 0.12;
+    });
+    txt(s, "But it failed on these, the customers Luma needs to grow", { x: L, y: 3.55, w: lw, h: 0.3, fontSize: 12, ...muted });
+    txt(s, "Right where Luma already knows the answer. Wrong where its growth is.", { x: L, y: 4.0, w: lw, h: 0.85, fontFace: H, fontSize: 21, ...berry });
+
+    // right: what the team becomes
+    const x = 7.35, w = RIGHT - x;
+    txt(s, "So the team becomes", { x, y: 1.6, w, h: 0.3, fontSize: 11, bold: true, ...muted });
     const cols = [
       ["Always-on signals", "Glow Drops failed on a 9-month-old test. Live signals catch a shift in weeks."],
       ["Inside the decision", "An insight lead in every launch and pricing call. Routine answers in 48 hours."],
-      ["Own the customers", "Luma Circle: a consented panel of the real customers AI gets wrong."],
+      ["Owner of the customers AI misses", "Luma Circle, a consented panel balanced by skin tone and age."],
     ];
-    const w = 3.75, gap = (CW - 3 * w) / 2;
     cols.forEach(([h, t], i) => {
-      const x = L + i * (w + gap);
-      rule(s, x, 1.85, w, { color: BERRY, transparency: 0, width: 1.5 });
-      txt(s, h, { x, y: 2.0, w, h: 0.5, fontFace: H, fontSize: 22 });
-      txt(s, t, { x, y: 2.6, w, h: 1.0, fontSize: 14, ...muted });
+      const y = 1.98 + i * 0.98;
+      rule(s, x, y, w, { color: BERRY, transparency: 0, width: 1.25 });
+      txt(s, h, { x, y: y + 0.08, w, h: 0.38, fontFace: H, fontSize: 17 });
+      txt(s, t, { x, y: y + 0.46, w, h: 0.5, fontSize: 11.5, ...muted });
     });
-    bar(s, L, 3.95, CW, 1.0, BERRY);
-    s.addText([b("Calibrate before you cut.  ", { fontFace: H, fontSize: 20 }),
-      p("Every method is scored on a Forecast Ledger against real launches. Only proven methods answer.", { fontSize: 14 })],
-      { x: L + 0.3, y: 3.95, w: CW - 0.6, h: 1.0, fontFace: B, color: BG, margin: 0, valign: "middle" });
-    txt(s, "We will not", { x: L, y: 5.35, w: 3, h: 0.3, fontSize: 12, bold: true, ...berry });
-    const nots = ["Build proprietary AI in year one", "Let synthetic data decide for Gen Z, deeper skin tones or premium", "Count the 40% as year-one cash"];
-    nots.forEach((t, i) => {
-      const x = L + i * (w + gap);
-      rule(s, x, 5.7, w);
-      txt(s, t, { x, y: 5.82, w, h: 0.6, fontSize: 12.5, ...muted });
-    });
+
+    bar(s, L, 5.05, CW, 0.82, BERRY);
+    s.addText([b("Calibrate before you cut.  ", { fontFace: H, fontSize: 19 }),
+      p("Every method, AI, agency or human, is scored on a Forecast Ledger against real launches. Only proven methods answer.", { fontSize: 13 })],
+      { x: L + 0.3, y: 5.05, w: CW - 0.6, h: 0.82, fontFace: B, color: BG, margin: 0, valign: "middle" });
+    txt(s, [b("We will not  ", { color: BERRY }), p("build proprietary AI in year one   ·   let synthetic data decide for Gen Z, deeper skin tones or premium   ·   count the 40% as year-one cash")],
+      { x: L, y: 6.1, w: CW, h: 0.4, fontSize: 11.5, ...muted });
+    source(s, "Pilot results from the case brief. The 9 of 12 match and the segment failures are separate findings.");
   }
 
   // ---------------------------------------------------------------- 2. CFO math: waterfall

@@ -27,14 +27,14 @@ The slides now carry about half the words, so the script says the detail out lou
 ## Vova
 
 **Title (0:00–0:15)**
-We're Team 41. Luma's CFO wants 40% out of insights. Leaders already go around the team for AI answers. Our answer: turn a report factory into a customer truth desk.
+We're Team 41. Luma's CFO wants 40% out of insights, and her reason is AI. So we started with the AI pilot.
 
 **Slide 1, point of view (0:15–1:20)**
-Luma's insights team should become its customer truth desk. AI does the volume. The team owns the judgment.
-Three shifts.
-One: always-on signals. Glow Drops failed on a concept test that was nine months old. Live signals would have caught the shift in weeks.
-Two: inside the decision. An insight lead sits in every launch and pricing call. Routine answers come back in 48 hours.
-Three: own the customers. Luma Circle is a panel of real customers who opted in. We pick exactly the people AI gets wrong.
+On paper the pilot was a win. Synthetic respondents ranked 9 of 12 concepts the same as the real survey.
+Now read the rest of the results. It missed badly on Gen Z. It over-predicted premium. It failed on deeper skin tones.
+Those are the customers Luma needs to grow. So AI is right where Luma already knows the answer, and wrong where its growth is.
+That's why our answer is not "replace research with AI". The insights team becomes Luma's customer truth desk. AI does the volume. The team owns the judgment.
+Three shifts. Always-on signals, because Glow Drops failed on a nine-month-old test. Inside the decision, with an insight lead in every launch and pricing call. And owning the customers AI misses, through Luma Circle.
 One rule holds it together: calibrate before you cut. Every method is scored against real launches. Only proven methods answer.
 And three things we won't do. No proprietary AI in year one. No synthetic data deciding for Gen Z, deeper skin tones or premium. And no counting the 40% as year-one cash.
 

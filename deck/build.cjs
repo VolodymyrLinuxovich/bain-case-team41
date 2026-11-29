@@ -128,7 +128,7 @@ require("./slides.cjs")({ pres, slide, title, txt, rule, source, b, p, br, table
     "Case brief: UC Berkeley HBSA x BCEC, “The Luma Challenge: Reimagining Customer Insights.” All Luma figures, pilot results and constraints",
   ];
   txt(s, refs.map((t, i) => ({ text: t, options: { bullet: { type: "number" }, breakLine: i < refs.length - 1 } })),
-    { x: L, y: 1.55, w: CW, h: 5.2, fontSize: 11, ...muted, paraSpaceAfter: 6 });
+    { x: L, y: 1.45, w: CW, h: 5.5, fontSize: 14, ...muted, paraSpaceAfter: 8 });
 }
 
 pres.writeFile({ fileName: OUT }).then(f => console.log("wrote " + f));

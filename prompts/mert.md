@@ -29,7 +29,7 @@ Assumptions and their basis are in `research/sources.md`. Judges will push on th
 2. **Fix the top problems** in `deck/build.cjs` and `model/budget.py`. Keep the point of view and the structure. Be concrete. Do not add jargon or filler. Check numbers stay consistent across slides 3, 4, 5 and 11.
 3. **Anonymity check.** No names, emails, majors or photos anywhere in the deck or file metadata. Only "Team 41".
 4. **Q&A prep** for the live final (Dec 3, 5 minutes of judge Q&A): write `docs/qa-prep.md` with the 25 hardest questions judges could ask (CFO pushback on the 40%, why not build, why trust synthetic data at all, what if legal takes 6 months, what if an agency refuses the terms, how Luma Circle avoids only hearing from fans, whether $0.4M is enough for the panel, how the Forecast Ledger handles launches that fail for non-research reasons) and a short answer for each that matches the deck.
-5. **Speaker script**: `docs/script.md`, 10 minutes total, split across 3 speakers (Vova, Mert, Colin), about 1 minute per slide, with timings.
+5. **Speaker script**: `docs/script.md`, 10 minutes total, split across 2 speakers (Vova and Mert, about 5 minutes each), about 1 minute per slide, with timings and clean handoffs. Both of us answer judge questions, so the Q&A prep should say who takes which kind of question.
 6. Render, look at every PNG in `out/png/` and fix any overflow or overlap.
 7. Branch `mert-review`, commits under your own name, push, open a PR to `main` with a short summary of what you changed and why. End every commit message with a blank line and this trailer:
    `Co-authored-by: Volodymyr Borysenko <86121045+VolodymyrLinuxovich@users.noreply.github.com>`
@@ -38,4 +38,4 @@ Assumptions and their basis are in `research/sources.md`. Judges will push on th
 
 ## Part 2 (you, as a person)
 
-Read the deck end to end as if you were the CFO. Tell Vova the one slide you would attack first. Check with Colin that he is fine with his part of the script.
+Read the deck end to end as if you were the CFO. Tell Vova the one slide you would attack first. It is just the two of us now, so pick the half of the talk you want to own.

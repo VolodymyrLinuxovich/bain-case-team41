@@ -35,9 +35,9 @@ module.exports = function contentSlides(k) {
     const x = 7.35, w = RIGHT - x;
     txt(s, "So the team becomes", { x, y: 1.6, w, h: 0.3, fontSize: 11, bold: true, ...muted });
     const cols = [
-      ["Always-on signals", "Glow Drops failed on a 9-month-old test. Live signals catch a shift in weeks."],
+      ["Always-on signals", "A rival already halved its development cycle this way. Glow Drops failed on a 9-month-old test."],
       ["Inside the decision", "An insight lead in every launch and pricing call. Routine answers in 48 hours."],
-      ["Owner of the customers AI misses", "Luma Circle, a consented panel balanced by skin tone and age."],
+      ["Owner of the customers AI misses", "Luma Circle: a consented panel, 40% non-customers found through creators."],
     ];
     cols.forEach(([h, t], i) => {
       const y = 1.98 + i * 0.98;
@@ -130,12 +130,14 @@ module.exports = function contentSlides(k) {
       txt(s, "$" + v.toFixed(1) + "M", { x: x + 2.95 + 1.7 * v / 0.6, y, w: 0.7, h: 0.35, fontSize: 11, valign: "middle", ...ink });
     });
     rule(s, x, 4.3, w);
-    txt(s, "What we ask the CFO", { x, y: 4.45, w, h: 0.35, fontSize: 13.5, bold: true, ...berry });
+    txt(s, "What we ask the CFO", { x, y: 4.4, w, h: 0.35, fontSize: 13.5, bold: true, ...berry });
     txt(s, [
       br("Judge us on the month-12 run-rate."),
       br("Fund the $1.5M from year-one savings."),
       p("Check in every quarter. Real-customer checks are cut last."),
-    ], { x, y: 4.85, w, h: 1.3, fontSize: 13, ...muted, paraSpaceAfter: 5 });
+    ], { x, y: 4.78, w, h: 1.0, fontSize: 12, ...muted, paraSpaceAfter: 3 });
+    txt(s, [b("If 40% in year-one cash is a must: ", { color: INK }), p("closing the $3.4M gap means freezing new qual for two quarters and skipping the parallel runs and the repository. That is the too-deep path on the next slide.")],
+      { x, y: 5.8, w, h: 0.85, fontSize: 10.5, ...muted });
     source(s, "Year-one cash: $11.5M running spend + $1.5M one-time = $13.0M. Assumes contracts fix rates, not volumes. If not, Q1 cuts slip a quarter (+$0.65M).");
   }
 
@@ -179,7 +181,7 @@ module.exports = function contentSlides(k) {
     const cols = [
       ["Buy", "Vendors improve faster than Luma could", ["One AI research platform, ~30 seats", "Review analytics that trace every theme", "Social and retail trend feeds"]],
       ["Partner", "Craft Luma can’t staff", ["2 agencies on new AI terms", "Deep qual and ethnography", "Inclusive recruiting, shade studies"]],
-      ["Own", "What competitors can’t copy", ["Luma Circle customer panel", "One repository of every study", "Forecast Ledger and AI licenses"]],
+      ["Own", "What competitors can’t copy", ["Luma Circle panel, 40% non-customers", "One repository of every study", "Forecast Ledger and AI licenses"]],
       ["Build later", "Month 9+, only if the backtest passes", ["Early-warning trend engine with a partner, capped at $0.5M"]],
       ["Stop", "Day 30", ["Customer data in free public chatbots"]],
     ];
@@ -298,7 +300,8 @@ module.exports = function contentSlides(k) {
     txt(s, [
       br("85% match with real customers in every segment"),
       br("Every output traced to real data"),
-      p("Re-tested every 6 months"),
+      br("Re-tested every 6 months"),
+      p("Approved by Head of Insights and Legal"),
     ], { x, y: 4.35, w, h: 1.1, fontSize: 11.5, ...muted, paraSpaceAfter: 4 });
     txt(s, "Today the pilot scores 75%, so AI shortlists and real customers decide.", { x, y: 5.55, w, h: 0.6, fontSize: 11, bold: true, ...ink });
     source(s, "Placement is our judgment from the pilot results. Bain, “Synthetic Customers Earn Their Stripes.” Li, Li and Qiu (2025); Kim et al. (2025).");
@@ -309,9 +312,9 @@ module.exports = function contentSlides(k) {
     const s = slide();
     title(s, "First 90 days: stop the leaks, prove the methods, use the first renewal");
     const cols = [
-      ["Days 1–30", "Govern", ["AI policy and an approved sandbox", "Legal fast lane for 3 tools on public data", "Luma Circle consent and privacy review"]],
-      ["Days 31–60", "Prove", ["Review analysis and trend signals live", "AI vs real customers on 2 live tests", "Agency bake-off"]],
-      ["Days 61–90", "Commit", ["Renewal 1 signed on new terms", "First 2,000 Luma Circle members, US first", "Forecast Ledger live"]],
+      ["Days 1–30", "Govern", [["AI policy and an approved sandbox", "Legal, IT"], ["Legal fast lane for 3 tools on public data", "Legal"], ["Luma Circle consent and privacy review", "Legal, Insights"]]],
+      ["Days 31–60", "Prove", [["Review analysis and trend signals live", "Signals desk"], ["AI vs real customers on 2 live tests", "Methods team"], ["Agency bake-off", "Insights, Procurement"]]],
+      ["Days 61–90", "Commit", [["Renewal 1 signed on new terms", "Procurement"], ["2,000 Circle members, 40% non-buyers", "Signals desk"], ["Forecast Ledger live", "Methods team"]]],
     ];
     const w = 3.75, gap = (CW - 3 * w) / 2;
     cols.forEach(([when, word, items], i) => {
@@ -319,16 +322,19 @@ module.exports = function contentSlides(k) {
       bar(s, x, 1.7, w, 0.1, BERRY, 60 - i * 30);
       txt(s, when, { x, y: 1.95, w, h: 0.3, fontSize: 11.5, ...faint });
       txt(s, word, { x, y: 2.25, w, h: 0.55, fontFace: H, fontSize: 26 });
-      items.forEach((t, j) => {
-        const y = 3.0 + j * 0.72;
+      items.forEach(([t, who], j) => {
+        const y = 2.95 + j * 0.78;
         rule(s, x, y, w);
-        txt(s, t, { x, y: y + 0.12, w, h: 0.55, fontSize: 13, ...muted });
+        txt(s, t, { x, y: y + 0.08, w, h: 0.45, fontSize: 12.5, ...muted });
+        txt(s, who, { x, y: y + 0.5, w, h: 0.25, fontSize: 9.5, bold: true, ...berry });
       });
     });
-    bar(s, L, 5.45, CW, 0.95, INK, 95);
-    txt(s, "Day-90 test", { x: L + 0.3, y: 5.45, w: 2, h: 0.95, fontSize: 13, bold: true, valign: "middle", ...berry });
+    txt(s, [b("Sponsors: ", { color: INK }), p("CFO and CMO.   "), b("Owner: ", { color: INK }), p("Head of Insights.   "), b("AI licenses approved by: ", { color: INK }), p("Head of Insights and Legal, reported to the CFO each quarter.")],
+      { x: L, y: 5.35, w: CW, h: 0.3, fontSize: 11, ...muted });
+    bar(s, L, 5.75, CW, 0.75, INK, 95);
+    txt(s, "Day-90 test", { x: L + 0.3, y: 5.75, w: 2, h: 0.75, fontSize: 13, bold: true, valign: "middle", ...berry });
     const tests = ["Screening in ≤ 2 weeks", "0 customer data leaks", "$14.0M run-rate", "1 method licensed or refused"];
-    tests.forEach((t, i) => txt(s, t, { x: L + 2.2 + i * 2.45, y: 5.45, w: 2.35, h: 0.95, fontSize: 12.5, valign: "middle", ...ink }));
+    tests.forEach((t, i) => txt(s, t, { x: L + 2.2 + i * 2.45, y: 5.75, w: 2.35, h: 0.75, fontSize: 12.5, valign: "middle", ...ink }));
   }
 
   // ---------------------------------------------------------------- 9. 18-month roadmap, consulting Gantt
@@ -384,7 +390,7 @@ module.exports = function contentSlides(k) {
     const s = slide();
     title(s, "We measure decisions influenced, not reports shipped");
     const kpis = [
-      ["Time to answer", "8 wks", "48 hrs", "routine screening, by month 12"],
+      ["Research time per launch", "8 wks", "2 wks", "full study by month 18, to keep pace with a halved cycle"],
       ["Decisions with insight first", "~30%*", "95%", "launch and pricing calls, by month 18"],
       ["Launch forecast error", "−60%", "±20%", "on the Forecast Ledger, by month 18"],
       ["Insights run-rate", "$16.0M", "$9.6M", "from month 12"],
@@ -398,7 +404,7 @@ module.exports = function contentSlides(k) {
       txt(s, z, { x: x + 0.25, y: 2.45, w: w - 0.5, h: 0.7, fontFace: H, fontSize: 38, ...berry });
       txt(s, sub, { x: x + 0.25, y: 3.2, w: w - 0.5, h: 0.4, fontSize: 11, ...faint });
     });
-    txt(s, "Also tracked: 100% of AI themes traced to real quotes, every Luma Circle cell filled (10 skin tones × age bands), zero customer data in unapproved tools. *~30% is an assumption, measured in month 1.",
+    txt(s, "Also tracked: routine screening in 48 hours, 100% of AI themes traced to real quotes, every Luma Circle cell filled (10 skin tones × age bands), zero customer data in unapproved tools. *~30% is an assumption, measured in month 1.",
       { x: L, y: 3.95, w: CW, h: 0.45, fontSize: 10, ...faint });
 
     txt(s, "Five risks we manage from day one", { x: L, y: 4.6, w: CW, h: 0.35, fontSize: 13.5, bold: true });

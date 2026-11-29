@@ -34,7 +34,7 @@ On paper the pilot was a win. Synthetic respondents ranked 9 of 12 concepts the 
 Now read the rest of the results. It missed badly on Gen Z. It over-predicted premium. It failed on deeper skin tones.
 Those are the customers Luma needs to grow. So AI is right where Luma already knows the answer, and wrong where its growth is.
 That's why our answer is not "replace research with AI". The insights team becomes Luma's customer truth desk. AI does the volume. The team owns the judgment.
-Three shifts. Always-on signals, because Glow Drops failed on a nine-month-old test. Inside the decision, with an insight lead in every launch and pricing call. And owning the customers AI misses, through Luma Circle.
+Three shifts. Always-on signals: a rival already halved its development cycle with always-on AI, and Glow Drops failed on a nine-month-old test. Inside the decision, with an insight lead in every launch and pricing call. And owning the customers AI misses, through Luma Circle. Forty percent of its members are not Luma customers yet. We find them through creators, because they are the shoppers buying indie brands today.
 One rule holds it together: calibrate before you cut. Every method is scored against real launches. Only proven methods answer.
 And three things we won't do. No proprietary AI in year one. No synthetic data deciding for Gen Z, deeper skin tones or premium. And no counting the 40% as year-one cash.
 
@@ -51,6 +51,7 @@ In Q1, we cut volume. We pause studies with no decision owner and bring review c
 Then each renewal's new terms take the next step down: $12 million, $10.4 million, and $9.6 million by month twelve.
 Year-one cash is $13 million. That's only 19% below today, because $1.5 million of one-time work comes first: archives into one repository, parallel runs, legal reviews and training.
 So we ask the CFO for three things. Judge us on the month-12 run-rate. Fund the one-time cost from year-one savings. And check in every quarter, with real-customer checks cut last.
+If the CFO needs 40% in year-one cash anyway, the gap is $3.4 million. Closing it means freezing new qual for two quarters and skipping the parallel runs and the repository. We can do it, but that is the too-deep path on the next slide.
 
 **Slide 4, what's at risk (3:25–4:15)**
 Why not go faster? Look at the bars.
@@ -92,7 +93,8 @@ The first 90 days run in three steps.
 Govern: an AI policy, an approved sandbox, and a legal fast lane for three tools on public data.
 And Luma Circle starts with consent, not recruiting. Skin tone can reveal ethnic origin. Under GDPR, that's sensitive data. So legal reviews the consent flow and the panel tool first. Members opt in explicitly. They can leave any time.
 Prove: review analysis and trend signals go live. AI runs against real customers on two live tests. The agencies do their bake-off.
-Commit: Renewal 1 signed. The first 2,000 Luma Circle members invited, US first, with EU after the review. The Forecast Ledger goes live.
+Commit: Renewal 1 signed. The first 2,000 Luma Circle members invited, 40% of them non-buyers, US first, with EU after the review. The Forecast Ledger goes live.
+Every action has an owner, shown under it. The CFO and CMO sponsor this. The Head of Insights owns it. AI licenses are approved by the Head of Insights and Legal, and reported to the CFO every quarter.
 The day-90 test: screening in two weeks, zero leaks, a $14 million run-rate, and one method licensed or refused.
 
 **Slide 9, 18 months (8:05–8:55)**
@@ -105,7 +107,7 @@ And it's the same 24 people in new jobs: eight insight leads, six qual craft, th
 
 **Slide 10, metrics and risks (8:55–9:40)**
 We measure decisions influenced, not reports shipped.
-Routine answers: from eight weeks to 48 hours. Decisions with insight first: from an assumed 30% to 95% by month eighteen. We measure the real baseline in month one. Forecast error, scored on the Ledger, inside 20%. And a $9.6 million run-rate.
+Research time per launch: from eight weeks to two. That answers the rival. If they halved their development cycle, research can't be the slow step. Routine screening comes back in 48 hours. Decisions with insight first: from an assumed 30% to 95% by month eighteen. We measure the real baseline in month one. Forecast error, scored on the Ledger, inside 20%. And a $9.6 million run-rate.
 Five risks, managed from day one: shadow AI leaks, over-trusted AI, data stuck at agencies, a bypassed team, and savings coming in short. If savings lag, we cut agency volume first, never the real-customer checks.
 
 **Close (9:40–9:55)**

@@ -144,7 +144,7 @@ function table(s, rows, o) {
     ["The new model is not free: $1.8M a year of new lines.", "Luma Circle, the AI platform, review analytics, trend signals, the repository, a data-science partner, privacy reviews and training all sit inside the $9.6M."],
   ];
   points.forEach(([h, t], i) => {
-    const y = 1.75 + i * 1.45;
+    const y = 1.75 + i * 1.55;
     txt(s, h, { x, y, w, h: 0.35, fontSize: 13.5, bold: true, ...(i === 1 ? berry : ink) });
     txt(s, t, { x, y: y + 0.38, w, h: 1.0, fontSize: 11.5, ...muted });
   });

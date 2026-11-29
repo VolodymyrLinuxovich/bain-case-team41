@@ -175,7 +175,17 @@ module.exports = function contentSlides(k) {
   // Solution slide: one table of actions, then three result numbers.
   const plan = (s, rows, kpis, rowH = 0.6) => {
     const hdr = (t) => ({ text: t, options: { bold: true, color: INK, transparency: 0 } });
-    table(s, [[hdr("What we do"), hdr("How Luma gets it"), hdr("Cost a year"), hdr("Ready by")], ...rows.map(r => [r[0], { text: r[1], options: { bold: true, color: BERRY } }, r[2], r[3]])],
+    // How Luma gets it: the sourcing choice, with the reason for it underneath.
+    const WHY = {
+      "Buy": "Vendors improve faster", "Own": "Competitors can’t copy it", "Partner": "Craft Luma can’t staff",
+      "Build later": "Only if it passes a test", "Rule": "A process, not a tool", "Contract": "Renewals give leverage",
+      "Buy, stop": "Faster than shadow AI", "Team": "Judgment stays in house",
+    };
+    const how = (t) => ({ text: [
+      { text: t, options: { bold: true, color: BERRY, breakLine: true } },
+      { text: WHY[t], options: { fontSize: 10.5, color: "6B6B6B" } },
+    ] });
+    table(s, [[hdr("What we do"), hdr("How Luma gets it"), hdr("Cost a year"), hdr("Ready by")], ...rows.map(r => [r[0], how(r[1]), r[2], r[3]])],
       { x: L, y: 1.55, w: CW, colW: [6.2, 1.8, 1.95, 2.18], fontSize: 12.5, rowH });
     const kw = CW / 3, ky = 1.55 + (rows.length + 1) * rowH + 0.4;
     kpis.forEach(([num, cap], i) => {
@@ -300,13 +310,14 @@ module.exports = function contentSlides(k) {
     plan(s, [
       ["Luma Circle: 10,000 opted-in shoppers, 40% not yet customers, every skin tone and age band filled. Answers in 48 hours", "Own", "$0.4M", "2,000 by day 90\n10,000 by month 9"],
       ["AI and real customers side by side on 8 studies. AI answers alone only after an 85% match in every segment", "Rule", "$0.4M once", "Month 12"],
+      ["Forecast Ledger: every method, AI, agency or human, logs its prediction before launch and is scored against real results", "Own", "None", "Day 90"],
       ["Human interviewers for confidence, identity and shade, the topics the AI interviewer missed", "Partner", "In agency spend", "Month 6"],
       ["Circle answers teach AI customers about these segments. Bain saw ~90% accuracy with a company’s own data", "Own", "None", "Month 12 on"],
     ], [
       ["$0 net", "The Circle replaces $0.3M of bought samples and $0.1M of incentives"],
       ["48 hours", "for a real answer on any Gen Z, shade or premium question"],
       ["75% → 85%", "AI match needed in every segment before it answers alone"],
-    ], 0.68);
+    ], 0.62);
     source(s, "Skin tone is sensitive data under GDPR, so legal approves consent before the first invite. Bain, “Synthetic Customers Earn Their Stripes.” Monk Skin Tone Scale.");
   }
 
@@ -375,7 +386,7 @@ module.exports = function contentSlides(k) {
     table(s, [
       ["", hdr("Days 1–90"), hdr("Months 4–12"), hdr("Months 13–18")],
       ["Too late", "Trend feeds and review analytics on public data. Weekly brief live", "6-month concept rule on every launch. Trend engine backtest, build from month 9 only if it passes", "Full study in 2 weeks. Forecast error within ±20%"],
-      ["AI blind spots", "Consent and privacy review. First 2,000 Circle members", "10,000 members by month 9. AI and humans side by side on 8 studies", "AI licensed or refused, segment by segment"],
+      ["AI blind spots", "Consent and privacy review. First 2,000 Circle members. Forecast Ledger live", "10,000 members by month 9. AI and humans side by side on 8 studies", "AI licensed or refused, segment by segment"],
       ["Money and data leak out", "AI policy and sandbox by day 30. Renewal 1 on new terms", "Renewals 2 and 3, three agencies to two. Repository live by month 9", "Insight before 95% of launch and pricing calls"],
       [{ text: "Run-rate", options: { color: BERRY } }, { text: "$14.0M", options: { bold: true } }, { text: "$12.0M → $10.4M → $9.6M", options: { bold: true } }, { text: "Hold $9.6M", options: { bold: true, color: BERRY } }],
     ], { x: L, y: 1.5, w: CW, colW: [2.5, 3.2, 3.3, 3.13], fontSize: 12, rowH: 0.6, boldFirst: true, align: ["left", "left", "left", "left"] });

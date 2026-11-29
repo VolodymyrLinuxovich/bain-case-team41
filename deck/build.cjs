@@ -54,18 +54,21 @@ const br = (t, o = {}) => ({ text: t, options: { breakLine: true, ...o } });
 
 // Table helper: rows of strings or {text, options}. First row is the header.
 function table(s, rows, o) {
-  const { header = true, fontSize = 10.5, colW, ...rest } = o;
+  // Full light grid, grey header row, first column left, the rest centered unless `align` says otherwise.
+  const { header = true, fontSize = 10.5, colW, align, ...rest } = o;
+  const line = { pt: 0.75, color: "D4D4D4" };
   const data = rows.map((r, i) => r.map((c, j) => {
     const cell = typeof c === "string" ? { text: c } : c;
     const isHead = header && i === 0;
     return {
       text: cell.text,
       options: {
-        fontFace: B, fontSize: isHead ? fontSize - 1 : fontSize, color: INK,
+        fontFace: B, fontSize: isHead ? fontSize - 0.5 : fontSize, color: INK,
         bold: isHead || (j === 0 && !!o.boldFirst),
-        transparency: isHead ? 35 : 0,
-        valign: "middle", margin: [3, 6, 3, 6],
-        border: [{ type: "none" }, { type: "none" }, { pt: 0.5, color: "D9D5D2" }, { type: "none" }],
+        align: align ? align[j] : (j === 0 ? "left" : "center"),
+        valign: "middle", margin: [5, 9, 5, 9],
+        fill: { color: isHead ? "F2F2F2" : "FFFFFF" },
+        border: [line, line, line, line],
         ...cell.options,
       },
     };
@@ -82,7 +85,7 @@ function table(s, rows, o) {
   txt(s, "How Luma Beauty should generate, interpret and act on customer intelligence in the age of AI",
     { x: L, y: 4.35, w: 11.8, h: 0.5, fontSize: 17, ...muted });
   rule(s, L, 5.3, 1.2, { color: BERRY, transparency: 0, width: 1.5 });
-  txt(s, "BCEC x HBSA Bain & Company Case Competition  ·  November 2026", { x: L, y: 5.5, w: 10, h: 0.4, fontSize: 12, ...faint });
+  txt(s, "BCEC x HBSA Bain & Company Case Competition", { x: L, y: 5.5, w: 10, h: 0.4, fontSize: 12, ...faint });
 }
 
 // Content slides 1-10 live in slides.cjs.

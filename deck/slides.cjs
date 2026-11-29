@@ -161,8 +161,8 @@ module.exports = function contentSlides(k) {
   // Right column of a problem slide: the customer's view, then the causes.
   const voice = (s, quote, who, why) => {
     const x = 8.05, w = RIGHT - x;
-    box(s, x, 1.65, w, 1.65, { fill: { color: GREY } });
-    txt(s, "“" + quote + "”", { x: x + 0.25, y: 1.82, w: w - 0.5, h: 1.05, fontSize: 12.5, ...ink, lineSpacingMultiple: 1.12 });
+    box(s, x, 1.6, w, 1.7, { fill: { color: GREY } });
+    txt(s, "“" + quote + "”", { x: x + 0.25, y: 1.8, w: w - 0.5, h: 1.05, fontSize: 12.5, ...ink, lineSpacingMultiple: 1.12 });
     txt(s, who, { x: x + 0.25, y: 2.95, w: w - 0.5, h: 0.25, fontSize: 9.5, ...faint });
     txt(s, "Why it happens", { x, y: 3.6, w, h: 0.28, fontSize: 12, bold: true });
     why.forEach((t, i) => {
@@ -179,9 +179,9 @@ module.exports = function contentSlides(k) {
     const kw = CW / 3, ky = 1.55 + (rows.length + 1) * rowH + 0.4;
     kpis.forEach(([num, cap], i) => {
       const x = L + i * kw;
-      if (i > 0) s.addShape(pres.shapes.LINE, { x: x - 0.15, y: ky, w: 0, h: 1.35, line: { color: INK, transparency: 80, width: 0.75 } });
-      big(s, num, { x: x + (i ? 0.1 : 0), y: ky, w: kw - 0.4, h: 0.7, fontSize: 34, ...(i === 0 ? ink : berry) });
-      txt(s, cap, { x: x + (i ? 0.1 : 0), y: ky + 0.72, w: kw - 0.5, h: 0.6, fontSize: 11, ...muted });
+      if (i > 0) s.addShape(pres.shapes.LINE, { x, y: ky, w: 0, h: 1.35, line: { color: INK, transparency: 80, width: 0.75 } });
+      big(s, num, { x: x + 0.2, y: ky, w: kw - 0.4, h: 0.7, fontSize: 34, align: "center", ...(i === 0 ? ink : berry) });
+      txt(s, cap, { x: x + 0.35, y: ky + 0.72, w: kw - 0.7, h: 0.6, fontSize: 11, align: "center", ...muted });
     });
   };
 
@@ -203,8 +203,9 @@ module.exports = function contentSlides(k) {
     ev.forEach(([v, t, dir, c]) => {
       const cx = m(v);
       s.addShape(pres.shapes.OVAL, { x: cx - 0.09, y: y - 0.09, w: 0.18, h: 0.18, fill: { color: c }, line: { color: BG, width: 1.5 } });
-      const lx = Math.min(Math.max(cx - 0.9, L), x1 - 1.6);
-      txt(s, t, { x: lx, y: dir === "up" ? y - 0.55 : y + 0.18, w: 1.8, h: 0.45, fontSize: 10, align: v === 0 ? "right" : "left", valign: dir === "up" ? "bottom" : "top", ...(c === BERRY ? berry : ink) });
+      const al = v === -9 ? "left" : v === 0 ? "right" : "center";
+      const lx = al === "left" ? cx - 0.09 : al === "right" ? cx + 0.09 - 2.2 : cx - 1.1;
+      txt(s, t, { x: lx, y: dir === "up" ? y - 0.55 : y + 0.18, w: 2.2, h: 0.45, fontSize: 10, align: al, valign: dir === "up" ? "bottom" : "top", ...(c === BERRY ? berry : ink) });
     });
     // 9-month bracket
     const by = 3.35;
@@ -275,10 +276,10 @@ module.exports = function contentSlides(k) {
       { x: L, y: 4.0, w: 6.9, h: 0.45, fontSize: 10, ...faint });
 
     txt(s, "Replacing real shoppers with AI in these segments, $M", { x: L, y: 4.6, w: 6.9, h: 0.28, fontSize: 12, bold: true });
-    const bx = L + 2.4, sc = 4.3 / 16.8;
-    [["Saved a year", 0.3, INK], ["Lost if one launch misses like Glow Drops", 16.8, BERRY]].forEach(([lab, v, c], i) => {
+    const bx = L + 2.9, sc = 3.2 / 16.8;
+    [["Saved a year", 0.3, INK], ["One launch that misses like Glow Drops", 16.8, BERRY]].forEach(([lab, v, c], i) => {
       const yy = 4.95 + i * 0.5;
-      txt(s, lab, { x: L, y: yy, w: 2.3, h: 0.42, fontSize: 10.5, valign: "middle", ...muted });
+      txt(s, lab, { x: L, y: yy, w: 2.8, h: 0.42, fontSize: 10.5, valign: "middle", ...muted });
       bar(s, bx, yy + 0.07, Math.max(v * sc, 0.04), 0.28, c);
       txt(s, "$" + v, { x: bx + Math.max(v * sc, 0.04) + 0.1, y: yy, w: 0.8, h: 0.42, fontSize: 11, bold: true, valign: "middle", color: c });
     });
@@ -318,12 +319,16 @@ module.exports = function contentSlides(k) {
     let x = L; const sc = 6.9 / 16;
     parts.forEach(([lab, v, c, tr]) => {
       bar(s, x, 2.0, v * sc - 0.03, 0.62, c, tr);
-      if (v >= 1.5) txt(s, "$" + v + "M", { x: x + 0.08, y: 2.0, w: v * sc, h: 0.62, fontSize: 11, bold: true, valign: "middle", color: tr > 50 ? INK : BG });
-      if (v >= 1.5) txt(s, lab, { x, y: 2.68, w: v * sc, h: 0.25, fontSize: 10, ...(c === BERRY ? berry : faint) });
       x += v * sc;
     });
-    txt(s, "59% goes to three agencies", { x: L, y: 2.98, w: 6.9, h: 0.28, fontSize: 11, ...muted });
-    txt(s, "Other $0.9M", { x: L + 4.9, y: 2.98, w: 2.0, h: 0.25, fontSize: 10, align: "right", ...faint });
+    // legend row: one swatch and label per part, evenly spaced
+    const lw4 = 6.9 / 4;
+    parts.forEach(([lab, v, c, tr], i) => {
+      const lx = L + i * lw4;
+      bar(s, lx, 2.8, 0.16, 0.16, c, tr);
+      txt(s, [b(lab + " "), p("$" + v + "M")], { x: lx + 0.24, y: 2.74, w: lw4 - 0.3, h: 0.28, fontSize: 10.5, valign: "middle", ...ink });
+    });
+    txt(s, "59% of the budget goes to three agencies.", { x: L, y: 3.15, w: 6.9, h: 0.28, fontSize: 11, ...muted });
 
     const stats = [["6–10 weeks", "per study, so leaders decide first"], ["~11 of 50", "qual studies with no decision owner, ~$1.0M a year"], ["3 of 3", "agency contracts renew within 12 months"]];
     const sw = 6.9 / 3;
@@ -372,7 +377,7 @@ module.exports = function contentSlides(k) {
       ["AI blind spots", "Consent and privacy review. First 2,000 Circle members", "10,000 members by month 9. AI and humans side by side on 8 studies", "AI licensed or refused, segment by segment"],
       ["Money and data leak out", "AI policy and sandbox by day 30. Renewal 1 on new terms", "Renewals 2 and 3, three agencies to two. Repository live by month 9", "Insight before 95% of launch and pricing calls"],
       [{ text: "Run-rate", options: { color: BERRY } }, { text: "$14.0M", options: { bold: true } }, { text: "$12.0M, $10.4M, then $9.6M by month 12", options: { bold: true } }, { text: "Hold $9.6M", options: { bold: true, color: BERRY } }],
-    ], { x: L, y: 1.5, w: CW, colW: [2.5, 3.2, 3.3, 3.13], fontSize: 11, rowH: 0.58, boldFirst: true });
+    ], { x: L, y: 1.5, w: CW, colW: [2.5, 3.2, 3.3, 3.13], fontSize: 11, rowH: 0.58, boldFirst: true, align: ["left", "left", "left", "left"] });
     txt(s, [b("Gates  ", { color: BERRY }), p("Month 3: zero customer data leaks.   Month 9: repository and legal sign-off, or no build.   Month 12: $9.6M run-rate.")],
       { x: L, y: 4.75, w: CW, h: 0.3, fontSize: 11.5, ...ink });
 

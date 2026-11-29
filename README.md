@@ -47,7 +47,7 @@ every method, AI, agency or human, on a **Forecast Ledger** against real launche
 
 ## The idea
 
-The pilot looked like a win: synthetic respondents matched **9 of 12** concepts. But the 3 misses were **Gen Z,
+The pilot looked like a win: synthetic respondents matched **9 of 12** concepts. But it failed on **Gen Z,
 deeper skin tones and premium**, exactly where Luma's growth is. Synthetic customers are **stale by construction**
 (they learn from the past) and **pulled to the average** (they flatten minority groups). So:
 

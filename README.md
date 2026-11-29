@@ -27,7 +27,7 @@ every method, AI, agency or human, on a **Forecast Ledger** against real launche
 **Competition:** BCEC x HBSA Bain & Company Case Competition, UC Berkeley<br/>
 **Case:** The Luma Challenge: Reimagining Customer Insights<br/>
 **Questions:** the CFO conversation, making it stick, and sourcing the capability<br/>
-**Team:** Volodymyr Borysenko, Mert Ozkardes (Team 41)<br/>
+**Team:** Team 41<br/>
 **Deck:** [`out/Team 41 - Luma.pdf`](out/Team%2041%20-%20Luma.pdf), 10 slides plus title, AI disclosure and references
 
 | Slide | What you'll find |

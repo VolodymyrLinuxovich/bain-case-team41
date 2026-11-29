@@ -337,9 +337,9 @@ module.exports = function contentSlides(k) {
     const s = slide();
     title(s, "We measure decisions influenced, not reports shipped");
     const kpis = [
-      ["Time to answer", "8 wks", "48 hrs", "routine screening"],
-      ["Decisions with insight first", "~30%", "95%", "launch and pricing calls"],
-      ["Launch forecast error", "−60%", "±20%", "on the Forecast Ledger"],
+      ["Time to answer", "8 wks", "48 hrs", "routine screening, by month 12"],
+      ["Decisions with insight first", "~30%*", "95%", "launch and pricing calls, by month 18"],
+      ["Launch forecast error", "−60%", "±20%", "on the Forecast Ledger, by month 18"],
       ["Insights run-rate", "$16.0M", "$9.6M", "from month 12"],
     ];
     const n = kpis.length, gap = 0.2, w = (CW - gap * (n - 1)) / n;

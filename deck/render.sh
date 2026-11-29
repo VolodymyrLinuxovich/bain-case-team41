@@ -13,4 +13,6 @@ tell application "Keynote"
   close d saving no
 end tell
 OSA
+swift "${0:A:h}/scrub-pdf.swift" "$PDF"
+python3 -I "${0:A:h}/scrub-producer.py" "$PDF"
 ls out/png

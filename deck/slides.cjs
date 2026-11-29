@@ -136,7 +136,7 @@ module.exports = function contentSlides(k) {
       br("Fund the $1.5M from year-one savings."),
       p("Check in every quarter. Real-customer checks are cut last."),
     ], { x, y: 4.78, w, h: 1.0, fontSize: 12, ...muted, paraSpaceAfter: 3 });
-    txt(s, [b("If 40% in year-one cash is a must: ", { color: INK }), p("closing the $3.4M gap means freezing new qual for two quarters and skipping the parallel runs and the repository. That is the too-deep path on the next slide.")],
+    txt(s, [b("If 40% in year-one cash is a must: ", { color: INK }), p("closing the $3.4M gap means freezing new qual for a full year and skipping the parallel runs, the repository and training. That is the too-deep path on the next slide.")],
       { x, y: 5.8, w, h: 0.85, fontSize: 10.5, ...muted });
     source(s, "Year-one cash: $11.5M running spend + $1.5M one-time = $13.0M. Assumes contracts fix rates, not volumes. If not, Q1 cuts slip a quarter (+$0.65M).");
   }

@@ -35,8 +35,8 @@ module.exports = function contentSlides(k) {
     const x = 7.35, w = RIGHT - x;
     txt(s, "So the team becomes", { x, y: 1.6, w, h: 0.3, fontSize: 12, bold: true, ...ink });
     const cols = [
-      ["Always-on signals", "Catch shifts in weeks, like the rival does"],
-      ["Inside the decision", "A lead in every launch and pricing call"],
+      ["Read customers every week", "Catch shifts in weeks, like the rival does"],
+      ["Inside the decision", "An insights lead in every launch and pricing call"],
       ["Owner of the customers AI misses", "Luma Circle, a panel of real customers"],
     ];
     cols.forEach(([h, t], i) => {
@@ -47,10 +47,10 @@ module.exports = function contentSlides(k) {
     });
 
     bar(s, L, 5.1, 0.07, 0.72, BERRY);
-    s.addText([b("Calibrate before you cut.  ", { fontFace: H, fontSize: 19, bold: false, color: BERRY }),
+    s.addText([b("Prove it before you cut.  ", { fontFace: H, fontSize: 19, bold: false, color: BERRY }),
       p("Only methods proven against real launches get to answer.", { fontSize: 14 })],
       { x: L + 0.3, y: 5.1, w: CW - 0.6, h: 0.72, fontFace: B, color: INK, margin: 0, valign: "middle" });
-    txt(s, [b("We will not  ", { color: BERRY }), p("build AI in year one   |   let synthetic data decide for growth customers   |   count the 40% as year-one cash")],
+    txt(s, [b("We will not  ", { color: BERRY }), p("build our own AI in year one   |   let AI-simulated shoppers decide for growth customers   |   promise the full 40% in cash this year")],
       { x: L, y: 6.1, w: CW, h: 0.4, fontSize: 11.5, ...muted });
     source(s, "Pilot results from the case brief, reported as separate findings.");
   }
@@ -66,7 +66,7 @@ module.exports = function contentSlides(k) {
       ["Agencies", -6.4, "cut"],
       ["Data feeds", -1.0, "cut"],
       ["Other", -0.8, "cut"],
-      ["New lines", 1.8, "add"],
+      ["New costs", 1.8, "add"],
       ["Month 12", 9.6, "total"],
     ];
     const base = 5.55, top = 2.1, scale = (base - top) / 16, bw = 0.82, step = 1.18, x0 = L + 0.1;
@@ -92,25 +92,25 @@ module.exports = function contentSlides(k) {
       txt(s, lab, { x: x - 0.25, y: base + 0.08, w: bw + 0.5, h: 0.28, fontSize: 11, align: "center", ...faint });
     });
     rule(s, x0 - 0.05, base, 6 * step - (step - bw) + 0.1);
-    txt(s, "Dark base: 24 people, $4.1M, protected", { x: x0, y: base + 0.42, w: 5, h: 0.28, fontSize: 10, ...faint });
+    txt(s, "Dark base: 24 people, $4.1M, no layoffs", { x: x0, y: base + 0.42, w: 5, h: 0.28, fontSize: 10, ...faint });
 
     const x = 8.0, w = RIGHT - x;
     big(s, "54%", { x, y: 1.7, w, h: 0.8 });
     txt(s, "of the $11.9M that is not people has to go.", { x, y: 2.5, w, h: 0.6, fontSize: 13, ...muted });
     big(s, "68%", { x, y: 3.25, w, h: 0.8 });
-    txt(s, "agency cut, mostly volume: 50 qual projects become 18 human-led plus AI-moderated waves.", { x, y: 4.05, w, h: 0.8, fontSize: 13, ...muted });
+    txt(s, "agency cut, mostly by buying fewer studies: 50 in-depth studies become 18 run by people, plus cheaper AI-run interviews.", { x, y: 4.05, w, h: 0.8, fontSize: 13, ...muted });
     big(s, "+$1.8M", { x, y: 4.85, w, h: 0.8, ...ink });
-    txt(s, "a year of new lines: Luma Circle, AI tools, repository, partner, privacy.", { x, y: 5.65, w, h: 0.6, fontSize: 13, ...muted });
+    txt(s, "a year of new costs: Luma Circle, AI tools, a library of past studies, a data partner, privacy.", { x, y: 5.65, w, h: 0.6, fontSize: 13, ...muted });
     source(s, "Assumptions: $16M includes 24 people at ~$170k loaded (Salary.com 2025, BLS 2025). ~50 qual projects at ~$90k. Renewals at months 3, 6, 10.");
   }
 
   // ---------------------------------------------------------------- 3. CFO timing
   {
     const s = slide();
-    title(s, "Savings are real but back-loaded: $9.6M run-rate by month 12, year-one cash only 19% lower");
-    const vals = [["Today", 16.0, ""], ["Q1", 14.0, "Volume cuts"], ["Q2", 12.0, "Renewal 1"], ["Q3", 10.4, "Renewal 2"], ["Q4", 9.6, "Renewal 3"]];
+    title(s, "Savings are real but come late: spending runs at $9.6M a year by month 12, but year-one cash falls only 19%");
+    const vals = [["Today", 16.0, ""], ["Q1", 14.0, "Fewer studies"], ["Q2", 12.0, "Renewal 1"], ["Q3", 10.4, "Renewal 2"], ["Q4", 9.6, "Renewal 3"]];
     const base = 5.4, top = 2.35, bw = 0.8, step = 1.25;
-    txt(s, "Annualized run-rate, $M", { x: L, y: 1.55, w: 6, h: 0.3, fontSize: 11, bold: true, ...muted });
+    txt(s, "Yearly spending rate, $M", { x: L, y: 1.55, w: 6, h: 0.3, fontSize: 11, bold: true, ...muted });
     vals.forEach(([lab, v, why], i) => {
       const x = L + 0.15 + i * step, h = (base - top) * v / 16, last = i === vals.length - 1;
       bar(s, x, base - h, bw, h, last ? BERRY : INK, last ? 0 : 75);
@@ -122,7 +122,7 @@ module.exports = function contentSlides(k) {
 
     const x = 7.7, w = RIGHT - x;
     txt(s, "One-time cost, year one: $1.5M", { x, y: 1.6, w, h: 0.35, fontSize: 13.5, bold: true });
-    const one = [["Archives into one repository", 0.6], ["Parallel runs, AI vs humans", 0.4], ["Legal, privacy, contract reviews", 0.3], ["Training all 24", 0.2]];
+    const one = [["Move past studies into one library", 0.6], ["Test AI against people", 0.4], ["Legal, privacy, contract reviews", 0.3], ["Training all 24", 0.2]];
     one.forEach(([t, v], i) => {
       const y = 2.1 + i * 0.5;
       txt(s, t, { x, y, w: 2.8, h: 0.35, fontSize: 11.5, ...muted, valign: "middle" });
@@ -132,13 +132,13 @@ module.exports = function contentSlides(k) {
     rule(s, x, 4.3, w);
     txt(s, "What we ask the CFO", { x, y: 4.4, w, h: 0.35, fontSize: 13.5, bold: true, ...berry });
     txt(s, [
-      br("Judge us on the month-12 run-rate."),
+      br("Judge us on spending at month 12."),
       br("Fund the $1.5M from year-one savings."),
       p("Check in every quarter. Real-customer checks are cut last."),
     ], { x, y: 4.78, w, h: 1.0, fontSize: 12, ...muted, paraSpaceAfter: 3 });
-    txt(s, [b("If 40% in year-one cash is a must: ", { color: INK }), p("closing the $3.4M gap means freezing new qual for a full year and skipping the parallel runs, the repository and training. That is the too-deep path.")],
+    txt(s, [b("If she needs 40% in cash this year: ", { color: INK }), p("closing the $3.4M gap means no new in-depth studies for a year, and no AI testing, study library or training. That cuts too deep.")],
       { x, y: 5.8, w, h: 0.85, fontSize: 10.5, ...muted });
-    source(s, "Year-one cash: $11.5M running spend + $1.5M one-time = $13.0M. Assumes contracts fix rates, not volumes. If not, Q1 cuts slip a quarter (+$0.65M).");
+    source(s, "Year-one cash: $11.5M running spend + $1.5M one-time = $13.0M. Assumes Luma can order fewer studies before contracts renew. If not, Q1 cuts slip a quarter (+$0.65M).");
   }
 
   // ---------------------------------------------------------------- 4-9. Three problems, each a problem slide then a solution slide
@@ -251,14 +251,14 @@ module.exports = function contentSlides(k) {
     tracker(s, 0);
     title(s, "Read customers every week, and re-check every concept with real people before it launches");
     plan(s, [
-      ["Social and retail trend feeds, read by a 3-person signals desk that sends brand teams a weekly brief", "Buy", "$0.25M", "Day 60"],
-      ["Review analytics that link every theme to the real comments behind it", "Buy", "$0.2M", "Day 60"],
+      ["Social and store trend data. A 3-person team reads it and sends brand teams a weekly summary", "Buy", "$0.25M", "Day 60"],
+      ["A review-reading tool that shows the real comments behind every finding", "Buy", "$0.2M", "Day 60"],
       ["No launch on a concept test older than 6 months. A flagged shift gets a 2-week retest with real customers", "Rule", "None", "Day 90"],
-      ["The innovation team’s trend engine, only if a backtest shows it would have flagged Glow Drops 3+ months early", "Build later", "Up to $0.5M", "Month 9, if it passes"],
+      ["The innovation team’s trend tool, only if a test on past data shows it would have spotted the Glow Drops shift 3+ months early", "Build later", "Up to $0.5M", "Month 9, if it passes"],
     ], [
       ["$0.45M", "a year, inside the $9.6M. Pays back if it prevents 3% of one Glow Drops miss"],
       ["8 → 2 weeks", "research time per launch by month 18"],
-      ["±20%", "launch forecast error by month 18, from a 60% miss"],
+      ["±20%", "forecast miss on a launch by month 18, down from 60%"],
     ], 0.68);
     source(s, "Feeds and review analytics start on public, non-customer data, so they need no customer-data approval in the first 90 days.");
   }
@@ -268,7 +268,7 @@ module.exports = function contentSlides(k) {
     const s = slide();
     tracker(s, 1);
     title(s, "The cheap AI answer is wrong for exactly the customers Luma needs to grow");
-    txt(s, "AI pilot: synthetic shoppers vs the real survey", { x: L, y: 1.6, w: 6.9, h: 0.3, fontSize: 13, bold: true });
+    txt(s, "AI pilot: AI-simulated shoppers vs the real survey", { x: L, y: 1.6, w: 6.9, h: 0.3, fontSize: 13, bold: true });
     const rows = [
       ["All 12 concepts", "Ranking matched on 9 of 12", true],
       ["Gen Z shoppers", "Missed badly", false],
@@ -308,15 +308,15 @@ module.exports = function contentSlides(k) {
     tracker(s, 1);
     title(s, "Own a panel of the customers AI gets wrong, and let AI answer alone only where it has proven itself");
     plan(s, [
-      ["Luma Circle: 10,000 opted-in shoppers, 40% not yet customers, every skin tone and age band filled. Answers in 48 hours", "Own", "$0.4M", "2,000 by day 90\n10,000 by month 9"],
-      ["AI and real customers side by side on 8 studies. AI answers alone only after an 85% match in every segment", "Rule", "$0.4M once", "Month 12"],
+      ["Luma Circle: 10,000 shoppers who signed up, 40% not yet customers, all skin tones and ages. Answers in 48 hours", "Own", "$0.4M", "2,000 by day 90\n10,000 by month 9"],
+      ["Run AI and real customers on the same 8 studies. AI answers alone only once it matches people 85% of the time in every customer group", "Rule", "$0.4M once", "Month 12"],
       ["Forecast Ledger: every method, AI, agency or human, logs its prediction before launch and is scored against real results", "Own", "None", "Day 90"],
       ["Human interviewers for confidence, identity and shade, the topics the AI interviewer missed", "Partner", "In agency spend", "Month 6"],
-      ["Circle answers teach AI customers about these segments. Bain saw ~90% accuracy with a company’s own data", "Own", "None", "Month 12 on"],
+      ["Circle answers train Luma’s AI shoppers on these groups. Bain saw ~90% accuracy when AI used a company’s own data", "Own", "None", "Month 12 on"],
     ], [
-      ["$0 net", "The Circle replaces $0.3M of bought samples and $0.1M of incentives"],
+      ["$0 net", "The Circle replaces $0.3M of bought survey panels and $0.1M of rewards"],
       ["48 hours", "for a real answer on any Gen Z, shade or premium question"],
-      ["75% → 85%", "AI match needed in every segment before it answers alone"],
+      ["75% → 85%", "match with real customers AI needs in every group before it answers alone"],
     ], 0.62);
     source(s, "Skin tone is sensitive data under GDPR, so legal approves consent before the first invite. Bain, “Synthetic Customers Earn Their Stripes.” Monk Skin Tone Scale.");
   }
@@ -342,7 +342,7 @@ module.exports = function contentSlides(k) {
     });
     txt(s, "59% of the budget goes to three agencies.", { x: L, y: 3.15, w: 6.9, h: 0.3, fontSize: 12, ...muted });
 
-    const stats = [["6–10 weeks", "per study, so leaders decide first"], ["~11 of 50", "qual studies with no decision owner, ~$1.0M a year"], ["3 of 3", "agency contracts renew within 12 months"]];
+    const stats = [["6–10 weeks", "per study, so leaders decide first"], ["~11 of 50", "in-depth studies that no one owns, ~$1.0M a year"], ["3 of 3", "agency contracts renew within 12 months"]];
     const sw = 6.9 / 3;
     stats.forEach(([num, cap], i) => {
       const sx = L + i * sw;
@@ -365,10 +365,10 @@ module.exports = function contentSlides(k) {
     tracker(s, 2);
     title(s, "Use the renewals to go from three agencies to two, take Luma’s data back, and put insight in the room");
     plan(s, [
-      ["Bake-off at each renewal: every agency runs its AI on a past study with a known result. The best two stay", "Partner", "$9.4M → $3.0M", "Months 3, 6, 10"],
-      ["New terms: data back in 30 days, AI use disclosed, accuracy by segment, no training on Luma data, AI work 30% cheaper", "Contract", "None", "Each renewal"],
-      ["One repository of every study and recording, searchable by approved AI", "Own", "$0.15M, $0.6M once", "Month 9"],
-      ["One approved AI research platform, ~30 seats, in a sandbox. Customer data stops going into free chatbots", "Buy, stop", "$0.4M", "Day 30"],
+      ["At each renewal, every agency runs its AI on a past study with a known result. The best two stay", "Partner", "$9.4M → $3.0M", "Months 3, 6, 10"],
+      ["New contracts: Luma’s data back in 30 days, agencies disclose their AI use and its accuracy for each customer group, no training on Luma data, AI work 30% cheaper", "Contract", "None", "Each renewal"],
+      ["One library Luma owns, with every past study and recording, searchable by approved AI", "Own", "$0.15M, $0.6M once", "Month 9"],
+      ["One approved AI research tool for ~30 researchers, in a walled-off space. No customer data in free chatbots", "Buy, stop", "$0.4M", "Day 30"],
       ["8 of the 24 become insight leads with a seat in every launch and pricing decision", "Team", "No layoffs", "Month 6"],
     ], [
       ["−$6.4M", "a year on agencies by month 12, the core of the CFO’s target"],
@@ -385,21 +385,21 @@ module.exports = function contentSlides(k) {
     const hdr = (t) => ({ text: t, options: { bold: true, color: INK, transparency: 0 } });
     table(s, [
       ["", hdr("Days 1–90"), hdr("Months 4–12"), hdr("Months 13–18")],
-      ["Too late", "Trend feeds and review analytics on public data. Weekly brief live", "6-month concept rule on every launch. Trend engine backtest, build from month 9 only if it passes", "Full study in 2 weeks. Forecast error within ±20%"],
-      ["AI blind spots", "Consent and privacy review. First 2,000 Circle members. Forecast Ledger live", "10,000 members by month 9. AI and humans side by side on 8 studies", "AI licensed or refused, segment by segment"],
-      ["Money and data leak out", "AI policy and sandbox by day 30. Renewal 1 on new terms", "Renewals 2 and 3, three agencies to two. Repository live by month 9", "Insight before 95% of launch and pricing calls"],
-      [{ text: "Run-rate", options: { color: BERRY } }, { text: "$14.0M", options: { bold: true } }, { text: "$12.0M → $10.4M → $9.6M", options: { bold: true } }, { text: "Hold $9.6M", options: { bold: true, color: BERRY } }],
+      ["Too late", "Trend data and review tool on public data. Weekly summary live", "No launch on a test older than 6 months. Trend tool tested on past data, built from month 9 only if it passes", "Full study in 2 weeks. Forecast error within ±20%"],
+      ["AI blind spots", "Consent and privacy review. First 2,000 Circle members. Forecast Ledger live", "10,000 members by month 9. AI tested against people on 8 studies", "AI approved or refused for each customer group"],
+      ["Money and data leak out", "AI rules and a walled-off space by day 30. First contract renewed on new terms", "Last two renewals, three agencies to two. Study library live by month 9", "Insight before 95% of launch and pricing calls"],
+      [{ text: "Yearly spending", options: { color: BERRY } }, { text: "$14.0M", options: { bold: true } }, { text: "$12.0M → $10.4M → $9.6M", options: { bold: true } }, { text: "Hold $9.6M", options: { bold: true, color: BERRY } }],
     ], { x: L, y: 1.5, w: CW, colW: [2.5, 3.2, 3.3, 3.13], fontSize: 12, rowH: 0.6, boldFirst: true, align: ["left", "left", "left", "left"] });
-    txt(s, [b("Gates  ", { color: BERRY }), p("Month 3: zero customer data leaks.   Month 9: repository and legal sign-off, or no build.   Month 12: $9.6M run-rate.")],
+    txt(s, [b("Checks  ", { color: BERRY }), p("Month 3: no customer data leaks.   Month 9: study library and legal approval, or no build.   Month 12: spending at $9.6M a year.")],
       { x: L, y: 4.85, w: CW, h: 0.3, fontSize: 12.5, ...ink });
 
     txt(s, "Five risks we manage from day one", { x: L, y: 5.3, w: CW, h: 0.35, fontSize: 13.5, bold: true });
     const risks = [
-      ["Shadow AI leaks", "Sandbox by day 30"],
-      ["Over-trusted AI", "Licenses, real customers for big calls"],
-      ["Data stuck at agencies", "Return clauses at every renewal"],
+      ["Data in free AI tools", "Walled-off AI space by day 30"],
+      ["Over-trusted AI", "AI must pass tests. Real customers for big calls"],
+      ["Data stuck at agencies", "Data back in every new contract"],
       ["Team bypassed", "48-hour answers, leads in decisions"],
-      ["Savings short", "Cut volume first, never real-customer checks"],
+      ["Savings fall short", "Buy fewer studies first, never cut real-customer checks"],
     ];
     const gap = 0.2, rw = (CW - gap * 4) / 5;
     risks.forEach(([k2, v], i) => {
@@ -408,6 +408,6 @@ module.exports = function contentSlides(k) {
       txt(s, k2, { x, y: 5.8, w: rw, h: 0.3, fontSize: 13, bold: true });
       txt(s, v, { x, y: 6.13, w: rw, h: 0.65, fontSize: 12, ...muted });
     });
-    source(s, "Sponsors: CFO and CMO. Owner: Head of Insights. AI licenses approved by the Head of Insights and Legal, reported to the CFO each quarter.");
+    source(s, "Sponsors: CFO and CMO. Owner: Head of Insights. AI approvals by the Head of Insights and Legal, reported to the CFO each quarter.");
   }
 };

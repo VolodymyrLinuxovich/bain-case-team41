@@ -50,7 +50,7 @@ module.exports = function contentSlides(k) {
     s.addText([b("Prove it before you cut.  ", { fontFace: H, fontSize: 19, bold: false, color: BERRY }),
       p("Only methods proven against real launches get to answer.", { fontSize: 14 })],
       { x: L + 0.3, y: 5.1, w: CW - 0.6, h: 0.72, fontFace: B, color: INK, margin: 0, valign: "middle" });
-    txt(s, [b("We will not  ", { color: BERRY }), p("build our own AI in year one   |   let AI-simulated shoppers decide for growth customers   |   promise the full 40% in cash this year")],
+    txt(s, [b("We will not  ", { color: BERRY }), p("build our own AI until it passes a test on past launches   |   let AI-simulated shoppers decide for growth customers   |   promise the full 40% in cash this year")],
       { x: L, y: 6.1, w: CW, h: 0.4, fontSize: 11.5, ...muted });
     source(s, "Pilot results from the case brief, reported as separate findings.");
   }

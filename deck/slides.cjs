@@ -331,7 +331,7 @@ module.exports = function contentSlides(k) {
     });
     txt(s, "59% of the budget goes to three agencies.", { x: L, y: 3.15, w: 6.9, h: 0.3, fontSize: 12, ...muted });
 
-    const stats = [["6–10 weeks", "per study, so leaders decide first"], ["~11 of 50", "in-depth studies tied to no decision, ~$1.0M a year"], ["3 of 3", "agency contracts renew within 12 months"]];
+    const stats = [["6–10 weeks", "per study, so leaders decide first"], ["~11 of 50", "in-depth studies that no one owns, ~$1.0M a year"], ["3 of 3", "agency contracts renew within 12 months"]];
     const sw = 6.9 / 3;
     stats.forEach(([num, cap], i) => {
       const sx = L + i * sw;

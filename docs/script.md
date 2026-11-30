@@ -12,15 +12,15 @@ Every problem slide is told the same way: the customer first, then why it happen
 | Time | Slide | Speaker | What the slide shows |
 | --- | --- | --- | --- |
 | 0:00–0:10 | Title | Vova | Report factory to customer truth desk |
-| 0:10–1:10 | 1 | Vova | Pilot finding, three shifts, "calibrate before you cut", three "we will not" |
+| 0:10–1:10 | 1 | Vova | Pilot finding, three shifts, "prove it before you cut", three "we will not" |
 | 1:10–2:05 | 2 | Vova | Waterfall $16.0M to $9.6M, people as the fixed base. 54%, 68%, +$1.8M |
-| 2:05–3:00 | 3 | Vova | Run-rate bars, one-time cost, three asks, plan B |
+| 2:05–3:00 | 3 | Vova | Yearly spending bars, one-time cost, three asks, plan B |
 | 3:00–3:55 | 4 | Vova | Problem 1, too late: Glow Drops timeline, $40M forecast vs $16M actual |
 | 3:55–4:45 | 5 | Vova | Solution 1: trend feeds, review analytics, 6-month rule, trend engine test |
 | 4:45–5:40 | 6 | Mert | Problem 2, AI blind spots: pilot scorecard, $0.3M saved vs $16.8M at risk |
-| 5:40–6:30 | 7 | Mert | Solution 2: Luma Circle, AI license per segment, human interviewers |
+| 5:40–6:30 | 7 | Mert | Solution 2: Luma Circle, AI approved group by group, human interviewers |
 | 6:30–7:25 | 8 | Mert | Problem 3, money and data leak out: $16M split, 6–10 weeks, ~11 of 50, 3 of 3 |
-| 7:25–8:15 | 9 | Mert | Solution 3: bake-off, contract terms, repository, sandbox, insight leads |
+| 7:25–8:15 | 9 | Mert | Solution 3: agency test, new contracts, study library, walled-off AI space, insight leads |
 | 8:15–9:05 | 10 | Mert | 18-month table, gates, five risks |
 | 9:05–9:20 | 10 | Mert | Close |
 
@@ -35,21 +35,21 @@ We're Team 41. Luma's CFO wants 40% out of insights, because of AI. So we starte
 On paper, the pilot was a win: synthetic shoppers matched 9 of 12 concepts.
 But it missed badly on Gen Z, over-predicted premium, and failed on deeper skin tones. Those are Luma's growth customers. AI is right where Luma already knows the answer, and wrong where its growth is.
 So the insights team becomes Luma's customer truth desk. AI does the volume. The team owns the judgment.
-One rule runs through the whole plan: calibrate before you cut. Only methods proven against real launches get to answer.
+One rule runs through the whole plan: prove it before you cut. Only methods proven against real launches get to answer.
 And we won't build AI in year one, let synthetic data decide for growth customers, or count the 40% as year-one cash.
 
 **Slide 2, the CFO math (1:10–2:05)**
 40% of $16 million is $6.4 million. But there are no layoffs. The dark base is 24 people, $4.1 million, and it doesn't move.
 So the cut comes out of the other $11.9 million. That's 54%.
 Agencies carry most of it, down 68%. That's mostly volume, not price. Fifty qual projects become eighteen human-led ones plus AI-moderated waves. The 30% AI discount only applies to that AI work.
-Then we add back $1.8 million a year for Luma Circle, AI tools, the repository, a data partner and privacy. AI isn't free. It sits inside the $9.6 million.
+Then we add back $1.8 million a year for Luma Circle, AI tools, a library of past studies, a data partner and privacy. AI isn't free. It sits inside the $9.6 million.
 
 **Slide 3, when savings land (2:05–3:00)**
 The savings are real, but they arrive late.
-Q1 pauses studies nobody asked for. Then each agency renewal steps the run-rate down, to $9.6 million by month twelve.
+Q1 pauses studies nobody asked for. Then each agency renewal steps spending down, to $9.6 million a year by month twelve.
 Year-one cash is $13 million, only 19% lower, because $1.5 million of one-time work comes first.
-So we ask the CFO: judge us on the month-12 run-rate, fund the one-time cost from savings, and check in every quarter.
-If she needs 40% in cash this year, the gap is $3.4 million. Closing it means a full year with no new qual, no testing and no repository. That's the too-deep path.
+So we ask the CFO: judge us on spending at month 12, fund the one-time cost from savings, and check in every quarter.
+If she needs 40% in cash this year, the gap is $3.4 million. Closing it means a full year with no new qual, no AI testing and no study library. That's the too-deep path.
 Behind these numbers are three problems. Here's the first.
 
 **Slide 4, problem 1: too late (3:00–3:55)**
@@ -77,7 +77,7 @@ The trade is on the bars. Swapping real Gen Z and shade samples for AI saves $0.
 
 **Slide 7, solution 2 (5:40–6:30)**
 So Luma owns a panel of exactly the customers AI gets wrong. Luma Circle: 10,000 opted-in shoppers, 40% not yet Luma customers, every skin tone and age band filled. Answers in 48 hours.
-AI earns a license, segment by segment. It runs side by side with real customers on eight studies. It answers alone only after an 85% match in every segment. The pilot scored 75%, so today AI shortlists and real customers decide.
+AI earns trust one customer group at a time. It runs against real customers on the same eight studies. It answers alone only once it matches people 85% of the time in every group. The pilot scored 75%, so today AI shortlists and real customers decide.
 Confidence, identity and shade stay with human interviewers.
 The net cost is zero. The Circle replaces samples we already buy. Skin tone is sensitive data, so legal approves consent before the first invite.
 
@@ -89,15 +89,15 @@ The good news: all three contracts renew within twelve months. That's the window
 
 **Slide 9, solution 3 (7:25–8:15)**
 So we use the renewals. At each one, every agency runs its AI on a past study with a known result. The best two stay. Agency spend falls from $9.4 million to $3 million.
-Every new contract gets five terms. The key one: raw data comes back to Luma within 30 days.
-Luma owns one repository of every study. One approved AI platform goes into a sandbox by day 30, so customer data stops going into free chatbots.
+Every new contract gets five terms. Raw data comes back to Luma within 30 days. AI work costs 30% less. The agency says where it used AI. It shows its accuracy for each customer group. And it never trains its AI on Luma data.
+Luma owns one library of every past study. One approved AI tool goes into a walled-off space by day 30, so customer data stops going into free chatbots.
 And eight of the 24 become insight leads, with a seat in every launch and pricing decision. We expect insight before 95% of those calls, up from about 30%.
 
 **Slide 10, the plan (8:15–9:05)**
 Here are all three problems on one plan.
-The first 90 days run on public data while legal reviews the rest. By month twelve, the renewals are done, the Circle has 10,000 members, and the run-rate is $9.6 million. By month eighteen, a study takes two weeks and AI is licensed or refused, segment by segment.
-Three gates: zero data leaks at month three, the repository and legal sign-off before any build at month nine, and $9.6 million at month twelve.
+The first 90 days run on public data while legal reviews the rest. By month twelve, the renewals are done, the Circle has 10,000 members, and spending runs at $9.6 million a year. By month eighteen, a study takes two weeks and AI is licensed or refused, segment by segment.
+Three checks: no data leaks at month three, the study library and legal approval before any build at month nine, and $9.6 million at month twelve.
 Five risks we manage from day one. If savings lag, we cut agency volume first, never the real-customer checks.
 
 **Close (9:05–9:20)**
-AI does the volume. The team owns the judgment. Luma calibrates before it cuts. That's how Luma hits $9.6 million without another Glow Drops. Thank you.
+AI does the volume. The team owns the judgment. Luma proves it before it cuts. That's how Luma hits $9.6 million without another Glow Drops. Thank you.

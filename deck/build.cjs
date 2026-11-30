@@ -96,8 +96,8 @@ require("./slides.cjs")({ pres, slide, title, txt, rule, source, b, p, br, table
   const s = slide();
   title(s, "AI disclosure");
   const blocks = [
-    ["Where we used AI", "Heavily. A general-purpose AI assistant read the brief, searched for outside research, drafted the first version of the strategy and the budget model, and wrote the code that lays out these slides. The team then challenged and rewrote it."],
-    ["Where it helped", "Speed: a full first draft and a consistent budget model in hours, so our time went to arguing about the choices. It also caught numbers that disagreed between slides."],
+    ["Where we used AI", "As a support tool. We used a general-purpose AI assistant to help summarize the brief, find outside research, sketch early drafts of the strategy and budget model, and lay out the slides. The team made the calls, challenged its output, and rewrote it."],
+    ["Where it helped", "Speed: rough drafts came together fast, so our time went to arguing about the choices. It also caught numbers that disagreed between slides."],
     ["Where it got it wrong or misled us", "It mixed up survey statistics: a widely cited “77% of employees leak data” figure counts only employees who already use AI tools. It repeated unverified secondary claims, such as launch sales figures that differ by source. Its drafts sounded more certain about AI accuracy than the pilot supports, the same over-confidence our deck warns about."],
     ["What we did about it", "Checked every cited figure against its source and dropped what we could not verify. Labeled every estimate as an assumption. Applied our own rule: no AI output used without tracing it back to the brief or a source."],
   ];

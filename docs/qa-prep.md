@@ -21,7 +21,7 @@ Rules for the room:
 ## Money (Vova)
 
 **1. The CFO says AI can do most of what agencies do. Why not take the full 40% out as cash this year?**
-Because the contracts renew at months 3, 6 and 10, and we calibrate before we cut. The run-rate hits $9.6M at month 12. Year-one cash is $13.0M, 19% below today, including $1.5M of one-time costs. Cutting faster means either breaking contracts or cutting before we know which methods work. One more Glow Drops costs about $16.8M of gross profit, 2.6 years of savings (slide 4, sales bars). **Detail:** the renewal months are on slide 2's footnote and slide 9's table.
+Because the contracts renew at months 3, 6 and 10, and we prove it before we cut. The run-rate hits $9.6M at month 12. Year-one cash is $13.0M, 19% below today, including $1.5M of one-time costs. Cutting faster means either breaking contracts or cutting before we know which methods work. One more Glow Drops costs about $16.8M of gross profit, 2.6 years of savings (slide 4, sales bars). **Detail:** the renewal months are on slide 2's footnote and slide 9's table.
 
 **2. Why is the team's pay inside the $16M? What if it isn't?**
 It's an assumption, in slide 2's footnote: 24 people at about $170k loaded is $4.1M, the dark base of the waterfall. **Detail:** `research/sources.md` (Salary.com ~$120k base, BLS benefits 29.9%). If pay sits outside the $16M, the target becomes a plain 40% cut of external spend, which is easier than the 54% cut to non-people spend we planned for. We took the harder reading on purpose.

@@ -36,7 +36,7 @@ On paper, the pilot was a win: synthetic shoppers matched 9 of 12 concepts.
 But it missed badly on Gen Z, over-predicted premium, and failed on deeper skin tones. Those are Luma's growth customers. AI is right where Luma already knows the answer, and wrong where its growth is.
 So the insights team becomes Luma's customer truth desk. AI does the volume. The team owns the judgment.
 One rule runs through the whole plan: prove it before you cut. Only methods proven against real launches get to answer.
-And we won't build AI in year one, let synthetic data decide for growth customers, or count the 40% as year-one cash.
+And we won't build our own AI until it passes a test on past launches, let AI-simulated shoppers decide for growth customers, or promise the full 40% in cash this year.
 
 **Slide 2, the CFO math (1:10–2:05)**
 40% of $16 million is $6.4 million. But there are no layoffs. The dark base is 24 people, $4.1 million, and it doesn't move.

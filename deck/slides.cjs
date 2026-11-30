@@ -50,7 +50,7 @@ module.exports = function contentSlides(k) {
     s.addText([b("Prove it before you cut.  ", { fontFace: H, fontSize: 19, bold: false, color: BERRY }),
       p("Only methods proven against real launches get to answer.", { fontSize: 14 })],
       { x: L + 0.3, y: 5.1, w: CW - 0.6, h: 0.72, fontFace: B, color: INK, margin: 0, valign: "middle" });
-    txt(s, [b("We will not  ", { color: BERRY }), p("build our own AI in year one   |   let AI-simulated shoppers decide for growth customers   |   promise the full 40% in cash this year")],
+    txt(s, [b("We will not  ", { color: BERRY }), p("build our own AI until it passes a test on past launches   |   let AI-simulated shoppers decide for growth customers   |   promise the full 40% in cash this year")],
       { x: L, y: 6.1, w: CW, h: 0.4, fontSize: 11.5, ...muted });
     source(s, "Pilot results from the case brief, reported as separate findings.");
   }
@@ -175,7 +175,17 @@ module.exports = function contentSlides(k) {
   // Solution slide: one table of actions, then three result numbers.
   const plan = (s, rows, kpis, rowH = 0.6) => {
     const hdr = (t) => ({ text: t, options: { bold: true, color: INK, transparency: 0 } });
-    table(s, [[hdr("What we do"), hdr("How Luma gets it"), hdr("Cost a year"), hdr("Ready by")], ...rows.map(r => [r[0], { text: r[1], options: { bold: true, color: BERRY } }, r[2], r[3]])],
+    // How Luma gets it: the sourcing choice, with the reason for it underneath.
+    const WHY = {
+      "Buy": "Vendors improve faster", "Own": "Competitors can’t copy it", "Partner": "Craft Luma can’t staff",
+      "Build later": "Only if it passes a test", "Rule": "A process, not a tool", "Contract": "Renewals give leverage",
+      "Buy, stop": "Faster than shadow AI", "Team": "Judgment stays in house",
+    };
+    const how = (t) => ({ text: [
+      { text: t, options: { bold: true, color: BERRY, breakLine: true } },
+      { text: WHY[t], options: { fontSize: 10.5, color: "6B6B6B" } },
+    ] });
+    table(s, [[hdr("What we do"), hdr("How Luma gets it"), hdr("Cost a year"), hdr("Ready by")], ...rows.map(r => [r[0], how(r[1]), r[2], r[3]])],
       { x: L, y: 1.55, w: CW, colW: [6.2, 1.8, 1.95, 2.18], fontSize: 12.5, rowH });
     const kw = CW / 3, ky = 1.55 + (rows.length + 1) * rowH + 0.4;
     kpis.forEach(([num, cap], i) => {
@@ -300,13 +310,14 @@ module.exports = function contentSlides(k) {
     plan(s, [
       ["Luma Circle: 10,000 shoppers who signed up, 40% not yet customers, all skin tones and ages. Answers in 48 hours", "Own", "$0.4M", "2,000 by day 90\n10,000 by month 9"],
       ["Run AI and real customers on the same 8 studies. AI answers alone only once it matches people 85% of the time in every customer group", "Rule", "$0.4M once", "Month 12"],
+      ["Forecast Ledger: every method, AI, agency or human, logs its prediction before launch and is scored against real results", "Own", "None", "Day 90"],
       ["Human interviewers for confidence, identity and shade, the topics the AI interviewer missed", "Partner", "In agency spend", "Month 6"],
       ["Circle answers train Luma’s AI shoppers on these groups. Bain saw ~90% accuracy when AI used a company’s own data", "Own", "None", "Month 12 on"],
     ], [
       ["$0 net", "The Circle replaces $0.3M of bought survey panels and $0.1M of rewards"],
       ["48 hours", "for a real answer on any Gen Z, shade or premium question"],
       ["75% → 85%", "match with real customers AI needs in every group before it answers alone"],
-    ], 0.68);
+    ], 0.62);
     source(s, "Skin tone is sensitive data under GDPR, so legal approves consent before the first invite. Bain, “Synthetic Customers Earn Their Stripes.” Monk Skin Tone Scale.");
   }
 
@@ -355,7 +366,7 @@ module.exports = function contentSlides(k) {
     title(s, "Use the renewals to go from three agencies to two, take Luma’s data back, and put insight in the room");
     plan(s, [
       ["At each renewal, every agency runs its AI on a past study with a known result. The best two stay", "Partner", "$9.4M → $3.0M", "Months 3, 6, 10"],
-      ["New contracts return Luma’s data and price AI work 30% lower", "Contract", "None", "Each renewal"],
+      ["New contracts: Luma’s data back in 30 days, agencies disclose their AI use and its accuracy for each customer group, no training on Luma data, AI work 30% cheaper", "Contract", "None", "Each renewal"],
       ["One library Luma owns, with every past study and recording, searchable by approved AI", "Own", "$0.15M, $0.6M once", "Month 9"],
       ["One approved AI research tool for ~30 researchers, in a walled-off space. No customer data in free chatbots", "Buy, stop", "$0.4M", "Day 30"],
       ["8 of the 24 become insight leads with a seat in every launch and pricing decision", "Team", "No layoffs", "Month 6"],
@@ -375,7 +386,7 @@ module.exports = function contentSlides(k) {
     table(s, [
       ["", hdr("Days 1–90"), hdr("Months 4–12"), hdr("Months 13–18")],
       ["Too late", "Trend data and review tool on public data. Weekly summary live", "No launch on a test older than 6 months. Trend tool tested on past data, built from month 9 only if it passes", "Full study in 2 weeks. Forecast error within ±20%"],
-      ["AI blind spots", "Consent and privacy review. First 2,000 Circle members", "10,000 members by month 9. AI tested against people on 8 studies", "AI approved or refused for each customer group"],
+      ["AI blind spots", "Consent and privacy review. First 2,000 Circle members. Forecast Ledger live", "10,000 members by month 9. AI tested against people on 8 studies", "AI approved or refused for each customer group"],
       ["Money and data leak out", "AI rules and a walled-off space by day 30. First contract renewed on new terms", "Last two renewals, three agencies to two. Study library live by month 9", "Insight before 95% of launch and pricing calls"],
       [{ text: "Yearly spending", options: { color: BERRY } }, { text: "$14.0M", options: { bold: true } }, { text: "$12.0M → $10.4M → $9.6M", options: { bold: true } }, { text: "Hold $9.6M", options: { bold: true, color: BERRY } }],
     ], { x: L, y: 1.5, w: CW, colW: [2.5, 3.2, 3.3, 3.13], fontSize: 12, rowH: 0.6, boldFirst: true, align: ["left", "left", "left", "left"] });
